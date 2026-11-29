@@ -32,6 +32,82 @@ interface ProductPageProps {
   }>;
 }
 
+const CURATED_STEP_DETAILS: Record<
+  string,
+  Array<{ title: string; phase: string; description: string }>
+> = {
+  "/cattle-farming-beef": [
+    { phase: "FARMING", title: "Pastoral Cattle Grazing", description: "Healthy American Brahman cattle grazing on natural green grass pastures." },
+    { phase: "PROCESSING", title: "Hygienic Abattoir", description: "Sanitary meat preparation, carcass dressing & precision cut calibration." },
+    { phase: "PACKAGING", title: "Export Packaging", description: "Vacuum skin packaging & blast-frozen export master carton packing." },
+    { phase: "MARITIME EXPORT & SHIPPING", title: "Global Reefer Ocean Shipping", description: "Active vessel loading & temperature-locked reefer logistics to international ports." },
+    { phase: "CULINARY APPLICATION", title: "Gourmet Beef Steak", description: "Succulent, tender prime ribeye beef steak served in fine restaurants." },
+  ],
+  "/commercial-dairy-farming": [
+    { phase: "DAIRY HUSBANDRY", title: "Selective Herd Breeding", description: "High-yield Holstein Friesian cattle maintained under computer-controlled diet regimen." },
+    { phase: "AUTOMATED MILKING", title: "Rotary Milking Parlor", description: "Continuous 40-stall rotary platform with automated cluster removal and ACR sensors." },
+    { phase: "HYGIENIC PROCESSING", title: "Rapid 4°C Chilling & Pasteurization", description: "Direct plate heat exchange chilling within 15 minutes of milking and aseptic packaging." },
+    { phase: "COLD LOGISTICS", title: "Reefer Tanker Fleet", description: "Insulated food-grade stainless steel road tankers operating at continuous 2°C to 4°C." },
+    { phase: "RETAIL & COMMERCIAL", title: "Pure Ghee & Dairy Products", description: "Aseptic fresh milk pouches, traditional clarified butter jars, and artisanal dairy blocks." },
+  ],
+  "/chicken-poultry-processing": [
+    { phase: "AVIAN BREEDING", title: "Bio-Secure Aviaries", description: "Automated climate regulation, filtered air supply, and monitored nutritional curves." },
+    { phase: "DLS HALAL SLAUGHTER", title: "Hygienic Processing Line", description: "Automated evisceration, clean-in-place sanitization, and continuous veterinary screening." },
+    { phase: "PORTION & PACKAGING", title: "Modified Atmosphere Packing", description: "Calibrated portion cutting and vacuum tray sealing preventing any microbial contact." },
+    { phase: "COLD-CHAIN TRANSIT", title: "Telemetric Reefer Fleet", description: "GPS-tracked cold storage distribution to domestic supermarkets and regional export hubs." },
+    { phase: "FOOD SERVICE", title: "Institutional Poultry Supply", description: "Hygienic whole birds and tender fillets supplied to hotels, restaurants, and retail chains." },
+  ],
+  "/duck-farming-processing": [
+    { phase: "WATERFOWL HABITAT", title: "Wetland Free-Range Rearing", description: "Eco-friendly aquatic enclosures with clean flowing fresh water and natural forage." },
+    { phase: "ABATTOIR PROCESSING", title: "Precision Wax Plucking & Dressing", description: "Specialized gentle wax defeathering and certified humane Halal dressing line." },
+    { phase: "PORTION & IQF", title: "Vacuum Skin & Blast Freezing", description: "-40°C cryogenic blast freezing preserving natural flavor, muscle texture, and tenderness." },
+    { phase: "EXPORT LOGISTICS", title: "Refrigerated Container Cargo", description: "Sealed export container transit via Chattogram port directly to international markets." },
+    { phase: "GASTRONOMY", title: "Culinary Roast Duck Cuts", description: "Premium grade breast fillets, legs, and whole oven-ready duck for premier hospitality." },
+  ],
+  "/goat-farming-halal-mutton": [
+    { phase: "HERD BREEDING", title: "Black Bengal Goat Rearing", description: "Purebred indigenous Black Bengal herd raised on nutrient-dense pasture and natural grains." },
+    { phase: "HALAL ABATTOIR", title: "Sanitary Carcass Dressing", description: "100% certified Islamic Foundation Halal slaughter with overhead monorail dressing." },
+    { phase: "SPECIALTY CUTS", title: "Vacuum Skin Portion Packs", description: "Prime chops, leg roasts, and boneless cubes packed in food-grade barrier films." },
+    { phase: "COLD-CHAIN SHIPPING", title: "Sub-Zero Reefer Transit", description: "Continuous temperature monitoring at -20°C from abattoir to destination port." },
+    { phase: "FINE DINING", title: "Tender Gourmet Mutton", description: "Exceptional lean meat tenderness sought after by top-tier culinary establishments." },
+  ],
+  "/aquaculture-fish-farming": [
+    { phase: "AQUACULTURE", title: "Scientific Biofloc & Ponds", description: "Closed-loop recirculating aquaculture systems ensuring pristine water chemistry." },
+    { phase: "HARVESTING", title: "Humane Harvest & Slurry Ice", description: "Instant stress-free harvesting followed by rapid core temperature reduction in slurry ice." },
+    { phase: "FILLETING & IQF", title: "HACCP Processing & Freezing", description: "Pin-bone removal, precision portioning, and individual quick freezing in minutes." },
+    { phase: "OCEAN CARGO", title: "Super Reefer Container Lines", description: "Marine freight carrying temperature-logged shipments to North America, EU, and GCC." },
+    { phase: "CULINARY SERVICE", title: "Export Quality Seafood", description: "Pristine whitefish and specialty fillets ready for international culinary distribution." },
+  ],
+  "/feed-milling-plant": [
+    { phase: "RAW MATERIALS", title: "Raw Material Intake", description: "Pneumatic unloading, rotary drum pre-cleaning & aerated grain storage silos." },
+    { phase: "GRINDING", title: "Cleaning & Grinding", description: "High-speed hammer mills with magnetic separators ensuring uniform particle size." },
+    { phase: "FORMULATION", title: "Formula Batching", description: "Microprocessor-controlled multi-scale dosing matching life-stage nutritional curves." },
+    { phase: "PELLETING", title: "Pelleting & Cooling", description: "Steam conditioning, die extrusion & counterflow cooling for optimum hardness." },
+    { phase: "DISPATCH", title: "Bagging & Logistics", description: "Automated 50kg bagging with robotic palletizing and covered fleet transport." },
+  ],
+  "/biogas-waste-to-energy": [
+    { phase: "FEEDSTOCK", title: "Feedstock Collection", description: "Continuous scraping and slurry pumping from cattle barns and poultry sheds." },
+    { phase: "DIGESTION", title: "Anaerobic Digestion", description: "Mesophilic microbial fermentation producing biogas rich in clean methane." },
+    { phase: "SCRUBBING", title: "Gas Conditioning", description: "Biological H2S scrubbing, moisture chilling, and gas dome pressure balancing." },
+    { phase: "COGENERATION", title: "Heat & Power (CHP)", description: "Biogas generators powering milling machinery while exhaust heat generates steam." },
+    { phase: "BY-PRODUCTS", title: "Digestate Recovery", description: "Decanter centrifugation separating solids for organic bio-fertilizer production." },
+  ],
+  "/commercial-solar-pv-plant": [
+    { phase: "PLANNING", title: "Site Assessment", description: "Solar irradiance mapping, 3D shading analysis, and high-voltage grid interconnection planning." },
+    { phase: "INSTALLATION", title: "PV Installation", description: "Coastal-grade wind-resistant aluminum mounting frames and bifacial panel installation." },
+    { phase: "SCADA & INVERTERS", title: "Inverters & SCADA", description: "High-efficiency multi-MPPT string inverters and underground armored cable runs." },
+    { phase: "GRID COUPLING", title: "Grid Integration", description: "Automated synchronization with internal farm transformers and zero-export smart meters." },
+    { phase: "ESG GOVERNANCE", title: "Maintenance & ESG", description: "Robotic panel cleaning, drone thermal imaging, and verified green carbon credits." },
+  ],
+  "/organic-bio-fertilizer": [
+    { phase: "DIGESTATE", title: "Digestate Reception", description: "Intake of separated solid bio-solids, moisture testing, and pre-fermentation conditioning." },
+    { phase: "BLENDING", title: "Formulation Blending", description: "Incorporation of rock phosphate, dolomite, and neem cake for balanced N-P-K ratios." },
+    { phase: "GRANULATION", title: "Drum Granulation", description: "Rotary pan agglomeration with liquid bio-binder forming calibrated 2–4mm round pellets." },
+    { phase: "SIEVING", title: "Drying & Sieving", description: "Thermal rotary drum drying, vibratory screening, and microbial inoculation spray." },
+    { phase: "DISTRIBUTION", title: "Bagging & Dispatch", description: "Moisture-proof 50kg bag packing with automated stitching and regional logistics fleet." },
+  ],
+};
+
 export async function generateStaticParams() {
   const products = await getArchiveProducts();
   return products.map((p) => ({
@@ -213,17 +289,17 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </div>
       </section>
 
-      {/* SECTION 2: COMMERCIAL LIFECYCLE PIPELINE */}
+      {/* SECTION 2: 5-STAGE FARM-TO-MARKET JOURNEY */}
       {lifecycleSteps.length > 0 && (
-        <section className="w-full py-14 sm:py-18 bg-[#FAFAFA] border-b border-gray-200">
+        <section className="w-full py-14 sm:py-20 bg-white border-b border-gray-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             {/* Section Header */}
-            <div className="text-center max-w-3xl mx-auto mb-12">
-              <span className="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#B45309] bg-[#FEF3C7] border border-[#FCD34D] mb-3">
-                Commercial Lifecycle Pipeline
+            <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+              <span className="inline-block px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#C81E1E] bg-red-50 border border-red-200 mb-3">
+                5-Stage Farm-to-Market Journey
               </span>
-              <h2 className="text-2xl sm:text-3xl md:text-[32px] font-bold text-gray-900 tracking-tight leading-snug mb-3">
+              <h2 className="text-2xl sm:text-3xl md:text-[34px] font-bold text-gray-900 tracking-tight leading-snug mb-3.5">
                 From Ethical Production to Global Culinary Excellence
               </h2>
               <p className="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-2xl mx-auto">
@@ -231,87 +307,104 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </p>
             </div>
 
-            {/* 5-Step Cards Grid: 3 on top row, 2 centered below */}
-            <div className="space-y-6">
-              {/* Row 1: Steps 1, 2, 3 */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {lifecycleSteps.slice(0, 3).map((step, idx) => (
-                  <div
-                    key={step.stepNumber}
-                    className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col"
-                  >
-                    {/* Top Step Label */}
-                    <div className="px-4 py-2.5 border-b border-gray-100 bg-white">
-                      <span className="text-[11px] font-bold text-[#D97706] tracking-wide uppercase">
-                        {defaultStepLabels[idx] || `▸ STEP ${idx + 1}`}
-                      </span>
-                    </div>
+            {/* 5-Stage Cards Grid: 2 rows (Row 1: 3 columns, Row 2: 2 columns) */}
+            <div className="space-y-8 lg:space-y-10">
+              {/* Row 1: 3 Columns */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                {lifecycleSteps.slice(0, 3).map((step, idx) => {
+                  const curated = (CURATED_STEP_DETAILS[product.slug] || [])[idx];
+                  const phaseLabel = curated?.phase || defaultStepLabels[idx]?.replace(/^[▸➔]\s*STEP\s*\d+:\s*/, "") || `PHASE 0${idx + 1}`;
+                  const title = (step.title && !step.title.startsWith("Step ") && !step.title.startsWith("Stage ") && !["Farming / Production", "Processing / Abattoir", "Packaging / Export Pack", "Maritime Export & Shipping", "Culinary Application"].includes(step.title))
+                    ? step.title
+                    : (curated?.title || step.title || `Stage 0${idx + 1}`);
+                  const desc = step.description || curated?.description || "";
 
-                    {/* Step Image */}
-                    <div className="relative w-full aspect-16/10 bg-gray-100 overflow-hidden">
-                      <Image
-                        src={step.imageUrl || fallbackImage}
-                        alt={step.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover"
-                      />
-                    </div>
-
-                    {/* Step Content */}
-                    <div className="p-4 flex-1 flex flex-col justify-between">
-                      <h4 className="font-bold text-gray-900 text-[14px] leading-snug mb-1">
-                        {step.title}
-                      </h4>
-                      {step.description && (
-                        <p className="text-gray-500 text-xs leading-relaxed line-clamp-2">
-                          {step.description}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Row 2: Steps 4, 5 (Centered) */}
-              {lifecycleSteps.length > 3 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-                  {lifecycleSteps.slice(3, 5).map((step, idx) => (
+                  return (
                     <div
-                      key={step.stepNumber}
-                      className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col"
+                      key={step.stepNumber || idx}
+                      className="flex flex-col group"
                     >
-                      {/* Top Step Label */}
-                      <div className="px-4 py-2.5 border-b border-gray-100 bg-white">
-                        <span className="text-[11px] font-bold text-[#D97706] tracking-wide uppercase">
-                          {defaultStepLabels[idx + 3] || `▸ STEP ${idx + 4}`}
-                        </span>
+                      {/* Top Step Arrow Indicator */}
+                      <div className="flex items-center gap-1.5 text-[11.5px] font-bold text-[#C81E1E] uppercase tracking-wider mb-2.5">
+                        <span className="text-sm">➔</span>
+                        <span>STEP {idx + 1}: {phaseLabel}</span>
                       </div>
 
                       {/* Step Image */}
-                      <div className="relative w-full aspect-16/10 bg-gray-100 overflow-hidden">
+                      <div className="relative w-full aspect-16/10 rounded-2xl overflow-hidden border border-gray-200 bg-gray-100 shadow-xs group-hover:shadow-md transition-all">
                         <Image
                           src={step.imageUrl || fallbackImage}
-                          alt={step.title}
+                          alt={title}
                           fill
-                          sizes="(max-width: 768px) 100vw, 50vw"
-                          className="object-cover"
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                          className="object-cover group-hover:scale-103 transition-transform duration-500"
                         />
                       </div>
 
                       {/* Step Content */}
-                      <div className="p-4 flex-1 flex flex-col justify-between">
-                        <h4 className="font-bold text-gray-900 text-[14px] leading-snug mb-1">
-                          {step.title}
+                      <div className="pt-3.5">
+                        <h4 className="font-bold text-gray-900 text-[15px] sm:text-[16px] leading-snug mb-1">
+                          {title}
                         </h4>
-                        {step.description && (
-                          <p className="text-gray-500 text-xs leading-relaxed line-clamp-2">
-                            {step.description}
+                        {desc && (
+                          <p className="text-gray-500 text-xs sm:text-[13px] leading-relaxed">
+                            {desc}
                           </p>
                         )}
                       </div>
                     </div>
-                  ))}
+                  );
+                })}
+              </div>
+
+              {/* Row 2: 2 Columns */}
+              {lifecycleSteps.length > 3 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto">
+                  {lifecycleSteps.slice(3, 5).map((step, idx) => {
+                    const stepIdx = idx + 3;
+                    const curated = (CURATED_STEP_DETAILS[product.slug] || [])[stepIdx];
+                    const phaseLabel = curated?.phase || defaultStepLabels[stepIdx]?.replace(/^[▸➔]\s*STEP\s*\d+:\s*/, "") || `PHASE 0${stepIdx + 1}`;
+                    const title = (step.title && !step.title.startsWith("Step ") && !step.title.startsWith("Stage ") && !["Farming / Production", "Processing / Abattoir", "Packaging / Export Pack", "Maritime Export & Shipping", "Culinary Application"].includes(step.title))
+                      ? step.title
+                      : (curated?.title || step.title || `Stage 0${stepIdx + 1}`);
+                    const desc = step.description || curated?.description || "";
+
+                    return (
+                      <div
+                        key={step.stepNumber || stepIdx}
+                        className="flex flex-col group"
+                      >
+                        {/* Top Step Arrow Indicator */}
+                        <div className="flex items-center gap-1.5 text-[11.5px] font-bold text-[#C81E1E] uppercase tracking-wider mb-2.5">
+                          <span className="text-sm">➔</span>
+                          <span>STEP {stepIdx + 1}: {phaseLabel}</span>
+                        </div>
+
+                        {/* Step Image */}
+                        <div className="relative w-full aspect-16/10 rounded-2xl overflow-hidden border border-gray-200 bg-gray-100 shadow-xs group-hover:shadow-md transition-all">
+                          <Image
+                            src={step.imageUrl || fallbackImage}
+                            alt={title}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                            className="object-cover group-hover:scale-103 transition-transform duration-500"
+                          />
+                        </div>
+
+                        {/* Step Content */}
+                        <div className="pt-3.5">
+                          <h4 className="font-bold text-gray-900 text-[15px] sm:text-[16px] leading-snug mb-1">
+                            {title}
+                          </h4>
+                          {desc && (
+                            <p className="text-gray-500 text-xs sm:text-[13px] leading-relaxed">
+                              {desc}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               )}
             </div>
