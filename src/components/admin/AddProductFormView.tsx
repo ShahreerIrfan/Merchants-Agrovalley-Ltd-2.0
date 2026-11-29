@@ -108,12 +108,29 @@ export default function AddProductFormView({
 
   // 4. 5-Step Commercial Lifecycle Images State
   const [lifecycleSteps, setLifecycleSteps] = useState<LifecycleStepState[]>(() => {
-    if (initialData?.lifecycleImages && initialData.lifecycleImages.length === 5) {
-      return initialData.lifecycleImages.map((s) => ({
-        url: s.imageUrl || "",
-        file: null,
-        previewUrl: s.imageUrl || "",
-      }));
+    if (initialData?.lifecycleImages) {
+      if (Array.isArray(initialData.lifecycleImages)) {
+        const arr = initialData.lifecycleImages as unknown as Array<{ stepNumber?: number; title?: string; imageUrl?: string; image?: string }>;
+        return [1, 2, 3, 4, 5].map((num) => {
+          const found = arr.find((item) => item.stepNumber === num) || arr[num - 1];
+          const img = found?.imageUrl || found?.image || "";
+          return {
+            url: img,
+            file: null,
+            previewUrl: img,
+          };
+        });
+      } else if (typeof initialData.lifecycleImages === "object") {
+        const obj = initialData.lifecycleImages as Record<string, string>;
+        return [1, 2, 3, 4, 5].map((num) => {
+          const img = obj[`step${num}`] || "";
+          return {
+            url: img,
+            file: null,
+            previewUrl: img,
+          };
+        });
+      }
     }
     return [
       { url: "", file: null, previewUrl: "" },
@@ -189,13 +206,6 @@ export default function AddProductFormView({
   };
 
   // Lifecycle Step Handlers
-  const handleLifecycleUrlChange = (index: number, val: string) => {
-    setLifecycleSteps((prev) => {
-      const next = [...prev];
-      next[index] = { ...next[index], url: val };
-      return next;
-    });
-  };
 
   const handleLifecycleFileChange = (index: number, file: File | null) => {
     if (!file) return;
@@ -215,12 +225,16 @@ export default function AddProductFormView({
       return;
     }
 
-    const preview = URL.createObjectURL(file);
-    setLifecycleSteps((prev) => {
-      const next = [...prev];
-      next[index] = { ...next[index], file, previewUrl: preview };
-      return next;
-    });
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const dataUrl = (e.target?.result as string) || "";
+      setLifecycleSteps((prev) => {
+        const next = [...prev];
+        next[index] = { file, previewUrl: dataUrl, url: dataUrl };
+        return next;
+      });
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleRemoveLifecycleImage = (index: number) => {
@@ -249,13 +263,6 @@ export default function AddProductFormView({
       errors.push("Display Order must be a valid non-negative integer.");
     }
 
-    // Check for conflict where both URL and File are supplied for the same lifecycle step
-    lifecycleSteps.forEach((step, idx) => {
-      if (step.url.trim() && step.file) {
-        errors.push(`Step ${idx + 1}: Both URL and uploaded file provided; please remove one.`);
-      }
-    });
-
     if (errors.length > 0) {
       setFormErrors(errors);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -269,6 +276,12 @@ export default function AddProductFormView({
       const selectedCategoryObj = availableCategories.find((c) => c.id === categoryId);
       const effectiveDivision = targetDivision || selectedCategoryObj?.name || "";
       const effectiveBadge = cardBadgeText.trim() || effectiveDivision;
+
+      const formattedLifecycleImages = lifecycleSteps.map((step, idx) => ({
+        stepNumber: idx + 1,
+        title: lifecycleStepTitles[idx].title,
+        imageUrl: step.previewUrl || step.url || undefined,
+      }));
 
       if (mode === "edit" && initialData?.id) {
         const res = await updateProductAction(initialData.id, {
@@ -286,6 +299,7 @@ export default function AddProductFormView({
           exportLogisticsShipping: exportLogisticsShipping.trim() || undefined,
           displayOrder: Number(displayOrder) || 0,
           status: isPublished ? "ACTIVE" : "INACTIVE",
+          lifecycleImages: formattedLifecycleImages,
         });
 
         if (res.success) {
@@ -313,6 +327,7 @@ export default function AddProductFormView({
           exportLogisticsShipping: exportLogisticsShipping.trim() || undefined,
           displayOrder: Number(displayOrder) || 0,
           status: isPublished ? "ACTIVE" : "INACTIVE",
+          lifecycleImages: formattedLifecycleImages,
         });
 
         if (res.success) {
@@ -753,7 +768,7 @@ export default function AddProductFormView({
                 5-Step Commercial Lifecycle Images (Single Service Page Pipeline)
               </h2>
               <p className="text-[12.5px] text-gray-500 mt-0.5">
-                Upload or specify URLs for the 5 lifecycle step images displayed on the single service page (Step 1 to Step 5).
+                Upload images for the 5 lifecycle pipeline steps displayed on the single service page.
               </p>
             </div>
           </div>
@@ -762,103 +777,125 @@ export default function AddProductFormView({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {lifecycleStepTitles.map((step, idx) => {
               const current = lifecycleSteps[idx];
-              const hasConflict = Boolean(current.url.trim() && current.file);
+              const activeImage = current.previewUrl || current.url;
 
               return (
                 <div
                   key={step.number}
-                  className={`p-3.5 rounded-xl border bg-gray-50/60 transition-all flex flex-col justify-between ${
-                    hasConflict
-                      ? "border-amber-400 bg-amber-50/30"
-                      : "border-gray-200 hover:border-[#013D26]/30"
-                  }`}
+                  className="p-3.5 rounded-2xl border border-gray-200/90 bg-white hover:border-[#013D26]/40 shadow-xs transition-all flex flex-col justify-between"
                 >
                   <div>
-                    {/* Step Title */}
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-[12px] font-bold text-gray-800 leading-tight">
-                        {step.title}
-                      </span>
-                    </div>
-
-                    {/* URL Input */}
+                    {/* Step Header */}
                     <div className="mb-2.5">
-                      <input
-                        type="text"
-                        value={current.url}
-                        onChange={(e) => handleLifecycleUrlChange(idx, e.target.value)}
-                        placeholder={step.example}
-                        className="w-full px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-[12px] font-mono text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-1 focus:ring-[#013D26] transition-all"
-                      />
-                    </div>
-
-                    {/* File Upload Selector */}
-                    <div>
-                      <label className="block text-[11px] font-semibold text-gray-500 mb-1">
-                        Or Upload File:
-                      </label>
-                      <input
-                        type="file"
-                        accept=".png,.jpg,.jpeg,.webp,.avif"
-                        id={`lifecycle-file-${idx}`}
-                        className="hidden"
-                        onChange={(e) => {
-                          if (e.target.files && e.target.files[0]) {
-                            handleLifecycleFileChange(idx, e.target.files[0]);
-                          }
-                        }}
-                      />
-                      <label
-                        htmlFor={`lifecycle-file-${idx}`}
-                        className="w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-100 text-[11.5px] font-semibold text-gray-700 cursor-pointer transition-all shadow-2xs"
-                      >
-                        <UploadCloud className="w-3.5 h-3.5 text-gray-500" />
-                        <span>{current.file ? "Change File" : "Choose File"}</span>
-                      </label>
-
-                      <div className="mt-1 text-[11px] text-gray-500 truncate">
-                        {current.file ? current.file.name : "No file chosen"}
+                      <div className="flex items-center justify-between gap-1 mb-1">
+                        <span className="text-[12px] font-bold text-gray-800 leading-tight">
+                          {step.title}
+                        </span>
+                        {activeImage && (
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveLifecycleImage(idx)}
+                            className="text-[11px] text-red-600 hover:text-red-700 flex items-center gap-1 cursor-pointer transition-colors"
+                            title="Remove image"
+                          >
+                            <Trash2 className="w-3 h-3" />
+                            <span>Remove</span>
+                          </button>
+                        )}
                       </div>
-                    </div>
-                  </div>
 
-                  {/* Conflict Notice or Preview Thumbnail */}
-                  <div className="mt-3 pt-2.5 border-t border-gray-200/60">
-                    {hasConflict ? (
-                      <p className="text-[11px] text-amber-700 leading-tight font-medium flex items-center gap-1">
-                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                        <span>Both provided; please clear one.</span>
-                      </p>
-                    ) : current.file && current.previewUrl ? (
-                      <div className="relative h-[65px] rounded-lg overflow-hidden border border-gray-200 bg-gray-100 group">
-                        <Image
-                          src={current.previewUrl}
-                          alt={`Step ${idx + 1}`}
-                          fill
-                          className="object-cover object-center"
+                      {activeImage && (
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E8F5E9] text-[#2E7D32] border border-[#A5D6A7]">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#34A853] animate-pulse" />
+                          Active Preview
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Image Preview Container (if active image exists) */}
+                    {activeImage ? (
+                      <div className="space-y-2">
+                        <div
+                          onDragOver={(e) => e.preventDefault()}
+                          onDrop={(e) => {
+                            e.preventDefault();
+                            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                              handleLifecycleFileChange(idx, e.dataTransfer.files[0]);
+                            }
+                          }}
+                          className="relative w-full h-[125px] rounded-xl overflow-hidden border border-gray-200 bg-gray-100 group shadow-2xs"
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={activeImage}
+                            alt={step.title}
+                            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                          />
+                          <label
+                            htmlFor={`lifecycle-file-${idx}`}
+                            className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-[11px] font-semibold cursor-pointer gap-1"
+                          >
+                            <UploadCloud className="w-4 h-4 text-white" />
+                            <span>Change Image</span>
+                          </label>
+                        </div>
+
+                        <input
+                          type="file"
+                          accept=".png,.jpg,.jpeg,.webp,.avif"
+                          id={`lifecycle-file-${idx}`}
+                          className="hidden"
+                          onChange={(e) => {
+                            if (e.target.files && e.target.files[0]) {
+                              handleLifecycleFileChange(idx, e.target.files[0]);
+                            }
+                          }}
                         />
-                        <button
-                          type="button"
-                          onClick={() => handleRemoveLifecycleImage(idx)}
-                          className="absolute top-1 right-1 p-1 bg-red-600/80 text-white rounded hover:bg-red-700 transition-colors cursor-pointer"
-                          title="Remove Image"
+
+                        <label
+                          htmlFor={`lifecycle-file-${idx}`}
+                          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-[#F0F7EB] text-[11px] font-semibold text-[#013D26] cursor-pointer transition-all shadow-2xs hover:border-[#013D26]/40"
                         >
-                          <Trash2 className="w-3 h-3" />
-                        </button>
-                      </div>
-                    ) : current.url ? (
-                      <div className="text-[11px] text-[#013D26] font-medium flex items-center justify-between">
-                        <span className="truncate">URL specified</span>
-                        <button
-                          type="button"
-                          onClick={() => handleLifecycleUrlChange(idx, "")}
-                          className="text-red-500 hover:text-red-700 ml-1 cursor-pointer"
-                        >
-                          Clear
-                        </button>
+                          <UploadCloud className="w-3.5 h-3.5 text-[#013D26]" />
+                          <span>Change File</span>
+                        </label>
                       </div>
                     ) : (
-                      <span className="text-[11px] text-gray-400 italic">No image set</span>
+                      /* Upload Dropzone Container (when no image exists) */
+                      <div>
+                        <input
+                          type="file"
+                          accept=".png,.jpg,.jpeg,.webp,.avif"
+                          id={`lifecycle-file-${idx}`}
+                          className="hidden"
+                          onChange={(e) => {
+                            if (e.target.files && e.target.files[0]) {
+                              handleLifecycleFileChange(idx, e.target.files[0]);
+                            }
+                          }}
+                        />
+                        <label
+                          htmlFor={`lifecycle-file-${idx}`}
+                          onDragOver={(e) => e.preventDefault()}
+                          onDrop={(e) => {
+                            e.preventDefault();
+                            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                              handleLifecycleFileChange(idx, e.dataTransfer.files[0]);
+                            }
+                          }}
+                          className="border-2 border-dashed border-gray-200 hover:border-[#013D26]/40 rounded-xl p-4 text-center flex flex-col items-center justify-center min-h-[145px] bg-gray-50/50 hover:bg-[#F0F7EB]/30 transition-all cursor-pointer group"
+                        >
+                          <div className="w-9 h-9 rounded-full bg-[#EAF5DC] flex items-center justify-center text-[#013D26] mb-2 shadow-2xs group-hover:scale-105 transition-transform">
+                            <UploadCloud className="w-4 h-4" />
+                          </div>
+                          <span className="text-[11.5px] font-bold text-gray-800 leading-tight mb-1">
+                            Choose File
+                          </span>
+                          <span className="text-[10px] text-gray-400">
+                            PNG, JPG, WebP up to 15MB
+                          </span>
+                        </label>
+                      </div>
                     )}
                   </div>
                 </div>
