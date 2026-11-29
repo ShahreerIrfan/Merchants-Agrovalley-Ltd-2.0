@@ -7,7 +7,6 @@ import Navbar from "@/components/Navbar";
 import { getNavCategories } from "@/lib/navCategories";
 import {
   getProductBySlug,
-  getRelatedProducts,
   getArchiveProducts,
   normalizeLifecycleSteps,
 } from "@/lib/products";
@@ -17,17 +16,14 @@ import {
   ShieldCheck,
   Ship,
   Sparkles,
-  Layers,
-  MapPin,
-  CheckCircle2,
-  Mail,
-  Phone,
-  FileCheck2,
-  Calendar,
   Building2,
   Boxes,
   ThermometerSnowflake,
-  ExternalLink,
+  Check,
+  Lock,
+  Phone,
+  Mail,
+  Dna,
 } from "lucide-react";
 
 interface ProductPageProps {
@@ -56,7 +52,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${product.commodityName} — ${product.division || "Agro-Industrial Operation"} | Merchants Agro Valley`,
+    title: `${product.commodityName} — Merchants Agro Valley`,
     description: product.description.slice(0, 160),
     openGraph: {
       title: `${product.commodityName} | Merchants Agro Valley`,
@@ -77,537 +73,525 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     notFound();
   }
 
-  const relatedProducts = await getRelatedProducts(product.slug, product.categoryId);
   const lifecycleSteps = normalizeLifecycleSteps(product.lifecycleImages);
-
   const fallbackImage = "/services/cattle/primary.jpg";
   const heroImage = product.image || fallbackImage;
 
+  // Default step headers matching reference mockup
+  const defaultStepLabels = [
+    "▸ STEP 1: FARMING",
+    "▸ STEP 2: PROCESSING",
+    "▸ STEP 3: PACKAGING",
+    "▸ STEP 4: MARITIME EXPORT & SHIPPING",
+    "▸ STEP 5: CULINARY APPLICATION",
+  ];
+
   return (
-    <main className="min-h-screen flex flex-col bg-[#FBFDFB] text-[#142C23] overflow-x-clip">
+    <main className="min-h-screen flex flex-col bg-[#FCFDFB] text-[#111827] overflow-x-clip selection:bg-[#C81E1E] selection:text-white">
       {/* Sticky Premium Navbar */}
       <Navbar categories={categories} />
 
-      {/* 1. BREADCRUMB & BACK NAVIGATION STRIP */}
-      <div className="w-full bg-[#F4F9F1] border-b border-[#E0EED4]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+      {/* TOP HEADER SUB-STRIP: BREADCRUMBS & ACTION BUTTONS */}
+      <div className="w-full bg-white border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5 flex items-center justify-between gap-4">
+          {/* Breadcrumbs */}
           <nav
             aria-label="Breadcrumb"
             className="flex items-center gap-2 text-xs sm:text-[13px] text-gray-500 font-medium truncate"
           >
-            <Link
-              href="/"
-              className="hover:text-[#064E32] transition-colors shrink-0"
-            >
+            <Link href="/" className="hover:text-[#C81E1E] transition-colors shrink-0">
               Home
             </Link>
             <span className="text-gray-300">/</span>
             <Link
               href="/products-services"
-              className="hover:text-[#064E32] transition-colors shrink-0"
+              className="hover:text-[#C81E1E] transition-colors shrink-0"
             >
-              Products & Services
+              Services
             </Link>
             <span className="text-gray-300">/</span>
-            {product.division && (
-              <>
-                <Link
-                  href={`/products-services?division=${encodeURIComponent(product.division)}`}
-                  className="hover:text-[#064E32] transition-colors hidden md:inline truncate"
-                >
-                  {product.division}
-                </Link>
-                <span className="text-gray-300 hidden md:inline">/</span>
-              </>
-            )}
-            <span className="text-[#064E32] font-semibold truncate">
+            <span className="text-gray-900 font-semibold truncate">
               {product.commodityName}
             </span>
           </nav>
 
-          <Link
-            href="/products-services"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#064E32] hover:text-[#002D1B] bg-white px-3 py-1.5 rounded-full border border-[#D4A72C]/30 shadow-2xs transition-all shrink-0 ml-4"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">All Products & Services</span>
-            <span className="sm:hidden">Back</span>
-          </Link>
+          {/* Right Action Buttons */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <Link
+              href="/products-services"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border border-gray-300 hover:border-gray-400 bg-white text-xs font-semibold text-gray-700 transition-colors shadow-2xs"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>All Services</span>
+            </Link>
+            <a
+              href="#trade-inquiry-card"
+              className="inline-flex items-center justify-center px-4 py-1.5 rounded-md bg-[#C81E1E] hover:bg-[#A51818] text-white text-xs font-semibold shadow-xs transition-colors"
+            >
+              Quick Quote
+            </a>
+          </div>
         </div>
       </div>
 
-      {/* 2. HERO / EXECUTIVE PRODUCT HEADER */}
-      <section className="relative w-full bg-gradient-to-b from-[#F4F9F1] via-white to-white pt-8 pb-12 sm:pt-12 sm:pb-16 border-b border-[#E8EFE8]">
+      {/* SECTION 1: HERO OVERVIEW */}
+      <section className="w-full bg-white pt-8 pb-12 sm:pt-12 sm:pb-16 border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
-            {/* Left Column: Core Overview & Badges */}
-            <div className="lg:col-span-7 flex flex-col justify-center">
-              {/* Badges strip */}
-              <div className="flex flex-wrap items-center gap-2 mb-4">
+            {/* Left Content Column */}
+            <div className="lg:col-span-7">
+              {/* Badges Strip */}
+              <div className="flex flex-wrap items-center gap-2 mb-3.5">
                 {product.cardBadgeText && (
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-[#EAF5DC] text-[#064E32] border border-[#8CCF24]/40 shadow-2xs">
-                    <Sparkles className="w-3 h-3 text-[#064E32]" />
-                    <span>{product.cardBadgeText}</span>
+                  <span className="px-3 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase bg-[#FDE8E8] text-[#9B1C1C] border border-[#F8B4B4]">
+                    {product.cardBadgeText}
                   </span>
                 )}
-                {product.division && (
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#003F29] border border-[#D4A72C]/40 shadow-2xs">
-                    <MapPin className="w-3 h-3 text-[#D4A72C]" />
-                    <span>{product.division}</span>
-                  </span>
-                )}
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>Commercial Scale Active</span>
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium text-gray-600 bg-gray-100 border border-gray-200">
+                  <Check className="w-3 h-3 text-emerald-600" />
+                  <span>HACCP & ISO 22000</span>
+                </span>
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium text-gray-600 bg-gray-100 border border-gray-200">
+                  <Check className="w-3 h-3 text-emerald-600" />
+                  <span>100% Halal Assurance</span>
                 </span>
               </div>
 
-              {/* Main Commodity Name */}
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-bold text-[#003F29] tracking-tight leading-[1.2] mb-4">
+              {/* Title */}
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-bold text-gray-900 tracking-tight leading-[1.2] mb-4">
                 {product.commodityName}
               </h1>
 
               {/* Description */}
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed font-normal mb-8">
+              <p className="text-sm sm:text-base text-gray-600 leading-relaxed max-w-2xl mb-8">
                 {product.description}
               </p>
 
-              {/* Quick Spec Highlights Strip */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-[#F9FCF8] border border-[#E8EFE8] mb-8">
-                <div>
-                  <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider block">
-                    Strategic Region
-                  </span>
-                  <span className="text-xs sm:text-[13px] font-bold text-[#064E32] mt-0.5 block truncate">
-                    {product.division ? product.division.split("-")[2]?.trim() || product.division : "Bangladesh"}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider block">
-                    Compliance
-                  </span>
-                  <span className="text-xs sm:text-[13px] font-bold text-[#064E32] mt-0.5 block truncate">
-                    Halal / ISO 22000
-                  </span>
-                </div>
-                <div className="col-span-2 sm:col-span-1">
-                  <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider block">
-                    Export Logistics
-                  </span>
-                  <span className="text-xs sm:text-[13px] font-bold text-[#064E32] mt-0.5 block truncate">
-                    Port of Chattogram
-                  </span>
-                </div>
-              </div>
-
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+              <div className="flex flex-wrap items-center gap-3.5">
                 <a
-                  href="#trade-inquiry"
-                  className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 rounded-full bg-[#003F29] hover:bg-[#064E32] text-white font-semibold text-xs sm:text-sm tracking-wide shadow-md hover:shadow-lg transition-all"
+                  href="#trade-inquiry-card"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#C81E1E] hover:bg-[#A51818] text-white font-semibold text-xs sm:text-sm tracking-wide shadow-sm hover:shadow-md transition-all cursor-pointer"
                 >
-                  <Mail className="w-4 h-4 text-[#F3C34D]" />
-                  <span>Send Trade Inquiry</span>
+                  <span>Inquire This Commodity</span>
+                  <ArrowRight className="w-4 h-4" />
                 </a>
-                <a
-                  href="#specifications"
-                  className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-full bg-white hover:bg-gray-50 text-[#003F29] font-semibold text-xs sm:text-sm border border-gray-200 shadow-2xs transition-all"
+                <Link
+                  href="/products-services"
+                  className="inline-flex items-center justify-center px-5 py-3 rounded-md border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-gray-700 font-semibold text-xs sm:text-sm transition-all shadow-2xs"
                 >
-                  <FileCheck2 className="w-4 h-4 text-[#064E32]" />
-                  <span>View Technical Specs</span>
-                </a>
+                  Explore Other Verticals
+                </Link>
               </div>
             </div>
 
-            {/* Right Column: Hero Facility Image */}
+            {/* Right Image Column */}
             <div className="lg:col-span-5">
-              <div className="relative w-full aspect-4/3 rounded-3xl overflow-hidden border-2 border-[#D4A72C]/40 shadow-xl bg-gray-900 group">
+              <div className="relative w-full aspect-16/11 rounded-2xl overflow-hidden border border-gray-200 shadow-md bg-gray-100">
                 <Image
                   src={heroImage}
                   alt={product.commodityName}
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 500px"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  sizes="(max-width: 1024px) 100vw, 550px"
+                  className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-                
-                {/* Image Overlay Label */}
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs">
-                  <span className="font-semibold drop-shadow-xs flex items-center gap-1.5">
-                    <Building2 className="w-4 h-4 text-[#F3C34D]" />
-                    <span>Commercial Agro Facility</span>
-                  </span>
-                  <span className="bg-black/60 backdrop-blur-xs px-2.5 py-1 rounded-full text-[11px] font-medium border border-white/20">
-                    High Biosecurity
-                  </span>
-                </div>
+              </div>
+
+              {/* Bottom Caption Bar */}
+              <div className="flex items-center justify-between text-[11.5px] text-gray-500 mt-2.5 px-1 font-medium">
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                  <span>Active Commercial Export Line</span>
+                </span>
+                <span className="text-gray-400">RJSC: C-207022/2026</span>
               </div>
             </div>
+
           </div>
         </div>
       </section>
 
-      {/* 3. COMPREHENSIVE TECHNICAL ATTRIBUTES & SPECIFICATIONS MATRIX */}
-      <section
-        id="specifications"
-        className="w-full py-12 sm:py-16 bg-white border-b border-[#E8EFE8]"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-            <span className="text-xs font-bold text-[#064E32] uppercase tracking-[2px] block mb-2">
-              Comprehensive Specifications
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#003F29]">
-              Technical & Operating Standards
-            </h2>
-            <p className="text-gray-600 text-sm sm:text-base mt-2.5">
-              Verified commercial specifications adhering to international food safety, veterinary biosecurity, and cold-chain compliance.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Spec 1: Breed / Species / Variety */}
-            <div className="bg-[#F9FCF8] rounded-2xl p-6 border border-[#E8EFE8] shadow-2xs hover:shadow-md hover:border-[#8CCF24]/50 transition-all flex flex-col justify-between">
-              <div>
-                <div className="w-10 h-10 rounded-xl bg-[#EAF5DC] text-[#064E32] flex items-center justify-center mb-4">
-                  <Sparkles className="w-5 h-5" />
-                </div>
-                <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-2">
-                  Breed / Species / Variety
-                </h3>
-                <p className="text-[14.5px] font-semibold text-[#003F29] leading-relaxed">
-                  {product.breedSpeciesVariety || "Standard Commercial Agro-Industrial Grade Formulations & Breeds"}
-                </p>
-              </div>
-              <span className="text-[11px] text-gray-400 mt-4 block pt-3 border-t border-gray-200/60">
-                Verified Genetic & Raw Material Authenticity
-              </span>
-            </div>
-
-            {/* Spec 2: Farming & Husbandry Method */}
-            <div className="bg-[#F9FCF8] rounded-2xl p-6 border border-[#E8EFE8] shadow-2xs hover:shadow-md hover:border-[#8CCF24]/50 transition-all flex flex-col justify-between">
-              <div>
-                <div className="w-10 h-10 rounded-xl bg-[#EAF5DC] text-[#064E32] flex items-center justify-center mb-4">
-                  <Building2 className="w-5 h-5" />
-                </div>
-                <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-2">
-                  Farming & Husbandry Method
-                </h3>
-                <p className="text-[14px] text-gray-700 leading-relaxed">
-                  {product.farmingHusbandryMethod || "High-density biosecure housing, automated nutritional delivery, and veterinary monitoring."}
-                </p>
-              </div>
-              <span className="text-[11px] text-gray-400 mt-4 block pt-3 border-t border-gray-200/60">
-                Continuous Climate & Health Monitoring
-              </span>
-            </div>
-
-            {/* Spec 3: Processing & Cold-Chain Technology */}
-            <div className="bg-[#F9FCF8] rounded-2xl p-6 border border-[#E8EFE8] shadow-2xs hover:shadow-md hover:border-[#8CCF24]/50 transition-all flex flex-col justify-between">
-              <div>
-                <div className="w-10 h-10 rounded-xl bg-[#EAF5DC] text-[#064E32] flex items-center justify-center mb-4">
-                  <ThermometerSnowflake className="w-5 h-5" />
-                </div>
-                <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-2">
-                  Processing & Cold-Chain Tech
-                </h3>
-                <p className="text-[14px] text-gray-700 leading-relaxed">
-                  {product.processingColdChainTech || "Continuous chilling lines, blast freezing (-35°C), and automated clean-in-place sanitation."}
-                </p>
-              </div>
-              <span className="text-[11px] text-gray-400 mt-4 block pt-3 border-t border-gray-200/60">
-                Unbroken Cold Chain Traceability
-              </span>
-            </div>
-
-            {/* Spec 4: Cuts & Packaging Formats */}
-            <div className="bg-[#F9FCF8] rounded-2xl p-6 border border-[#E8EFE8] shadow-2xs hover:shadow-md hover:border-[#8CCF24]/50 transition-all flex flex-col justify-between">
-              <div>
-                <div className="w-10 h-10 rounded-xl bg-[#EAF5DC] text-[#064E32] flex items-center justify-center mb-4">
-                  <Boxes className="w-5 h-5" />
-                </div>
-                <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-2">
-                  Packaging & Export Formats
-                </h3>
-                <p className="text-[14px] text-gray-700 leading-relaxed">
-                  {product.cutsPackagingFormats || "Calibrated individual vacuum packaging, bulk master export cartons, and tamper-evident barrier seals."}
-                </p>
-              </div>
-              <span className="text-[11px] text-gray-400 mt-4 block pt-3 border-t border-gray-200/60">
-                Retail & Industrial Bulk Ready
-              </span>
-            </div>
-
-            {/* Spec 5: Certifications & Compliance */}
-            <div className="bg-[#F9FCF8] rounded-2xl p-6 border border-[#E8EFE8] shadow-2xs hover:shadow-md hover:border-[#8CCF24]/50 transition-all flex flex-col justify-between">
-              <div>
-                <div className="w-10 h-10 rounded-xl bg-[#EAF5DC] text-[#064E32] flex items-center justify-center mb-4">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-                <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-2">
-                  Certifications & Standards
-                </h3>
-                <p className="text-[14px] text-emerald-800 font-medium leading-relaxed">
-                  {product.certificationsStandards || "ISO 22000, HACCP, Halal Certified, Department of Livestock Services (DLS) Approved."}
-                </p>
-              </div>
-              <span className="text-[11px] text-gray-400 mt-4 block pt-3 border-t border-gray-200/60">
-                International Export Regulatory Accreditation
-              </span>
-            </div>
-
-            {/* Spec 6: Export Logistics & Shipping */}
-            <div className="bg-[#F9FCF8] rounded-2xl p-6 border border-[#E8EFE8] shadow-2xs hover:shadow-md hover:border-[#8CCF24]/50 transition-all flex flex-col justify-between">
-              <div>
-                <div className="w-10 h-10 rounded-xl bg-[#EAF5DC] text-[#064E32] flex items-center justify-center mb-4">
-                  <Ship className="w-5 h-5" />
-                </div>
-                <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-2">
-                  Export Logistics & Shipping
-                </h3>
-                <p className="text-[14px] text-gray-700 leading-relaxed">
-                  {product.exportLogisticsShipping || "Direct multimodal refrigerated dispatch from Chattogram industrial corridor to global ports."}
-                </p>
-              </div>
-              <span className="text-[11px] text-gray-400 mt-4 block pt-3 border-t border-gray-200/60">
-                Air Freight & Maritime Reefer Access
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. LIFECYCLE & OPERATIONS JOURNEY (5-Step Production Pipeline) */}
+      {/* SECTION 2: COMMERCIAL LIFECYCLE PIPELINE */}
       {lifecycleSteps.length > 0 && (
-        <section className="w-full py-12 sm:py-16 bg-[#FAFCF8] border-b border-[#E8EFE8]">
+        <section className="w-full py-14 sm:py-18 bg-[#FAFAFA] border-b border-gray-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-              <span className="text-xs font-bold text-[#064E32] uppercase tracking-[2px] block mb-2">
-                Operational Lifecycle
+            
+            {/* Section Header */}
+            <div className="text-center max-w-3xl mx-auto mb-12">
+              <span className="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#B45309] bg-[#FEF3C7] border border-[#FCD34D] mb-3">
+                Commercial Lifecycle Pipeline
               </span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#003F29]">
-                5-Stage Farm-to-Market Journey
+              <h2 className="text-2xl sm:text-3xl md:text-[32px] font-bold text-gray-900 tracking-tight leading-snug mb-3">
+                From Ethical Production to Global Culinary Excellence
               </h2>
-              <p className="text-gray-600 text-sm sm:text-base mt-2">
-                Every stage is bio-tracked to preserve freshness, animal welfare, and nutritional purity.
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-2xl mx-auto">
+                Complete institutional supply chain governance ensuring certified Halal standards, cryogenic cold-chain integrity, and direct maritime export logistics.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
-              {lifecycleSteps.map((step) => {
-                const stepImg = step.imageUrl || fallbackImage;
-                return (
+            {/* 5-Step Cards Grid: 3 on top row, 2 centered below */}
+            <div className="space-y-6">
+              {/* Row 1: Steps 1, 2, 3 */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {lifecycleSteps.slice(0, 3).map((step, idx) => (
                   <div
                     key={step.stepNumber}
-                    className="bg-white rounded-2xl border border-[#E8EFE8] overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col group"
+                    className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col"
                   >
-                    {/* Step Image Thumbnail */}
-                    <div className="relative w-full aspect-16/10 bg-gray-100 overflow-hidden">
-                      <Image
-                        src={stepImg}
-                        alt={step.title}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                      <div className="absolute top-2.5 left-2.5 bg-[#003F29] text-white text-[11px] font-bold px-2 py-0.5 rounded-md shadow-xs">
-                        Stage 0{step.stepNumber}
-                      </div>
+                    {/* Top Step Label */}
+                    <div className="px-4 py-2.5 border-b border-gray-100 bg-white">
+                      <span className="text-[11px] font-bold text-[#D97706] tracking-wide uppercase">
+                        {defaultStepLabels[idx] || `▸ STEP ${idx + 1}`}
+                      </span>
                     </div>
 
-                    {/* Step Details */}
+                    {/* Step Image */}
+                    <div className="relative w-full aspect-16/10 bg-gray-100 overflow-hidden">
+                      <Image
+                        src={step.imageUrl || fallbackImage}
+                        alt={step.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover"
+                      />
+                    </div>
+
+                    {/* Step Content */}
                     <div className="p-4 flex-1 flex flex-col justify-between">
-                      <div>
-                        <h4 className="font-bold text-[#003F29] text-[14px] leading-snug mb-1.5 line-clamp-2">
+                      <h4 className="font-bold text-gray-900 text-[14px] leading-snug mb-1">
+                        {step.title}
+                      </h4>
+                      {step.description && (
+                        <p className="text-gray-500 text-xs leading-relaxed line-clamp-2">
+                          {step.description}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Row 2: Steps 4, 5 (Centered) */}
+              {lifecycleSteps.length > 3 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                  {lifecycleSteps.slice(3, 5).map((step, idx) => (
+                    <div
+                      key={step.stepNumber}
+                      className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col"
+                    >
+                      {/* Top Step Label */}
+                      <div className="px-4 py-2.5 border-b border-gray-100 bg-white">
+                        <span className="text-[11px] font-bold text-[#D97706] tracking-wide uppercase">
+                          {defaultStepLabels[idx + 3] || `▸ STEP ${idx + 4}`}
+                        </span>
+                      </div>
+
+                      {/* Step Image */}
+                      <div className="relative w-full aspect-16/10 bg-gray-100 overflow-hidden">
+                        <Image
+                          src={step.imageUrl || fallbackImage}
+                          alt={step.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          className="object-cover"
+                        />
+                      </div>
+
+                      {/* Step Content */}
+                      <div className="p-4 flex-1 flex flex-col justify-between">
+                        <h4 className="font-bold text-gray-900 text-[14px] leading-snug mb-1">
                           {step.title}
                         </h4>
                         {step.description && (
-                          <p className="text-gray-500 text-xs leading-relaxed line-clamp-3">
+                          <p className="text-gray-500 text-xs leading-relaxed line-clamp-2">
                             {step.description}
                           </p>
                         )}
                       </div>
-                      <div className="pt-2.5 mt-2 border-t border-gray-100 flex items-center justify-between text-[11px] text-[#064E32] font-semibold">
-                        <span>Quality Verified</span>
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  ))}
+                </div>
+              )}
             </div>
+
           </div>
         </section>
       )}
 
-      {/* 5. COMMERCIAL TRADE INQUIRY & OFFTAKE SECTION */}
-      <section
-        id="trade-inquiry"
-        className="w-full py-12 sm:py-16 bg-gradient-to-r from-[#003F29] via-[#064E32] to-[#043322] text-white"
-      >
+      {/* SECTION 3: TWO-COLUMN SPECIFICATIONS & TRADE INQUIRY */}
+      <section className="w-full py-14 sm:py-18 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             
-            <div className="lg:col-span-7">
-              <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#A6E51B] text-[#003F29] mb-3">
-                Commercial Partnerships & Bulk Supply
-              </span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight mb-3">
-                Partner with Merchants Agro Valley
-              </h2>
-              <p className="text-gray-200 text-sm sm:text-base leading-relaxed mb-6 max-w-xl">
-                We supply international importers, hotel & restaurant chains, corporate retailers, and industrial feed processors with guaranteed quality and year-round volume consistency.
-              </p>
+            {/* LEFT COLUMN: 6 SPECIFICATION CARDS & EXPORT GUARANTEE (7 COLS) */}
+            <div className="lg:col-span-7 space-y-8">
+              {/* Column Header */}
+              <div>
+                <span className="inline-block px-3 py-1 rounded-full text-[10.5px] font-bold uppercase tracking-wider text-[#9B1C1C] bg-[#FDE8E8] border border-[#F8B4B4] mb-2.5">
+                  Divisional Capabilities & Standards
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight leading-snug mb-2">
+                  Technical Specifications & Governance
+                </h2>
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  Comprehensive operational overview aligned with British Merchants Corporate Agro Profile.
+                </p>
+              </div>
 
-              <div className="space-y-3 text-sm text-gray-200">
-                <div className="flex items-center gap-3">
-                  <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-4 h-4 text-[#A6E51B]" />
+              {/* 6 Specification Item Cards */}
+              <div className="space-y-4">
+                {/* 1. Breed / Species / Variety */}
+                <div className="bg-[#FAFBF9] rounded-xl p-5 border border-gray-200 flex items-start gap-4 shadow-2xs">
+                  <div className="w-10 h-10 rounded-lg bg-[#FDE8E8] text-[#C81E1E] flex items-center justify-center shrink-0 mt-0.5">
+                    <Dna className="w-5 h-5" />
                   </div>
-                  <span>Custom packaging, private labeling, and port-side FOB/CIF contracting.</span>
+                  <div className="flex-1 min-w-0">
+                    <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider block mb-1">
+                      Breed / Species / Variety
+                    </span>
+                    <p className="text-xs sm:text-[13px] text-gray-800 leading-relaxed font-medium">
+                      {product.breedSpeciesVariety || "Standard Commercial Agro-Industrial Grade Formulations & Breeds"}
+                    </p>
+                  </div>
                 </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-4 h-4 text-[#A6E51B]" />
+
+                {/* 2. Farming & Husbandry Method */}
+                <div className="bg-[#FAFBF9] rounded-xl p-5 border border-gray-200 flex items-start gap-4 shadow-2xs">
+                  <div className="w-10 h-10 rounded-lg bg-[#FDE8E8] text-[#C81E1E] flex items-center justify-center shrink-0 mt-0.5">
+                    <Building2 className="w-5 h-5" />
                   </div>
-                  <span>Third-party laboratory analysis and international export health certificates provided.</span>
+                  <div className="flex-1 min-w-0">
+                    <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider block mb-1">
+                      Farming & Husbandry Method
+                    </span>
+                    <p className="text-xs sm:text-[13px] text-gray-800 leading-relaxed font-medium">
+                      {product.farmingHusbandryMethod || "High-density biosecure housing, automated nutritional delivery, and continuous veterinary quarantine."}
+                    </p>
+                  </div>
+                </div>
+
+                {/* 3. Processing & Cold-Chain Technology */}
+                <div className="bg-[#FAFBF9] rounded-xl p-5 border border-gray-200 flex items-start gap-4 shadow-2xs">
+                  <div className="w-10 h-10 rounded-lg bg-[#FDE8E8] text-[#C81E1E] flex items-center justify-center shrink-0 mt-0.5">
+                    <ThermometerSnowflake className="w-5 h-5" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider block mb-1">
+                      Processing & Cold-Chain Technology
+                    </span>
+                    <p className="text-xs sm:text-[13px] text-gray-800 leading-relaxed font-medium">
+                      {product.processingColdChainTech || "Medical-grade stainless-steel Halal abattoir with continuous chilling lines, 0°C to 2°C rapid carcass chilling, and -40°C cryogenic blast freezing."}
+                    </p>
+                  </div>
+                </div>
+
+                {/* 4. Available Cuts & Packaging Formats */}
+                <div className="bg-[#FAFBF9] rounded-xl p-5 border border-gray-200 flex items-start gap-4 shadow-2xs">
+                  <div className="w-10 h-10 rounded-lg bg-[#FDE8E8] text-[#C81E1E] flex items-center justify-center shrink-0 mt-0.5">
+                    <Boxes className="w-5 h-5" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider block mb-1">
+                      Available Cuts & Packaging Formats
+                    </span>
+                    <p className="text-xs sm:text-[13px] text-gray-800 leading-relaxed font-medium">
+                      {product.cutsPackagingFormats || "Vacuum skin packaging (VSP), prime cuts (Ribeye, Tenderloin, Striploin, Chops), and heavy-duty 5-ply export master cartons."}
+                    </p>
+                  </div>
+                </div>
+
+                {/* 5. Certifications & Food Safety Standards */}
+                <div className="bg-[#FAFBF9] rounded-xl p-5 border border-gray-200 flex items-start gap-4 shadow-2xs">
+                  <div className="w-10 h-10 rounded-lg bg-[#FDE8E8] text-[#C81E1E] flex items-center justify-center shrink-0 mt-0.5">
+                    <ShieldCheck className="w-5 h-5" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider block mb-1">
+                      Certifications & Food Safety Standards
+                    </span>
+                    <p className="text-xs sm:text-[13px] text-gray-800 leading-relaxed font-medium">
+                      {product.certificationsStandards || "100% Halal Certified (Islamic Foundation), HACCP & GMP certified abattoir, ISO 22000, and DLS Veterinary Health Clearance."}
+                    </p>
+                  </div>
+                </div>
+
+                {/* 6. Export Logistics & Shipping Mode */}
+                <div className="bg-[#FAFBF9] rounded-xl p-5 border border-gray-200 flex items-start gap-4 shadow-2xs">
+                  <div className="w-10 h-10 rounded-lg bg-[#FDE8E8] text-[#C81E1E] flex items-center justify-center shrink-0 mt-0.5">
+                    <Ship className="w-5 h-5" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider block mb-1">
+                      Export Logistics & Shipping Mode
+                    </span>
+                    <p className="text-xs sm:text-[13px] text-gray-800 leading-relaxed font-medium">
+                      {product.exportLogisticsShipping || "40ft High-Cube Super Reefer (-20°C to -25°C) continuous temperature telematics via Chattogram/Mongla ports directly to UK, Europe, and GCC markets."}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* The British Merchants Export Guarantee Box */}
+              <div className="bg-[#FAFBF9] rounded-xl p-6 border border-gray-200 shadow-2xs">
+                <h4 className="text-sm font-bold text-gray-900 mb-1.5">
+                  The Merchants AgroValley Export Guarantee
+                </h4>
+                <p className="text-xs text-gray-500 leading-relaxed mb-4">
+                  Every commercial contract is backed by rigorous institutional governance and quality assurance.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-gray-700 font-medium">
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>100% Farm-to-Fork Batch Traceability</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>Confirmed Irrevocable Letters of Credit (L/C)</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>Independent SGS / Bureau Veritas Pre-Shipment Audit</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>Direct Tier-1 Carrier Ocean Line Contracts</span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="bg-white rounded-3xl p-6 sm:p-7 text-gray-800 shadow-2xl border-2 border-[#D4A72C]/40">
-                <h3 className="text-lg font-bold text-[#003F29] mb-1">
-                  Commercial Trade Inquiry
+            {/* RIGHT COLUMN: STICKY TRADE INQUIRY & QUOTATION FORM (5 COLS) */}
+            <div className="lg:col-span-5 lg:sticky lg:top-24">
+              <div
+                id="trade-inquiry-card"
+                className="bg-white rounded-2xl p-6 sm:p-7 border border-gray-200 shadow-lg"
+              >
+                {/* Form Header */}
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-1">
+                  Trade Inquiry & Quotation
                 </h3>
-                <p className="text-xs text-gray-500 mb-5">
-                  Direct inquiry for: <span className="font-semibold text-[#064E32]">{product.commodityName}</span>
+                <p className="text-xs text-gray-500 leading-relaxed mb-5">
+                  Submit your volume requirements for <span className="font-semibold text-gray-800">{product.commodityName}</span>. Our international commercial desk responds within 24 hours.
                 </p>
 
-                <form
-                  action="/who-we-are#contact"
-                  method="GET"
-                  className="space-y-3.5"
-                >
-                  <input
-                    type="hidden"
-                    name="product"
-                    value={product.commodityName}
-                  />
+                {/* Form Inputs */}
+                <form action="/who-we-are#contact" method="GET" className="space-y-4">
+                  {/* Selected Commodity / Service */}
                   <div>
-                    <label className="text-[11.5px] font-bold text-gray-500 uppercase block mb-1">
-                      Organization / Company
+                    <label className="text-[11.5px] font-semibold text-gray-600 block mb-1">
+                      Selected Commodity / Service
+                    </label>
+                    <input
+                      type="text"
+                      readOnly
+                      value={product.commodityName}
+                      className="w-full px-3.5 py-2.5 bg-gray-50 rounded-lg border border-gray-200 text-xs text-gray-800 font-medium focus:outline-hidden"
+                    />
+                  </div>
+
+                  {/* Buyer / Contact Name */}
+                  <div>
+                    <label className="text-[11.5px] font-semibold text-gray-600 block mb-1">
+                      Buyer / Contact Name <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
                       required
-                      placeholder="e.g. British Trading Corp or Domestic Hotel"
-                      className="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs text-gray-800 focus:outline-hidden focus:ring-2 focus:ring-[#064E32]"
+                      placeholder="e.g. Jonathan Davis"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-xs text-gray-800 focus:outline-hidden focus:ring-2 focus:ring-[#C81E1E] focus:border-transparent transition-all"
                     />
                   </div>
+
+                  {/* Corporate Email */}
                   <div>
-                    <label className="text-[11.5px] font-bold text-gray-500 uppercase block mb-1">
-                      Business Email / Phone
+                    <label className="text-[11.5px] font-semibold text-gray-600 block mb-1">
+                      Corporate Email <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      placeholder="e.g. j.davis@globalfoods.co.uk"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-xs text-gray-800 focus:outline-hidden focus:ring-2 focus:ring-[#C81E1E] focus:border-transparent transition-all"
+                    />
+                  </div>
+
+                  {/* Phone / WhatsApp */}
+                  <div>
+                    <label className="text-[11.5px] font-semibold text-gray-600 block mb-1">
+                      Phone / WhatsApp <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      placeholder="e.g. +44 20 7946 0912"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-xs text-gray-800 focus:outline-hidden focus:ring-2 focus:ring-[#C81E1E] focus:border-transparent transition-all"
+                    />
+                  </div>
+
+                  {/* Company / Importer Name */}
+                  <div>
+                    <label className="text-[11.5px] font-semibold text-gray-600 block mb-1">
+                      Company / Importer Name
                     </label>
                     <input
                       type="text"
-                      required
-                      placeholder="trade@company.com / +880..."
-                      className="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs text-gray-800 focus:outline-hidden focus:ring-2 focus:ring-[#064E32]"
+                      placeholder="e.g. Anglo-European Wholesale Ltd."
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-xs text-gray-800 focus:outline-hidden focus:ring-2 focus:ring-[#C81E1E] focus:border-transparent transition-all"
                     />
                   </div>
+
+                  {/* Target Volume / Containers */}
                   <div>
-                    <label className="text-[11.5px] font-bold text-gray-500 uppercase block mb-1">
-                      Volume / Requirements
+                    <label className="text-[11.5px] font-semibold text-gray-600 block mb-1">
+                      Target Volume / Containers
+                    </label>
+                    <select
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-xs text-gray-800 focus:outline-hidden focus:ring-2 focus:ring-[#C81E1E] focus:border-transparent transition-all bg-white"
+                    >
+                      <option value="500 MT">500 Metric Tons</option>
+                      <option value="1 FCL">1 FCL (Full Container Load)</option>
+                      <option value="5 FCL">5 FCL</option>
+                      <option value="10+ FCL">10+ FCL Continuous Contract</option>
+                      <option value="Trial">Trial / Sample Shipment</option>
+                    </select>
+                  </div>
+
+                  {/* Destination Port & Cut Specifications */}
+                  <div>
+                    <label className="text-[11.5px] font-semibold text-gray-600 block mb-1">
+                      Destination Port & Cut Specifications
                     </label>
                     <textarea
-                      rows={2}
-                      placeholder="Estimated monthly volume, destination port, or specific cuts..."
-                      className="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs text-gray-800 focus:outline-hidden focus:ring-2 focus:ring-[#064E32] resize-none"
+                      rows={3}
+                      placeholder="Specify target destination port: e.g. Felixstowe, Rotterdam, Jebel Ali, packaging requirements, or delivery schedule..."
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-xs text-gray-800 focus:outline-hidden focus:ring-2 focus:ring-[#C81E1E] focus:border-transparent transition-all resize-none"
                     />
                   </div>
+
+                  {/* Submit Button */}
                   <button
                     type="submit"
-                    className="w-full py-3 rounded-full bg-[#003F29] hover:bg-[#064E32] text-white font-semibold text-xs tracking-wide transition-all shadow-md cursor-pointer"
+                    className="w-full py-3.5 rounded-md bg-[#C81E1E] hover:bg-[#A51818] text-white font-semibold text-xs tracking-wider uppercase transition-all shadow-sm hover:shadow-md cursor-pointer flex items-center justify-center gap-2"
                   >
-                    Submit Commercial Offtake Request
+                    <span>Submit Trade Inquiry</span>
+                    <ArrowRight className="w-4 h-4" />
                   </button>
+
+                  {/* Confidentiality Lock Notice */}
+                  <div className="flex items-center justify-center gap-1.5 text-[11px] text-gray-400 pt-1 text-center">
+                    <Lock className="w-3 h-3 text-[#D97706]" />
+                    <span>Strictly Confidential & Protected by Commercial Trade Governance.</span>
+                  </div>
                 </form>
               </div>
             </div>
+
           </div>
         </div>
       </section>
-
-      {/* 6. RELATED OPERATIONS IN SAME DIVISION */}
-      {relatedProducts.length > 0 && (
-        <section className="w-full py-12 sm:py-16 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-10">
-              <div>
-                <span className="text-xs font-bold text-[#064E32] uppercase tracking-[2px] block mb-1">
-                  Explore More
-                </span>
-                <h3 className="text-2xl sm:text-3xl font-bold text-[#003F29]">
-                  Related Agro Operations
-                </h3>
-              </div>
-              <Link
-                href="/products-services"
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#064E32] hover:text-[#002D1B] mt-2 sm:mt-0"
-              >
-                <span>View Full Portfolio</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {relatedProducts.map((rel) => {
-                const relImg = rel.image || fallbackImage;
-                const relUrl = `/products-services${rel.slug}`;
-                return (
-                  <Link
-                    key={rel.id}
-                    href={relUrl}
-                    className="group bg-[#F9FCF8] rounded-2xl border border-[#E8EFE8] overflow-hidden shadow-2xs hover:shadow-lg hover:border-[#8CCF24]/50 transition-all flex flex-col"
-                  >
-                    <div className="relative w-full aspect-16/10 bg-gray-100 overflow-hidden">
-                      <Image
-                        src={relImg}
-                        alt={rel.commodityName}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                      {rel.cardBadgeText && (
-                        <div className="absolute top-3 left-3 bg-[#EAF5DC] text-[#064E32] text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-[#8CCF24]/40 shadow-xs">
-                          {rel.cardBadgeText}
-                        </div>
-                      )}
-                    </div>
-                    <div className="p-5 flex-1 flex flex-col justify-between">
-                      <div>
-                        <h4 className="font-bold text-[#003F29] group-hover:text-[#064E32] text-base leading-snug transition-colors line-clamp-2 mb-2">
-                          {rel.commodityName}
-                        </h4>
-                        <p className="text-xs text-gray-500 line-clamp-2 leading-relaxed">
-                          {rel.description}
-                        </p>
-                      </div>
-                      <div className="pt-3 mt-4 border-t border-gray-200/60 flex items-center justify-between text-xs font-semibold text-[#064E32]">
-                        <span>View Details</span>
-                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                      </div>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      )}
     </main>
   );
 }
