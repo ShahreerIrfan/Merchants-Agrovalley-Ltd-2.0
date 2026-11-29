@@ -227,7 +227,7 @@ export default function ProductsArchiveClient({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+        <div className="flex flex-wrap justify-center gap-6 sm:gap-7">
           {paginatedProducts.map((product) => {
             const fallbackImage = "/services/cattle/primary.jpg";
             const imageUrl = product.image || fallbackImage;
@@ -235,7 +235,7 @@ export default function ProductsArchiveClient({
             return (
               <div
                 key={product.id}
-                className="group bg-white rounded-2xl sm:rounded-3xl border border-[#E8EFE8] overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_36px_rgba(6,78,50,0.12)] hover:border-[#8CCF24]/50 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1"
+                className="w-full md:w-[calc(50%-14px)] lg:w-[calc((100%-56px)/3)] max-w-md md:max-w-none group bg-white rounded-2xl sm:rounded-3xl border border-[#E8EFE8] overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_36px_rgba(6,78,50,0.12)] hover:border-[#8CCF24]/50 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1"
               >
                 <div>
                   {/* 1. Full-Width Photo / Image across Top */}
