@@ -15,6 +15,8 @@ export interface LifecycleImagePayload {
 export interface ProductItem {
   id: string;
   commodityName: string;
+  serviceTitle?: string | null;
+  shortDescription?: string | null;
   slug: string;
   division: string | null;
   cardBadgeText: string | null;
@@ -50,6 +52,8 @@ export async function getProductsAction(): Promise<{
     const products: ProductItem[] = records.map((p) => ({
       id: p.id,
       commodityName: p.commodityName,
+      serviceTitle: p.serviceTitle,
+      shortDescription: p.shortDescription,
       slug: p.slug,
       division: p.division,
       cardBadgeText: p.cardBadgeText,
@@ -82,6 +86,8 @@ export async function getProductsAction(): Promise<{
 // 2. CREATE: Register new product / service
 export async function createProductAction(data: {
   commodityName: string;
+  serviceTitle?: string;
+  shortDescription?: string;
   slug?: string;
   division?: string;
   cardBadgeText?: string;
@@ -123,6 +129,8 @@ export async function createProductAction(data: {
     const created = await prisma.product.create({
       data: {
         commodityName,
+        serviceTitle: data.serviceTitle?.trim() || null,
+        shortDescription: data.shortDescription?.trim() || null,
         slug,
         division: data.division?.trim() || null,
         cardBadgeText: data.cardBadgeText?.trim() || data.division?.trim() || null,
@@ -148,6 +156,8 @@ export async function createProductAction(data: {
       product: {
         id: created.id,
         commodityName: created.commodityName,
+        serviceTitle: created.serviceTitle,
+        shortDescription: created.shortDescription,
         slug: created.slug,
         division: created.division,
         cardBadgeText: created.cardBadgeText,
@@ -177,6 +187,8 @@ export async function updateProductAction(
   id: string,
   data: {
     commodityName?: string;
+    serviceTitle?: string;
+    shortDescription?: string;
     slug?: string;
     division?: string;
     cardBadgeText?: string;
@@ -223,6 +235,8 @@ export async function updateProductAction(
       where: { id },
       data: {
         ...(commodityName ? { commodityName } : {}),
+        ...(data.serviceTitle !== undefined ? { serviceTitle: data.serviceTitle?.trim() || null } : {}),
+        ...(data.shortDescription !== undefined ? { shortDescription: data.shortDescription?.trim() || null } : {}),
         ...(slug ? { slug } : {}),
         ...(data.division !== undefined ? { division: data.division?.trim() || null } : {}),
         ...(data.cardBadgeText !== undefined ? { cardBadgeText: data.cardBadgeText?.trim() || null } : {}),
@@ -248,6 +262,8 @@ export async function updateProductAction(
       product: {
         id: updated.id,
         commodityName: updated.commodityName,
+        serviceTitle: updated.serviceTitle,
+        shortDescription: updated.shortDescription,
         slug: updated.slug,
         division: updated.division,
         cardBadgeText: updated.cardBadgeText,

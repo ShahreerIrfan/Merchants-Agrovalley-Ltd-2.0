@@ -40,6 +40,8 @@ export function normalizeLifecycleSteps(data: unknown): LifecycleStep[] {
 export interface ProductArchiveItem {
   id: string;
   commodityName: string;
+  serviceTitle?: string | null;
+  shortDescription?: string | null;
   slug: string;
   division: string | null;
   cardBadgeText: string | null;
@@ -84,6 +86,8 @@ export const getArchiveProducts = unstable_cache(
       return records.map((r) => ({
         id: r.id,
         commodityName: r.commodityName,
+        serviceTitle: r.serviceTitle,
+        shortDescription: r.shortDescription,
         slug: r.slug,
         division: r.division,
         cardBadgeText: r.cardBadgeText,
@@ -134,6 +138,8 @@ export const getProductBySlug = unstable_cache(
       return {
         id: record.id,
         commodityName: record.commodityName,
+        serviceTitle: record.serviceTitle,
+        shortDescription: record.shortDescription,
         slug: record.slug,
         division: record.division,
         cardBadgeText: record.cardBadgeText,
@@ -183,6 +189,8 @@ export const getRelatedProducts = unstable_cache(
       return records.map((r) => ({
         id: r.id,
         commodityName: r.commodityName,
+        serviceTitle: r.serviceTitle,
+        shortDescription: r.shortDescription,
         slug: r.slug,
         division: r.division,
         cardBadgeText: r.cardBadgeText,

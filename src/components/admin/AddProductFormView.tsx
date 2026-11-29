@@ -50,12 +50,22 @@ export default function AddProductFormView({
   const [categoryId, setCategoryId] = useState<string>(initialData?.categoryId || "");
 
   // 1. Basic Information State
-  const [commodityName, setCommodityName] = useState(initialData?.commodityName || "");
+  const [serviceTitle, setServiceTitle] = useState(
+    initialData?.serviceTitle || initialData?.commodityName || ""
+  );
+  const [commodityName, setCommodityName] = useState(
+    initialData?.commodityName || initialData?.serviceTitle || ""
+  );
+  const [shortDescription, setShortDescription] = useState(
+    initialData?.shortDescription || initialData?.description || ""
+  );
+  const [description, setDescription] = useState(
+    initialData?.description || initialData?.shortDescription || ""
+  );
   const [targetDivision, setTargetDivision] = useState(
     initialData?.division || ""
   );
   const [cardBadgeText, setCardBadgeText] = useState(initialData?.cardBadgeText || initialData?.division || "");
-  const [description, setDescription] = useState(initialData?.description || "");
 
   // Sync / fetch dynamic categories
   React.useEffect(() => {
@@ -81,8 +91,9 @@ export default function AddProductFormView({
   }, [categories]);
 
   // Auto-generate URL slug
-  const generatedSlug = commodityName
-    ? `/${commodityName
+  const slugBase = serviceTitle || commodityName;
+  const generatedSlug = slugBase
+    ? `/${slugBase
         .toLowerCase()
         .trim()
         .replace(/[^a-z0-9]+/g, "-")
@@ -250,14 +261,17 @@ export default function AddProductFormView({
     e.preventDefault();
     const errors: string[] = [];
 
-    if (!commodityName.trim()) {
-      errors.push("Commodity / Service Name is required.");
+    const finalTitle = serviceTitle.trim() || commodityName.trim();
+    const finalDesc = shortDescription.trim() || description.trim();
+
+    if (!finalTitle) {
+      errors.push("Services and Products Title is required.");
     }
     if (!targetDivision) {
       errors.push("Target Division / Category is required.");
     }
-    if (!description.trim()) {
-      errors.push("Description (Shown on Homepage Card) is required.");
+    if (!finalDesc) {
+      errors.push("Short Description is required.");
     }
     if (displayOrder < 0 || isNaN(displayOrder)) {
       errors.push("Display Order must be a valid non-negative integer.");
@@ -285,11 +299,13 @@ export default function AddProductFormView({
 
       if (mode === "edit" && initialData?.id) {
         const res = await updateProductAction(initialData.id, {
-          commodityName: commodityName.trim(),
+          commodityName: finalTitle,
+          serviceTitle: finalTitle,
+          shortDescription: finalDesc,
           categoryId: categoryId || undefined,
           division: effectiveDivision,
           cardBadgeText: effectiveBadge,
-          description: description.trim(),
+          description: finalDesc,
           image: mainImagePreview,
           breedSpeciesVariety: breedSpeciesVariety.trim() || undefined,
           farmingHusbandryMethod: farmingHusbandryMethod.trim() || undefined,
@@ -313,11 +329,13 @@ export default function AddProductFormView({
         }
       } else {
         const res = await createProductAction({
-          commodityName: commodityName.trim(),
+          commodityName: finalTitle,
+          serviceTitle: finalTitle,
+          shortDescription: finalDesc,
           categoryId: categoryId || undefined,
           division: effectiveDivision,
           cardBadgeText: effectiveBadge,
-          description: description.trim(),
+          description: finalDesc,
           image: mainImagePreview,
           breedSpeciesVariety: breedSpeciesVariety.trim() || undefined,
           farmingHusbandryMethod: farmingHusbandryMethod.trim() || undefined,
@@ -431,17 +449,20 @@ export default function AddProductFormView({
 
               {/* Form Fields */}
               <div className="space-y-4">
-                {/* 1. Commodity / Service Name * */}
+                {/* 1. Services and Products Title * */}
                 <div>
                   <label className="block text-[13px] font-bold text-gray-700 mb-1.5">
-                    Commodity / Service Name <span className="text-red-500">*</span>
+                    Services and Products Title <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
                     required
-                    value={commodityName}
-                    onChange={(e) => setCommodityName(e.target.value)}
-                    placeholder="e.g. Premium Basmati Rice"
+                    value={serviceTitle}
+                    onChange={(e) => {
+                      setServiceTitle(e.target.value);
+                      setCommodityName(e.target.value);
+                    }}
+                    placeholder="e.g. Commercial Cattle Farming & Halal Beef Export"
                     className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-[13.5px] text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013D26]/20 focus:border-[#013D26] transition-all"
                   />
                   {generatedSlug && (
@@ -500,27 +521,30 @@ export default function AddProductFormView({
                   />
                 </div>
 
-                {/* 4. Description (Shown on Homepage Card) * */}
+                {/* 4. Short Description * */}
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
                     <label className="text-[13px] font-bold text-gray-700">
-                      Description (Shown on Homepage Card) <span className="text-red-500">*</span>
+                      Short Description <span className="text-red-500">*</span>
                     </label>
                     <span
                       className={`text-[11.5px] font-mono font-medium ${
-                        description.length >= 500 ? "text-red-600 font-bold" : "text-gray-400"
+                        shortDescription.length >= 500 ? "text-red-600 font-bold" : "text-gray-400"
                       }`}
                     >
-                      {description.length}/500
+                      {shortDescription.length}/500
                     </span>
                   </div>
                   <textarea
                     required
                     maxLength={500}
                     rows={4}
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                    placeholder="High-quality essentials delivered with reliability, durability, and strong brand value."
+                    value={shortDescription}
+                    onChange={(e) => {
+                      setShortDescription(e.target.value);
+                      setDescription(e.target.value);
+                    }}
+                    placeholder="Brief summary of products & services shown on archive cards and hero section..."
                     className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-[13.5px] text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013D26]/20 focus:border-[#013D26] transition-all leading-relaxed"
                   />
                 </div>
