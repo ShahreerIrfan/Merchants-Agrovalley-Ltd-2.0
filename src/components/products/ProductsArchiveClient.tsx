@@ -3,7 +3,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import {
   Search,
   Layers,
@@ -28,6 +28,7 @@ export default function ProductsArchiveClient({
   products,
   categories,
 }: ProductsArchiveClientProps) {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const initialDivision = searchParams.get("division") || "all";
   const initialCategory = searchParams.get("category") || "all";
@@ -96,11 +97,17 @@ export default function ProductsArchiveClient({
     return filteredProducts.slice(start, start + ITEMS_PER_PAGE);
   }, [filteredProducts, currentPage]);
 
+  const isFiltered =
+    searchQuery.trim() !== "" ||
+    selectedDivision !== "all" ||
+    selectedCategory !== "all";
+
   const handleResetFilters = () => {
     setSearchQuery("");
     setSelectedDivision("all");
     setSelectedCategory("all");
     setCurrentPage(1);
+    router.push("/products-services", { scroll: false });
   };
 
   return (
@@ -125,15 +132,15 @@ export default function ProductsArchiveClient({
       <div className="bg-white rounded-2xl border border-[#E8EFE8] shadow-[0_2px_12px_rgba(0,0,0,0.04)] p-3 sm:p-4 mb-8 sm:mb-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-4 items-center">
           
-          {/* Search Input (5 Cols on LG) */}
-          <div className="lg:col-span-5 relative">
+          {/* Search Input (4 Cols on LG, Full width on SM) */}
+          <div className="sm:col-span-2 lg:col-span-4 relative">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search products or services..."
-              className="w-full pl-10 pr-4 py-2.5 bg-[#F9FCF8] rounded-xl border border-[#E8EFE8] text-[13.5px] text-gray-800 placeholder:text-gray-400 focus:outline-hidden focus:ring-2 focus:ring-[#064E32] focus:bg-white transition-all"
+              className="w-full h-11 pl-10 pr-9 bg-[#F9FCF8] rounded-xl border border-[#E8EFE8] text-[13.5px] text-gray-800 placeholder:text-gray-400 focus:outline-hidden focus:ring-2 focus:ring-[#064E32] focus:bg-white transition-all"
             />
             {searchQuery && (
               <button
@@ -147,15 +154,15 @@ export default function ProductsArchiveClient({
             )}
           </div>
 
-          {/* All Divisions Filter (3 Cols on LG) */}
-          <div className="lg:col-span-3 relative">
+          {/* All Divisions Filter (3 Cols on LG, 1 Col on SM) */}
+          <div className="sm:col-span-1 lg:col-span-3 relative">
             <div className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#064E32]">
               <Layers className="w-4 h-4" />
             </div>
             <select
               value={selectedDivision}
               onChange={(e) => setSelectedDivision(e.target.value)}
-              className="w-full pl-10 pr-8 py-2.5 bg-[#F9FCF8] rounded-xl border border-[#E8EFE8] text-[13px] font-medium text-[#064E32] focus:outline-hidden focus:ring-2 focus:ring-[#064E32] focus:bg-white transition-all appearance-none cursor-pointer"
+              className="w-full h-11 pl-10 pr-8 bg-[#F9FCF8] rounded-xl border border-[#E8EFE8] text-[13px] font-medium text-[#064E32] focus:outline-hidden focus:ring-2 focus:ring-[#064E32] focus:bg-white transition-all appearance-none cursor-pointer truncate"
             >
               <option value="all">All Divisions</option>
               {categories.map((c) => (
@@ -169,15 +176,15 @@ export default function ProductsArchiveClient({
             </div>
           </div>
 
-          {/* All Categories / Badges Filter (2.5 Cols on LG) */}
-          <div className="lg:col-span-2.5 relative">
+          {/* All Categories / Badges Filter (3 Cols on LG, 1 Col on SM) */}
+          <div className="sm:col-span-1 lg:col-span-3 relative">
             <div className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#064E32]">
               <Tag className="w-4 h-4" />
             </div>
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="w-full pl-10 pr-8 py-2.5 bg-[#F9FCF8] rounded-xl border border-[#E8EFE8] text-[13px] font-medium text-[#064E32] focus:outline-hidden focus:ring-2 focus:ring-[#064E32] focus:bg-white transition-all appearance-none cursor-pointer"
+              className="w-full h-11 pl-10 pr-8 bg-[#F9FCF8] rounded-xl border border-[#E8EFE8] text-[13px] font-medium text-[#064E32] focus:outline-hidden focus:ring-2 focus:ring-[#064E32] focus:bg-white transition-all appearance-none cursor-pointer truncate"
             >
               <option value="all">All Categories</option>
               {allBadges.map((badge) => (
@@ -191,14 +198,22 @@ export default function ProductsArchiveClient({
             </div>
           </div>
 
-          {/* Reset Filters Button (1.5 Cols on LG) */}
-          <div className="lg:col-span-1.5 flex justify-end">
+          {/* Reset Filters Button (2 Cols on LG, Spans full on SM/Mobile) */}
+          <div className="sm:col-span-2 lg:col-span-2">
             <button
               type="button"
               onClick={handleResetFilters}
-              className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-3.5 py-2.5 bg-white hover:bg-gray-50 border border-gray-200 hover:border-gray-300 rounded-xl text-[12.5px] font-semibold text-gray-600 hover:text-gray-900 transition-all shadow-2xs"
+              className={`group w-full h-11 flex items-center justify-center gap-2 px-3.5 rounded-xl text-[13px] font-semibold transition-all duration-200 shadow-2xs whitespace-nowrap cursor-pointer ${
+                isFiltered
+                  ? "bg-[#F4F9F2] hover:bg-[#EAF5DC] text-[#064E32] border border-[#064E32]/30 hover:border-[#064E32]"
+                  : "bg-white hover:bg-gray-50 text-gray-600 hover:text-gray-900 border border-gray-200 hover:border-gray-300"
+              }`}
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw
+                className={`w-3.5 h-3.5 shrink-0 transition-transform duration-300 group-hover:-rotate-90 ${
+                  isFiltered ? "text-[#064E32]" : "text-gray-400 group-hover:text-gray-600"
+                }`}
+              />
               <span>Reset Filters</span>
             </button>
           </div>
