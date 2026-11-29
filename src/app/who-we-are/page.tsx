@@ -5,6 +5,7 @@ import WhoWeAreHero from "@/components/who-we-are/WhoWeAreHero";
 import OurStorySection from "@/components/who-we-are/OurStorySection";
 import VisionMissionPhilosophySection from "@/components/who-we-are/VisionMissionPhilosophySection";
 import AgroEcosystemSection from "@/components/who-we-are/AgroEcosystemSection";
+import { getNavCategories } from "@/lib/navCategories";
 
 export const metadata: Metadata = {
   title: "Who We Are — A Leading Agro-Industrial Enterprise | Merchants Agro Valley",
@@ -12,11 +13,13 @@ export const metadata: Metadata = {
     "Merchants Agro Valley is a Bangladesh-based agro-industrial enterprise delivering integrated farm-to-market solutions through agriculture, livestock, food processing, renewable energy and international trade.",
 };
 
-export default function WhoWeArePage() {
+export default async function WhoWeArePage() {
+  const categories = await getNavCategories();
+
   return (
     <main className="min-h-screen flex flex-col bg-white overflow-x-clip">
       {/* Sticky Header / Navbar */}
-      <Navbar />
+      <Navbar categories={categories} />
 
       {/* Section 01: Who We Are Hero / First Section */}
       <WhoWeAreHero />

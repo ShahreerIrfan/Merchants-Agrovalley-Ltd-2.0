@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -16,11 +16,18 @@ import {
   Mail,
   Menu,
   User,
+  ChevronDown,
+  ArrowRight,
+  Layers,
 } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { NAV_ITEMS } from "@/data/navigation";
 import MobileMenu from "./MobileMenu";
 import MagneticButton from "./animations/MagneticButton";
+import {
+  NavCategoryItem,
+  FALLBACK_NAV_CATEGORIES,
+} from "@/lib/navCategories";
 
 const NAV_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   Home: Home,
@@ -55,10 +62,34 @@ function setStoredIndex(idx: number) {
   }
 }
 
-export default function Navbar() {
+interface NavbarProps {
+  categories?: NavCategoryItem[];
+}
+
+export default function Navbar({
+  categories = FALLBACK_NAV_CATEGORIES,
+}: NavbarProps) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Dynamic categories state for Products & Services submenu
+  const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
+  const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const handleMouseEnterProducts = () => {
+    if (dropdownTimeoutRef.current) {
+      clearTimeout(dropdownTimeoutRef.current);
+      dropdownTimeoutRef.current = null;
+    }
+    setProductsDropdownOpen(true);
+  };
+
+  const handleMouseLeaveProducts = () => {
+    dropdownTimeoutRef.current = setTimeout(() => {
+      setProductsDropdownOpen(false);
+    }, 180);
+  };
 
   // Determine current active item index
   const currentIndex = NAV_ITEMS.findIndex((item) =>
@@ -159,12 +190,12 @@ export default function Navbar() {
             aria-label="Merchants Agro Valley Home"
           >
             <Image
-              src="/logo/merchants-agro-valley-emblem.png"
-              alt="Merchants Agro Valley Emblem Logo"
-              width={168}
-              height={94}
+              src="/logo/logo.png"
+              alt="Merchants Agro Valley Logo"
+              width={180}
+              height={70}
               priority
-              className="h-[38px] xs:h-[42px] sm:h-[48px] lg:h-[58px] xl:h-[62px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+              className="h-[42px] xs:h-[46px] sm:h-[52px] lg:h-[62px] xl:h-[66px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
             />
           </Link>
 
@@ -182,6 +213,7 @@ export default function Navbar() {
         >
           {NAV_ITEMS.map((item, index) => {
             const IconComponent = NAV_ICONS[item.iconName] || Home;
+            const isProducts = item.name === "Products & Services";
             const isActive =
               item.href === "/"
                 ? pathname === "/"
@@ -190,6 +222,139 @@ export default function Navbar() {
                 : item.href.startsWith("/")
                 ? pathname === item.href || pathname.startsWith(item.href + "/")
                 : false;
+
+            if (isProducts) {
+              return (
+                <div
+                  key={item.name}
+                  className="relative"
+                  onMouseEnter={handleMouseEnterProducts}
+                  onMouseLeave={handleMouseLeaveProducts}
+                >
+                  <Link
+                    href={item.href}
+                    onClick={() => {
+                      if (currentIndex !== -1) setStoredIndex(currentIndex);
+                      setProductsDropdownOpen(false);
+                    }}
+                    className={`relative flex items-center gap-1.5 py-1.5 xl:py-2 px-2.5 xl:px-3 2xl:px-3.5 rounded-full text-[12.5px] xl:text-[13px] 2xl:text-[14px] whitespace-nowrap transition-colors duration-200 focus:outline-hidden focus:ring-2 focus:ring-[#064E32] select-none ${
+                      isActive || productsDropdownOpen
+                        ? "text-white font-semibold"
+                        : "bg-white/40 backdrop-blur-xs border border-[#064E32]/18 text-[#064E32] hover:bg-white/75 hover:border-[#064E32]/35 hover:shadow-xs font-semibold shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
+                    }`}
+                  >
+                    {/* Horizontal-Only Directional Sliding Active Pill */}
+                    {(isActive || productsDropdownOpen) && (
+                      <motion.div
+                        initial={
+                          hasDirection
+                            ? {
+                                x: slideStartX,
+                                opacity: 0.35,
+                              }
+                            : false
+                        }
+                        animate={{
+                          x: 0,
+                          opacity: 1,
+                        }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 190,
+                          damping: 24,
+                          mass: 0.8,
+                        }}
+                        style={{ y: 0 }}
+                        className="absolute inset-0 bg-[#003F29] rounded-full border border-[#003F29] shadow-[0_3px_10px_rgba(0,63,41,0.35)] -z-0 pointer-events-none"
+                      />
+                    )}
+
+                    <span className="relative z-10 flex items-center gap-1.5">
+                      <IconComponent
+                        className={`w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0 transition-colors duration-200 ${
+                          isActive || productsDropdownOpen ? "text-white" : "text-[#064E32]"
+                        }`}
+                      />
+                      <span>{item.name}</span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
+                          productsDropdownOpen ? "rotate-180 text-white" : isActive ? "text-white" : "text-[#064E32]"
+                        }`}
+                      />
+                    </span>
+                  </Link>
+
+                  {/* Dropdown Menu for Categories */}
+                  <AnimatePresence>
+                    {productsDropdownOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                        className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-[380px] xl:w-[420px] bg-white/95 backdrop-blur-xl rounded-2xl border-2 border-[#D4A72C]/40 shadow-[0_16px_40px_rgba(0,63,41,0.2),0_4px_16px_rgba(0,0,0,0.06)] p-3 z-50 overflow-hidden"
+                      >
+                        {/* Header Badge */}
+                        <div className="flex items-center justify-between px-3 py-2 border-b border-[#E8EFE8] mb-2 bg-[#F9FCF8] rounded-xl">
+                          <div className="flex items-center gap-2">
+                            <Layers className="w-4 h-4 text-[#064E32]" />
+                            <span className="text-[11.5px] font-bold tracking-[1px] uppercase text-[#064E32]">
+                              Agro-Industrial Divisions
+                            </span>
+                          </div>
+                          <span className="text-[11px] font-semibold bg-[#EAF5DC] text-[#064E32] px-2 py-0.5 rounded-full border border-[#8CCF24]/40">
+                            {categories.length} Categories
+                          </span>
+                        </div>
+
+                        {/* Category Items List */}
+                        <div className="space-y-1 max-h-[360px] overflow-y-auto custom-scrollbar">
+                          {categories.map((cat, idx) => (
+                            <Link
+                              key={cat.id || idx}
+                              href="/#portfolio"
+                              onClick={() => setProductsDropdownOpen(false)}
+                              className="group flex items-start justify-between gap-3 p-2.5 rounded-xl transition-all duration-200 hover:bg-[#F3F8EF] hover:border-[#8CCF24]/40 border border-transparent"
+                            >
+                              <div className="flex-1 min-w-0">
+                                <div className="flex items-center gap-2">
+                                  <span className="w-2 h-2 rounded-full bg-[#8CCF24] group-hover:scale-125 transition-transform shrink-0" />
+                                  <span className="text-[13px] xl:text-[13.5px] font-bold text-[#064E32] group-hover:text-[#002D1B] truncate">
+                                    {cat.name}
+                                  </span>
+                                </div>
+                                {cat.description && (
+                                  <p className="text-[11.5px] text-gray-500 line-clamp-1 mt-0.5 pl-4 group-hover:text-gray-700">
+                                    {cat.description}
+                                  </p>
+                                )}
+                              </div>
+                              {cat.productsCount !== undefined && (
+                                <span className="text-[10.5px] font-semibold text-gray-400 group-hover:text-[#064E32] bg-gray-50 group-hover:bg-[#EAF5DC] px-2 py-0.5 rounded-md border border-gray-100 group-hover:border-[#8CCF24]/30 shrink-0">
+                                  {cat.productsCount} {cat.productsCount === 1 ? "Product" : "Products"}
+                                </span>
+                              )}
+                            </Link>
+                          ))}
+                        </div>
+
+                        {/* Bottom Footer: Overview link */}
+                        <div className="mt-2 pt-2 border-t border-[#E8EFE8]">
+                          <Link
+                            href="/#portfolio"
+                            onClick={() => setProductsDropdownOpen(false)}
+                            className="flex items-center justify-between px-3 py-2 rounded-xl text-[12px] font-bold text-[#064E32] hover:bg-[#064E32] hover:text-white transition-all group"
+                          >
+                            <span>View Full Agro Portfolio Overview</span>
+                            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                          </Link>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            }
 
             return (
               <Link
@@ -281,6 +446,7 @@ export default function Navbar() {
       <MobileMenu
         isOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
+        categories={categories}
       />
     </header>
   );

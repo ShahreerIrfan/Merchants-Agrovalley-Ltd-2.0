@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import HealthSafetyWellbeingSection from "@/components/health-safety/HealthSafetyWellbeingSection";
 import WorkplaceSafetySection from "@/components/health-safety/WorkplaceSafetySection";
 import OccupationalHealthWellbeingSection from "@/components/health-safety/OccupationalHealthWellbeingSection";
+import { getNavCategories } from "@/lib/navCategories";
 
 export const metadata: Metadata = {
   title: "Health, Safety & Wellbeing | Merchants Agro Valley",
@@ -11,11 +12,13 @@ export const metadata: Metadata = {
     "Merchants AgroValley Ltd places the highest priority on the health, safety and wellbeing of its employees, workers, customers, business partners, surrounding communities and animals.",
 };
 
-export default function HealthSafetyPage() {
+export default async function HealthSafetyPage() {
+  const categories = await getNavCategories();
+
   return (
     <main className="min-h-screen flex flex-col bg-white overflow-x-clip">
       {/* Sticky Header / Navbar */}
-      <Navbar />
+      <Navbar categories={categories} />
 
       {/* Section 01: Health, Safety & Wellbeing */}
       <HealthSafetyWellbeingSection />

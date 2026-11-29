@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -16,8 +16,14 @@ import {
   HeartHandshake,
   ShieldCheck,
   Heart,
+  ChevronDown,
+  Layers,
 } from "lucide-react";
 import { NAV_ITEMS } from "@/data/navigation";
+import {
+  NavCategoryItem,
+  FALLBACK_NAV_CATEGORIES,
+} from "@/lib/navCategories";
 
 const NAV_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   Home: Home,
@@ -33,10 +39,16 @@ const NAV_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
 interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
+  categories?: NavCategoryItem[];
 }
 
-export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
+export default function MobileMenu({
+  isOpen,
+  onClose,
+  categories = FALLBACK_NAV_CATEGORIES,
+}: MobileMenuProps) {
   const pathname = usePathname();
+  const [productsExpanded, setProductsExpanded] = useState(true);
 
   // Close on escape key
   useEffect(() => {
@@ -80,10 +92,10 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         <div className="flex items-center justify-between px-5 sm:px-6 py-3.5 sm:py-4 border-b border-[#D4A72C]/40 bg-[#FDF0BE]/80">
           <Link href="/" onClick={onClose} className="block">
             <Image
-              src="/logo/merchants-agro-valley-emblem.png"
-              alt="Merchants Agro Valley Emblem Logo"
-              width={140}
-              height={78}
+              src="/logo/logo.png"
+              alt="Merchants Agro Valley Logo"
+              width={150}
+              height={60}
               className="h-[38px] sm:h-[44px] w-auto object-contain"
               priority
             />
@@ -101,6 +113,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         <div className="flex-1 overflow-y-auto px-4 sm:px-5 py-5 space-y-2">
           {NAV_ITEMS.map((item) => {
             const IconComponent = NAV_ICONS[item.iconName] || Home;
+            const isProducts = item.name === "Products & Services";
             const isActive =
               item.href === "/"
                 ? pathname === "/"
@@ -109,6 +122,73 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                 : item.href.startsWith("/")
                 ? pathname === item.href || pathname.startsWith(item.href + "/")
                 : false;
+
+            if (isProducts) {
+              return (
+                <div key={item.name} className="space-y-1">
+                  <div
+                    className={`flex items-center justify-between py-2.5 sm:py-3 px-3.5 sm:px-4 rounded-xl text-[14px] sm:text-[14.5px] transition-all cursor-pointer ${
+                      isActive || productsExpanded
+                        ? "bg-[#003F29] text-white font-semibold shadow-sm border border-[#003F29]"
+                        : "bg-white/45 backdrop-blur-xs border border-[#064E32]/18 text-[#064E32] hover:bg-white/75 font-semibold shadow-2xs"
+                    }`}
+                  >
+                    <Link
+                      href={item.href}
+                      onClick={onClose}
+                      className="flex items-center gap-3 flex-1"
+                    >
+                      <div
+                        className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                          isActive || productsExpanded
+                            ? "bg-white/20 text-white"
+                            : "bg-[#064E32]/10 text-[#064E32]"
+                        }`}
+                      >
+                        <IconComponent className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                      </div>
+                      <span className="flex-1">{item.name}</span>
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setProductsExpanded(!productsExpanded)}
+                      className="p-1 text-white/80 hover:text-white"
+                      aria-label="Toggle divisions submenu"
+                    >
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform duration-200 ${
+                          productsExpanded ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                  </div>
+
+                  {/* Submenu for categories */}
+                  {productsExpanded && (
+                    <div className="pl-3 pr-1 py-1 space-y-1">
+                      {categories.map((cat, idx) => (
+                        <Link
+                          key={cat.id || idx}
+                          href="/#portfolio"
+                          onClick={onClose}
+                          className="flex items-center justify-between p-2 rounded-lg bg-white/35 hover:bg-white/60 border border-[#064E32]/10 text-[#064E32] text-[13px] font-medium transition-all"
+                        >
+                          <div className="flex items-center gap-2 truncate">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#8CCF24] shrink-0" />
+                            <span className="truncate">{cat.name}</span>
+                          </div>
+                          {cat.productsCount !== undefined && (
+                            <span className="text-[10px] font-semibold bg-[#EAF5DC] text-[#064E32] px-1.5 py-0.5 rounded shrink-0">
+                              {cat.productsCount}
+                            </span>
+                          )}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            }
 
             return (
               <Link

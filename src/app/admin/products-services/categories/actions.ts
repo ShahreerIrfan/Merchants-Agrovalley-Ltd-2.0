@@ -90,6 +90,7 @@ export async function createCategoryAction(data: {
     });
 
     revalidatePath("/admin/products-services/categories");
+    revalidatePath("/", "layout");
     return {
       success: true,
       category: {
@@ -157,6 +158,7 @@ export async function updateCategoryAction(
     });
 
     revalidatePath("/admin/products-services/categories");
+    revalidatePath("/", "layout");
     return {
       success: true,
       category: {
@@ -199,6 +201,7 @@ export async function deleteCategoryAction(
     await prisma.category.delete({ where: { id } });
 
     revalidatePath("/admin/products-services/categories");
+    revalidatePath("/", "layout");
     return { success: true };
   } catch {
     return { success: false, error: "Failed to delete category from database." };
