@@ -23,7 +23,7 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     name: "Products & Services",
-    href: "/#portfolio",
+    href: "/products-services",
     iconName: "Package",
   },
   {

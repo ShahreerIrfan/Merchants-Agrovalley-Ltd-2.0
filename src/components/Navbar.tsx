@@ -312,7 +312,7 @@ export default function Navbar({
                           {categories.map((cat, idx) => (
                             <Link
                               key={cat.id || idx}
-                              href="/#portfolio"
+                              href={`/products-services?division=${encodeURIComponent(cat.name)}`}
                               onClick={() => setProductsDropdownOpen(false)}
                               className="group flex items-start justify-between gap-3 p-2.5 rounded-xl transition-all duration-200 hover:bg-[#F3F8EF] hover:border-[#8CCF24]/40 border border-transparent"
                             >
@@ -341,7 +341,7 @@ export default function Navbar({
                         {/* Bottom Footer: Overview link */}
                         <div className="mt-2 pt-2 border-t border-[#E8EFE8]">
                           <Link
-                            href="/#portfolio"
+                            href="/products-services"
                             onClick={() => setProductsDropdownOpen(false)}
                             className="flex items-center justify-between px-3 py-2 rounded-xl text-[12px] font-bold text-[#064E32] hover:bg-[#064E32] hover:text-white transition-all group"
                           >

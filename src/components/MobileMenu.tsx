@@ -169,7 +169,7 @@ export default function MobileMenu({
                       {categories.map((cat, idx) => (
                         <Link
                           key={cat.id || idx}
-                          href="/#portfolio"
+                          href={`/products-services?division=${encodeURIComponent(cat.name)}`}
                           onClick={onClose}
                           className="flex items-center justify-between p-2 rounded-lg bg-white/35 hover:bg-white/60 border border-[#064E32]/10 text-[#064E32] text-[13px] font-medium transition-all"
                         >
@@ -184,6 +184,16 @@ export default function MobileMenu({
                           )}
                         </Link>
                       ))}
+
+                      {/* View Full Portfolio Overview in Mobile Menu */}
+                      <Link
+                        href="/products-services"
+                        onClick={onClose}
+                        className="flex items-center justify-between p-2 mt-1 rounded-lg bg-[#003F29] text-white text-[12.5px] font-semibold hover:bg-[#064E32] transition-all"
+                      >
+                        <span>View Full Portfolio Overview</span>
+                        <span>→</span>
+                      </Link>
                     </div>
                   )}
                 </div>
