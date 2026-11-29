@@ -28,8 +28,8 @@ export const FALLBACK_NAV_CATEGORIES: NavCategoryItem[] = [
     id: "cmww230sx0003tslsr8z2f7l1",
     name: "Phase-03 - Chattogram Region",
     slug: "/phase-03-chattogram-region",
-    description: "Multi-Stage Automated Setters, In-Ovo Vaccination, Day-Old Chick Distribution & Black Bengal Goat Breeding (Chattogram).",
-    productsCount: 2,
+    description: "Purebred Black Bengal Goat Breeding, Halal Abattoir Mutton Processing & Prime Cut Export (Chattogram).",
+    productsCount: 1,
   },
   {
     id: "cmww230r20002tslspdakui68",
