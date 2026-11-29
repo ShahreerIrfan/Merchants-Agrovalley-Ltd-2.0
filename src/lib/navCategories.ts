@@ -28,15 +28,15 @@ export const FALLBACK_NAV_CATEGORIES: NavCategoryItem[] = [
     id: "cmww230sx0003tslsr8z2f7l1",
     name: "Phase-03 - Chattogram Region",
     slug: "/phase-03-chattogram-region",
-    description: "Multi-Stage Automated Setters, In-Ovo Vaccination & Day-Old Chick (DOC) Distribution (Chattogram).",
-    productsCount: 1,
+    description: "Multi-Stage Automated Setters, In-Ovo Vaccination, Day-Old Chick Distribution & Black Bengal Goat Breeding (Chattogram).",
+    productsCount: 2,
   },
   {
     id: "cmww230r20002tslspdakui68",
     name: "Phase-03 - Sylhet Region",
     slug: "/phase-03-sylhet-region",
-    description: "Black Bengal Goat Breeding, Halal Abattoir, Wetland Duck Rearing & Commercial Aquaculture (Sylhet).",
-    productsCount: 3,
+    description: "Commercial Freshwater Aquaculture, Fish Filleting & Wetland Duck Farming (Sylhet).",
+    productsCount: 2,
   },
 ];
 
