@@ -272,17 +272,16 @@ export default function Footer() {
           {/* COLUMN 1: BRAND IDENTITY (Span 4 on LG) */}
           <div className="lg:col-span-4 flex flex-col justify-between pr-0 lg:pr-6">
             <div>
-              {/* Logo */}
-              <Link href="/" className="inline-block mb-5 group" aria-label="Merchants Agro Valley Home">
-                <div className="relative w-[190px] sm:w-[220px] h-[95px] sm:h-[105px] transition-transform duration-300 group-hover:scale-102">
-                  <Image
-                    src="/logo/merchants-agro-valley-emblem.png"
-                    alt="Merchants Agro Valley Emblem"
-                    fill
-                    className="object-contain object-left"
-                    priority
-                  />
-                </div>
+              {/* Logo (Same as Header Nav) */}
+              <Link href="/" className="inline-block mb-6 group" aria-label="Merchants Agro Valley Home">
+                <Image
+                  src="/logo/logo.png"
+                  alt="Merchants Agro Valley Logo"
+                  width={220}
+                  height={80}
+                  priority
+                  className="h-12 sm:h-14 md:h-16 w-auto object-contain object-left transition-transform duration-300 group-hover:scale-105"
+                />
               </Link>
 
               {/* Company Description */}
