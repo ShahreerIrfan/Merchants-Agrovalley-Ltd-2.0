@@ -34,6 +34,9 @@ async function EditProductContent({ params }: EditProductPageProps) {
   const productData = {
     id: product.id,
     commodityName: product.commodityName,
+    mainTitle: product.mainTitle,
+    serviceTitle: product.serviceTitle,
+    shortDescription: product.shortDescription,
     slug: product.slug,
     division: product.division,
     cardBadgeText: product.cardBadgeText,

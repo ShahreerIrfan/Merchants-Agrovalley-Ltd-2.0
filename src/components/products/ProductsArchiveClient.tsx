@@ -269,8 +269,8 @@ export default function ProductsArchiveClient({
                       </p>
                     )}
 
-                    {/* Main Detailed Description (Showing only 3 lines) */}
-                    <p className="text-gray-600 text-[12.5px] sm:text-[13px] leading-relaxed line-clamp-3 mt-2">
+                    {/* Main Detailed Description (Showing 4 lines) */}
+                    <p className="text-gray-600 text-[12.5px] sm:text-[13px] leading-relaxed line-clamp-4 mt-2">
                       {product.description}
                     </p>
                   </div>
