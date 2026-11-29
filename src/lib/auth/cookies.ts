@@ -11,6 +11,6 @@ export function getCookieOptions() {
     secure: isProduction,
     sameSite: "strict" as const,
     path: "/",
-    maxAge: 15 * 60, // 15 minutes to match JWT expiration
+    maxAge: 30 * 24 * 60 * 60, // 30 days persistent session (prevents premature auto-logout)
   };
 }

@@ -191,8 +191,8 @@ async function runTests() {
       cookieOpts.httpOnly === true &&
         cookieOpts.sameSite === "strict" &&
         cookieOpts.path === "/" &&
-        cookieOpts.maxAge === 900,
-      "TEST 9: Cookie attributes match OWASP: HttpOnly=true, SameSite=strict, Path=/, maxAge=900s"
+        cookieOpts.maxAge === 30 * 24 * 60 * 60,
+      "TEST 9: Cookie attributes match OWASP: HttpOnly=true, SameSite=strict, Path=/, maxAge=30d"
     );
   } catch (e) {
     assert(false, "TEST 9", e.message);

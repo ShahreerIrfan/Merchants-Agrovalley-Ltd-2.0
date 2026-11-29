@@ -8,7 +8,7 @@ export interface UserTokenPayload extends JWTPayload {
 }
 
 /**
- * Sign a new HS256 JWT valid for 15 minutes.
+ * Sign a new HS256 JWT valid for 30 days (persistent admin session).
  * Minimal claims: sub, role, name, iss, aud, exp, nbf, iat, jti.
  */
 export async function signUserToken(params: {
@@ -30,7 +30,7 @@ export async function signUserToken(params: {
     .setAudience(env.JWT_AUDIENCE)
     .setIssuedAt()
     .setNotBefore("0s")
-    .setExpirationTime("15m")
+    .setExpirationTime("30d")
     .setJti(jti)
     .sign(secretKey);
 }
