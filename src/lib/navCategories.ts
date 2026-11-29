@@ -33,8 +33,8 @@ export const FALLBACK_NAV_CATEGORIES: NavCategoryItem[] = [
   },
   {
     id: "cmww230r20002tslspdakui68",
-    name: "Phase-03 - Sylhet Region",
-    slug: "/phase-03-sylhet-region",
+    name: "Phase-04 - Sylhet Region",
+    slug: "/phase-04-sylhet-region",
     description: "Commercial Freshwater Aquaculture, Fish Filleting & Wetland Duck Farming (Sylhet).",
     productsCount: 2,
   },
