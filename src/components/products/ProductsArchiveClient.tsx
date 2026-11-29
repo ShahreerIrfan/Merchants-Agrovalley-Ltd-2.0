@@ -13,12 +13,6 @@ import {
   ChevronLeft,
   ChevronRight,
   X,
-  CheckCircle2,
-  Ship,
-  ShieldCheck,
-  PackageCheck,
-  Building2,
-  Mail,
 } from "lucide-react";
 import { ProductArchiveItem } from "@/lib/products";
 import { NavCategoryItem } from "@/lib/navCategories";
@@ -43,7 +37,6 @@ export default function ProductsArchiveClient({
   const [selectedDivision, setSelectedDivision] = useState(initialDivision);
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [currentPage, setCurrentPage] = useState(1);
-  const [selectedProduct, setSelectedProduct] = useState<ProductArchiveItem | null>(null);
 
   // Sync state if URL query params change
   useEffect(() => {
@@ -109,23 +102,6 @@ export default function ProductsArchiveClient({
     setSelectedCategory("all");
     setCurrentPage(1);
   };
-
-  // Close modal on Escape
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedProduct(null);
-    };
-    if (selectedProduct) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    } else {
-      document.body.style.overflow = "unset";
-    }
-    return () => {
-      document.body.style.overflow = "unset";
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [selectedProduct]);
 
   return (
     <div className="w-full">
@@ -251,7 +227,7 @@ export default function ProductsArchiveClient({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
           {paginatedProducts.map((product) => {
             const fallbackImage = "/services/cattle/primary.jpg";
             const imageUrl = product.image || fallbackImage;
@@ -259,51 +235,54 @@ export default function ProductsArchiveClient({
             return (
               <div
                 key={product.id}
-                className="group bg-white rounded-2xl border border-[#E8EFE8] shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_32px_rgba(0,63,41,0.12)] hover:border-[#8CCF24]/50 transition-all duration-300 p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:gap-4.5 items-start"
+                className="group bg-white rounded-2xl sm:rounded-3xl border border-[#E8EFE8] overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_36px_rgba(6,78,50,0.12)] hover:border-[#8CCF24]/50 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1"
               >
-                {/* Product Thumbnail Image */}
-                <Link
-                  href={`/products-services${product.slug}`}
-                  className="w-full sm:w-[130px] md:w-[135px] lg:w-[135px] xl:w-[145px] h-[155px] sm:h-[125px] md:h-[130px] rounded-xl overflow-hidden relative shrink-0 bg-gray-100 block"
-                >
-                  <Image
-                    src={imageUrl}
-                    alt={product.commodityName}
-                    fill
-                    sizes="(max-width: 640px) 100vw, 150px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </Link>
+                <div>
+                  {/* 1. Full-Width Photo / Image across Top */}
+                  <Link
+                    href={`/products-services${product.slug}`}
+                    className="w-full aspect-16/10 relative overflow-hidden bg-gray-100 block group/img"
+                  >
+                    <Image
+                      src={imageUrl}
+                      alt={product.commodityName}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
 
-                {/* Content Area */}
-                <div className="flex-1 min-w-0 flex flex-col justify-between h-full w-full">
-                  <div>
-                    {/* Badge */}
-                    <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#EAF5DC] text-[#064E32] border border-[#8CCF24]/30 mb-1.5">
-                      {product.cardBadgeText || product.division || "Agro Division"}
-                    </span>
+                    {/* Dark Pill Badge Overlay Top-Left */}
+                    <div className="absolute top-3.5 left-3.5 z-10">
+                      <span className="inline-block px-3 py-1 rounded-full text-[10.5px] font-bold tracking-wider uppercase bg-black/65 backdrop-blur-md text-white border border-white/20 shadow-xs">
+                        {product.cardBadgeText || product.division || "Agro Division"}
+                      </span>
+                    </div>
+                  </Link>
 
-                    {/* Title */}
+                  {/* 2. Title */}
+                  <div className="px-5 sm:px-6 pt-5">
                     <Link
                       href={`/products-services${product.slug}`}
-                      className="block font-bold text-[#003F29] group-hover:text-[#064E32] text-[15px] sm:text-[15.5px] leading-snug line-clamp-2 transition-colors cursor-pointer"
+                      className="block font-bold text-[#003F29] group-hover:text-[#064E32] text-[17px] sm:text-[18px] leading-snug line-clamp-2 transition-colors cursor-pointer"
                     >
                       {product.commodityName}
                     </Link>
 
-                    {/* Description */}
-                    <p className="text-gray-500 text-[12px] sm:text-[12.5px] line-clamp-2 mt-1 mb-3">
+                    {/* 3. Description */}
+                    <p className="text-gray-600 text-[13px] sm:text-[13.5px] leading-relaxed line-clamp-3 mt-2.5">
                       {product.description}
                     </p>
                   </div>
+                </div>
 
-                  {/* View Details Link */}
+                {/* 4. Action Button Vertically at Bottom (Primary Brand Green) */}
+                <div className="px-5 sm:px-6 pt-4 pb-5 sm:pb-6 mt-4">
                   <Link
                     href={`/products-services${product.slug}`}
-                    className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#064E32] hover:text-[#002D1B] transition-colors mt-auto group/btn cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#064E32] hover:bg-[#013D26] text-white text-xs sm:text-[13px] font-semibold tracking-wide shadow-xs hover:shadow-md hover:scale-[1.02] transition-all cursor-pointer group/btn"
                   >
-                    <span>View Details</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:translate-x-1" />
+                    <span>Explore More</span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
                   </Link>
                 </div>
               </div>
