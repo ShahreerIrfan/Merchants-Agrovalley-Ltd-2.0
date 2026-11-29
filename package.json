@@ -9,7 +9,10 @@
     "lint": "eslint",
     "test:security": "tsx scripts/security-tests.mjs",
     "test:db": "node scripts/test-db-connection.mjs",
-    "hash-password": "node scripts/hash-password.mjs"
+    "hash-password": "node scripts/hash-password.mjs",
+    "optimize:check": "node scripts/optimize-images.js",
+    "optimize:run": "node scripts/optimize-images-sharp.js",
+    "optimize:verify": "node scripts/check-image-usage.js"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.2",
@@ -30,6 +33,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "prisma": "^6.4.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5"
