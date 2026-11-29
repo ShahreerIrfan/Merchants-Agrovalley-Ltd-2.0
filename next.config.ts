@@ -86,6 +86,11 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       {
+        source: "/products/:slug",
+        destination: "/products-services/:slug",
+        permanent: false,
+      },
+      {
         source: "/admin/categories",
         destination: "/admin/products-services/categories",
         permanent: true,

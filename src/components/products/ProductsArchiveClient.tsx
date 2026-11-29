@@ -262,7 +262,10 @@ export default function ProductsArchiveClient({
                 className="group bg-white rounded-2xl border border-[#E8EFE8] shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_32px_rgba(0,63,41,0.12)] hover:border-[#8CCF24]/50 transition-all duration-300 p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:gap-4.5 items-start"
               >
                 {/* Product Thumbnail Image */}
-                <div className="w-full sm:w-[130px] md:w-[135px] lg:w-[135px] xl:w-[145px] h-[155px] sm:h-[125px] md:h-[130px] rounded-xl overflow-hidden relative shrink-0 bg-gray-100">
+                <Link
+                  href={`/products-services${product.slug}`}
+                  className="w-full sm:w-[130px] md:w-[135px] lg:w-[135px] xl:w-[145px] h-[155px] sm:h-[125px] md:h-[130px] rounded-xl overflow-hidden relative shrink-0 bg-gray-100 block"
+                >
                   <Image
                     src={imageUrl}
                     alt={product.commodityName}
@@ -270,7 +273,7 @@ export default function ProductsArchiveClient({
                     sizes="(max-width: 640px) 100vw, 150px"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                </div>
+                </Link>
 
                 {/* Content Area */}
                 <div className="flex-1 min-w-0 flex flex-col justify-between h-full w-full">
@@ -281,12 +284,12 @@ export default function ProductsArchiveClient({
                     </span>
 
                     {/* Title */}
-                    <h3
-                      onClick={() => setSelectedProduct(product)}
-                      className="font-bold text-[#003F29] group-hover:text-[#064E32] text-[15px] sm:text-[15.5px] leading-snug line-clamp-2 transition-colors cursor-pointer"
+                    <Link
+                      href={`/products-services${product.slug}`}
+                      className="block font-bold text-[#003F29] group-hover:text-[#064E32] text-[15px] sm:text-[15.5px] leading-snug line-clamp-2 transition-colors cursor-pointer"
                     >
                       {product.commodityName}
-                    </h3>
+                    </Link>
 
                     {/* Description */}
                     <p className="text-gray-500 text-[12px] sm:text-[12.5px] line-clamp-2 mt-1 mb-3">
@@ -295,14 +298,13 @@ export default function ProductsArchiveClient({
                   </div>
 
                   {/* View Details Link */}
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProduct(product)}
+                  <Link
+                    href={`/products-services${product.slug}`}
                     className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#064E32] hover:text-[#002D1B] transition-colors mt-auto group/btn cursor-pointer"
                   >
                     <span>View Details</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:translate-x-1" />
-                  </button>
+                  </Link>
                 </div>
               </div>
             );
