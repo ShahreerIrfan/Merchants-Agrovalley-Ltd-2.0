@@ -250,13 +250,6 @@ export default function ProductsArchiveClient({
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-
-                    {/* Dark Pill Badge Overlay Top-Left */}
-                    <div className="absolute top-3.5 left-3.5 z-10">
-                      <span className="inline-block px-3 py-1 rounded-full text-[10.5px] font-bold tracking-wider uppercase bg-black/65 backdrop-blur-md text-white border border-white/20 shadow-xs">
-                        {product.cardBadgeText || product.division || "Agro Division"}
-                      </span>
-                    </div>
                   </Link>
 
                   {/* 2. Main Title, Short Description, and Detailed Description */}
@@ -269,9 +262,9 @@ export default function ProductsArchiveClient({
                       {product.mainTitle || product.serviceTitle || product.commodityName}
                     </Link>
 
-                    {/* Short Description */}
+                    {/* Short Description (Prominent font size) */}
                     {product.shortDescription && (
-                      <p className="text-[#064E32] font-semibold text-[12.5px] sm:text-[13px] leading-snug mt-2 line-clamp-2">
+                      <p className="text-[#064E32] font-semibold text-[14.5px] sm:text-[15.5px] leading-snug mt-2 line-clamp-2">
                         {product.shortDescription}
                       </p>
                     )}

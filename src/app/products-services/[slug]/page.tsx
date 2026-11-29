@@ -244,7 +244,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
               {/* Short Description */}
               {product.shortDescription && (
-                <p className="text-sm sm:text-base font-semibold text-[#064E32] mb-3.5 leading-snug">
+                <p className="text-base sm:text-lg font-semibold text-[#064E32] mb-3.5 leading-snug">
                   {product.shortDescription}
                 </p>
               )}
