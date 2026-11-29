@@ -39,6 +39,7 @@ model Category {
 model Product {
   id                      String    @id @default(cuid())
   commodityName           String
+  mainTitle               String?   // Main Title in form
   serviceTitle            String?   // Services and Products Title
   shortDescription        String?   // Short Description
   slug                    String    @unique

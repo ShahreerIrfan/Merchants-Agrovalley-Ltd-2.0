@@ -127,7 +127,7 @@ export async function generateMetadata({
     };
   }
 
-  const title = product.serviceTitle || product.commodityName;
+  const title = product.mainTitle || product.serviceTitle || product.commodityName;
   const desc = product.shortDescription || product.description;
 
   return {
@@ -190,7 +190,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             </Link>
             <span className="text-gray-300">/</span>
             <span className="text-gray-900 font-semibold truncate">
-              {product.serviceTitle || product.commodityName}
+              {product.mainTitle || product.serviceTitle || product.commodityName}
             </span>
           </nav>
 
@@ -239,7 +239,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
               {/* Title */}
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-bold text-gray-900 tracking-tight leading-[1.2] mb-4">
-                {product.serviceTitle || product.commodityName}
+                {product.mainTitle || product.serviceTitle || product.commodityName}
               </h1>
 
               {/* Description */}
@@ -270,7 +270,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <div className="relative w-full aspect-16/11 rounded-2xl overflow-hidden border border-gray-200 shadow-md bg-gray-100">
                 <Image
                   src={heroImage}
-                  alt={product.serviceTitle || product.commodityName}
+                  alt={product.mainTitle || product.serviceTitle || product.commodityName}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 550px"
@@ -578,7 +578,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   </h3>
                 </div>
                 <p className="text-xs text-gray-500 leading-relaxed mb-5">
-                  Submit your volume requirements for <span className="font-semibold text-gray-800">{product.serviceTitle || product.commodityName}</span>. Our international commercial desk responds within 24 hours.
+                  Submit your volume requirements for <span className="font-semibold text-gray-800">{product.mainTitle || product.serviceTitle || product.commodityName}</span>. Our international commercial desk responds within 24 hours.
                 </p>
 
                 {/* Form Inputs */}
@@ -591,7 +591,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     <input
                       type="text"
                       readOnly
-                      value={product.serviceTitle || product.commodityName}
+                      value={product.mainTitle || product.serviceTitle || product.commodityName}
                       className="w-full px-3.5 py-2.5 bg-gray-50/80 rounded-xl border border-gray-200 text-xs text-gray-800 font-medium focus:outline-hidden"
                     />
                   </div>

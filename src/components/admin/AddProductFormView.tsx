@@ -50,11 +50,14 @@ export default function AddProductFormView({
   const [categoryId, setCategoryId] = useState<string>(initialData?.categoryId || "");
 
   // 1. Basic Information State
-  const [serviceTitle, setServiceTitle] = useState(
-    initialData?.serviceTitle || initialData?.commodityName || ""
+  const [mainTitle, setMainTitle] = useState(
+    initialData?.mainTitle || initialData?.serviceTitle || initialData?.commodityName || ""
   );
   const [commodityName, setCommodityName] = useState(
-    initialData?.commodityName || initialData?.serviceTitle || ""
+    initialData?.commodityName || initialData?.mainTitle || initialData?.serviceTitle || ""
+  );
+  const [serviceTitle, setServiceTitle] = useState(
+    initialData?.serviceTitle || initialData?.mainTitle || initialData?.commodityName || ""
   );
   const [shortDescription, setShortDescription] = useState(
     initialData?.shortDescription || initialData?.description || ""
@@ -91,7 +94,7 @@ export default function AddProductFormView({
   }, [categories]);
 
   // Auto-generate URL slug
-  const slugBase = serviceTitle || commodityName;
+  const slugBase = mainTitle || serviceTitle || commodityName;
   const generatedSlug = slugBase
     ? `/${slugBase
         .toLowerCase()
@@ -261,16 +264,17 @@ export default function AddProductFormView({
     e.preventDefault();
     const errors: string[] = [];
 
-    const finalTitle = serviceTitle.trim() || commodityName.trim();
-    const finalDesc = shortDescription.trim() || description.trim();
+    const finalMainTitle = mainTitle.trim() || serviceTitle.trim() || commodityName.trim();
+    const finalShortDesc = shortDescription.trim();
+    const finalDetailedDesc = description.trim() || finalShortDesc;
 
-    if (!finalTitle) {
-      errors.push("Services and Products Title is required.");
+    if (!finalMainTitle) {
+      errors.push("Main Title is required.");
     }
     if (!targetDivision) {
       errors.push("Target Division / Category is required.");
     }
-    if (!finalDesc) {
+    if (!finalShortDesc) {
       errors.push("Short Description is required.");
     }
     if (displayOrder < 0 || isNaN(displayOrder)) {
@@ -299,13 +303,14 @@ export default function AddProductFormView({
 
       if (mode === "edit" && initialData?.id) {
         const res = await updateProductAction(initialData.id, {
-          commodityName: finalTitle,
-          serviceTitle: finalTitle,
-          shortDescription: finalDesc,
+          commodityName: finalMainTitle,
+          mainTitle: finalMainTitle,
+          serviceTitle: finalMainTitle,
+          shortDescription: finalShortDesc,
           categoryId: categoryId || undefined,
           division: effectiveDivision,
           cardBadgeText: effectiveBadge,
-          description: finalDesc,
+          description: finalDetailedDesc,
           image: mainImagePreview,
           breedSpeciesVariety: breedSpeciesVariety.trim() || undefined,
           farmingHusbandryMethod: farmingHusbandryMethod.trim() || undefined,
@@ -329,13 +334,14 @@ export default function AddProductFormView({
         }
       } else {
         const res = await createProductAction({
-          commodityName: finalTitle,
-          serviceTitle: finalTitle,
-          shortDescription: finalDesc,
+          commodityName: finalMainTitle,
+          mainTitle: finalMainTitle,
+          serviceTitle: finalMainTitle,
+          shortDescription: finalShortDesc,
           categoryId: categoryId || undefined,
           division: effectiveDivision,
           cardBadgeText: effectiveBadge,
-          description: finalDesc,
+          description: finalDetailedDesc,
           image: mainImagePreview,
           breedSpeciesVariety: breedSpeciesVariety.trim() || undefined,
           farmingHusbandryMethod: farmingHusbandryMethod.trim() || undefined,
@@ -449,18 +455,20 @@ export default function AddProductFormView({
 
               {/* Form Fields */}
               <div className="space-y-4">
-                {/* 1. Services and Products Title * */}
+                {/* 1. Main Title * */}
                 <div>
                   <label className="block text-[13px] font-bold text-gray-700 mb-1.5">
-                    Services and Products Title <span className="text-red-500">*</span>
+                    Main Title <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
                     required
-                    value={serviceTitle}
+                    value={mainTitle}
                     onChange={(e) => {
-                      setServiceTitle(e.target.value);
-                      setCommodityName(e.target.value);
+                      const val = e.target.value;
+                      setMainTitle(val);
+                      setServiceTitle(val);
+                      setCommodityName(val);
                     }}
                     placeholder="e.g. Commercial Cattle Farming & Halal Beef Export"
                     className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-[13.5px] text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013D26]/20 focus:border-[#013D26] transition-all"
@@ -475,7 +483,38 @@ export default function AddProductFormView({
                   )}
                 </div>
 
-                {/* 2. Target Division / Category (Dynamic Foreign Key) * */}
+                {/* 2. Short Description * */}
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="text-[13px] font-bold text-gray-700">
+                      Short Description <span className="text-red-500">*</span>
+                    </label>
+                    <span
+                      className={`text-[11.5px] font-mono font-medium ${
+                        shortDescription.length >= 500 ? "text-red-600 font-bold" : "text-gray-400"
+                      }`}
+                    >
+                      {shortDescription.length}/500
+                    </span>
+                  </div>
+                  <textarea
+                    required
+                    maxLength={500}
+                    rows={3}
+                    value={shortDescription}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setShortDescription(val);
+                      if (!description || description === shortDescription) {
+                        setDescription(val);
+                      }
+                    }}
+                    placeholder="Brief summary of products & services shown on archive cards and hero section..."
+                    className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-[13.5px] text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013D26]/20 focus:border-[#013D26] transition-all leading-relaxed"
+                  />
+                </div>
+
+                {/* 3. Target Division / Category (Dynamic Foreign Key) * */}
                 <div>
                   <label className="block text-[13px] font-bold text-gray-700 mb-1.5">
                     Target Division / Category <span className="text-red-500">*</span>
@@ -507,7 +546,7 @@ export default function AddProductFormView({
                   )}
                 </div>
 
-                {/* 3. Card Badge Text */}
+                {/* 4. Card Badge Text */}
                 <div>
                   <label className="block text-[13px] font-bold text-gray-700 mb-1.5">
                     Card Badge Text
@@ -521,31 +560,23 @@ export default function AddProductFormView({
                   />
                 </div>
 
-                {/* 4. Short Description * */}
+                {/* 5. Detailed Description (About This Operation - Optional) */}
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
                     <label className="text-[13px] font-bold text-gray-700">
-                      Short Description <span className="text-red-500">*</span>
+                      Detailed Description <span className="text-gray-400 font-normal">(About This Operation - Optional)</span>
                     </label>
-                    <span
-                      className={`text-[11.5px] font-mono font-medium ${
-                        shortDescription.length >= 500 ? "text-red-600 font-bold" : "text-gray-400"
-                      }`}
-                    >
-                      {shortDescription.length}/500
+                    <span className="text-[11.5px] font-mono text-gray-400">
+                      {description.length}/1000
                     </span>
                   </div>
                   <textarea
-                    required
-                    maxLength={500}
-                    rows={4}
-                    value={shortDescription}
-                    onChange={(e) => {
-                      setShortDescription(e.target.value);
-                      setDescription(e.target.value);
-                    }}
-                    placeholder="Brief summary of products & services shown on archive cards and hero section..."
-                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-[13.5px] text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013D26]/20 focus:border-[#013D26] transition-all leading-relaxed"
+                    maxLength={1000}
+                    rows={3}
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    placeholder="Extended operational details for the single product/service page (optional - automatically falls back to Short Description if left empty)..."
+                    className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-[13.5px] text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013D26]/20 focus:border-[#013D26] transition-all leading-relaxed"
                   />
                 </div>
               </div>

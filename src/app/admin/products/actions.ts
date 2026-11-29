@@ -15,6 +15,7 @@ export interface LifecycleImagePayload {
 export interface ProductItem {
   id: string;
   commodityName: string;
+  mainTitle?: string | null;
   serviceTitle?: string | null;
   shortDescription?: string | null;
   slug: string;
@@ -52,6 +53,7 @@ export async function getProductsAction(): Promise<{
     const products: ProductItem[] = records.map((p) => ({
       id: p.id,
       commodityName: p.commodityName,
+      mainTitle: p.mainTitle,
       serviceTitle: p.serviceTitle,
       shortDescription: p.shortDescription,
       slug: p.slug,
@@ -86,6 +88,7 @@ export async function getProductsAction(): Promise<{
 // 2. CREATE: Register new product / service
 export async function createProductAction(data: {
   commodityName: string;
+  mainTitle?: string;
   serviceTitle?: string;
   shortDescription?: string;
   slug?: string;
@@ -129,7 +132,8 @@ export async function createProductAction(data: {
     const created = await prisma.product.create({
       data: {
         commodityName,
-        serviceTitle: data.serviceTitle?.trim() || null,
+        mainTitle: data.mainTitle?.trim() || data.serviceTitle?.trim() || commodityName,
+        serviceTitle: data.serviceTitle?.trim() || data.mainTitle?.trim() || commodityName,
         shortDescription: data.shortDescription?.trim() || null,
         slug,
         division: data.division?.trim() || null,
@@ -156,6 +160,7 @@ export async function createProductAction(data: {
       product: {
         id: created.id,
         commodityName: created.commodityName,
+        mainTitle: created.mainTitle,
         serviceTitle: created.serviceTitle,
         shortDescription: created.shortDescription,
         slug: created.slug,
@@ -187,6 +192,7 @@ export async function updateProductAction(
   id: string,
   data: {
     commodityName?: string;
+    mainTitle?: string;
     serviceTitle?: string;
     shortDescription?: string;
     slug?: string;
@@ -235,6 +241,7 @@ export async function updateProductAction(
       where: { id },
       data: {
         ...(commodityName ? { commodityName } : {}),
+        ...(data.mainTitle !== undefined ? { mainTitle: data.mainTitle?.trim() || null } : {}),
         ...(data.serviceTitle !== undefined ? { serviceTitle: data.serviceTitle?.trim() || null } : {}),
         ...(data.shortDescription !== undefined ? { shortDescription: data.shortDescription?.trim() || null } : {}),
         ...(slug ? { slug } : {}),
@@ -262,6 +269,7 @@ export async function updateProductAction(
       product: {
         id: updated.id,
         commodityName: updated.commodityName,
+        mainTitle: updated.mainTitle,
         serviceTitle: updated.serviceTitle,
         shortDescription: updated.shortDescription,
         slug: updated.slug,

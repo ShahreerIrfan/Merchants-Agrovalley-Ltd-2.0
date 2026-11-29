@@ -73,7 +73,7 @@ export default function ProductsArchiveClient({
       // 3. Search query
       if (searchQuery.trim() !== "") {
         const q = searchQuery.toLowerCase().trim();
-        const inName = p.commodityName.toLowerCase().includes(q) || (p.serviceTitle || "").toLowerCase().includes(q);
+        const inName = p.commodityName.toLowerCase().includes(q) || (p.mainTitle || "").toLowerCase().includes(q) || (p.serviceTitle || "").toLowerCase().includes(q);
         const inDesc = p.description.toLowerCase().includes(q) || (p.shortDescription || "").toLowerCase().includes(q);
         const inBadge = (p.cardBadgeText || "").toLowerCase().includes(q);
         const inDivision = (p.division || "").toLowerCase().includes(q);
@@ -245,7 +245,7 @@ export default function ProductsArchiveClient({
                   >
                     <Image
                       src={imageUrl}
-                      alt={product.serviceTitle || product.commodityName}
+                      alt={product.mainTitle || product.serviceTitle || product.commodityName}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -265,7 +265,7 @@ export default function ProductsArchiveClient({
                       href={`/products-services${product.slug}`}
                       className="block font-bold text-[#003F29] group-hover:text-[#064E32] text-[17px] sm:text-[18px] leading-snug line-clamp-2 transition-colors cursor-pointer"
                     >
-                      {product.serviceTitle || product.commodityName}
+                      {product.mainTitle || product.serviceTitle || product.commodityName}
                     </Link>
 
                     {/* 3. Description */}
