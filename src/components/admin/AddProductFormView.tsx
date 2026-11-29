@@ -567,12 +567,12 @@ export default function AddProductFormView({
                       Detailed Description <span className="text-gray-400 font-normal">(About This Operation - Optional)</span>
                     </label>
                     <span className="text-[11.5px] font-mono text-gray-400">
-                      {description.length}/1000
+                      {description.length}/3000
                     </span>
                   </div>
                   <textarea
-                    maxLength={1000}
-                    rows={3}
+                    maxLength={3000}
+                    rows={5}
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Extended operational details for the single product/service page (optional - automatically falls back to Short Description if left empty)..."

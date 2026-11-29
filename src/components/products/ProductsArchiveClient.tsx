@@ -259,8 +259,9 @@ export default function ProductsArchiveClient({
                     </div>
                   </Link>
 
-                  {/* 2. Title */}
+                  {/* 2. Main Title, Short Description, and Detailed Description */}
                   <div className="px-5 sm:px-6 pt-5">
+                    {/* Main Title */}
                     <Link
                       href={`/products-services${product.slug}`}
                       className="block font-bold text-[#003F29] group-hover:text-[#064E32] text-[17px] sm:text-[18px] leading-snug line-clamp-2 transition-colors cursor-pointer"
@@ -268,9 +269,16 @@ export default function ProductsArchiveClient({
                       {product.mainTitle || product.serviceTitle || product.commodityName}
                     </Link>
 
-                    {/* 3. Description */}
-                    <p className="text-gray-600 text-[13px] sm:text-[13.5px] leading-relaxed line-clamp-3 mt-2.5">
-                      {product.shortDescription || product.description}
+                    {/* Short Description */}
+                    {product.shortDescription && (
+                      <p className="text-[#064E32] font-semibold text-[12.5px] sm:text-[13px] leading-snug mt-2 line-clamp-2">
+                        {product.shortDescription}
+                      </p>
+                    )}
+
+                    {/* Main Detailed Description (Showing only 3 lines) */}
+                    <p className="text-gray-600 text-[12.5px] sm:text-[13px] leading-relaxed line-clamp-3 mt-2">
+                      {product.description}
                     </p>
                   </div>
                 </div>

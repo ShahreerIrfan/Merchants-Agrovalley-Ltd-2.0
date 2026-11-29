@@ -238,13 +238,20 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </div>
 
               {/* Title */}
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-bold text-gray-900 tracking-tight leading-[1.2] mb-4">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-bold text-gray-900 tracking-tight leading-[1.2] mb-3.5">
                 {product.mainTitle || product.serviceTitle || product.commodityName}
               </h1>
 
-              {/* Description */}
+              {/* Short Description */}
+              {product.shortDescription && (
+                <p className="text-sm sm:text-base font-semibold text-[#064E32] mb-3.5 leading-snug">
+                  {product.shortDescription}
+                </p>
+              )}
+
+              {/* Main Detailed Description (Full Description) */}
               <p className="text-sm sm:text-base text-gray-600 leading-relaxed max-w-2xl mb-8">
-                {product.shortDescription || product.description}
+                {product.description}
               </p>
 
               {/* Action Buttons */}
