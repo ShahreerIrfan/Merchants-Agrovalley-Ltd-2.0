@@ -23,40 +23,49 @@ export default async function ProductsServicesPage() {
       {/* Sticky Premium Navbar */}
       <Navbar categories={categories} />
 
-      {/* Hero Banner Section matching reference mockup */}
-      <section className="relative w-full bg-gradient-to-r from-[#EBF5E3] via-[#F4FAEE] to-[#E5F2DA] border-b border-[#E0EED4] overflow-hidden pt-8 pb-10 sm:py-12 md:py-16">
-        {/* Decorative Silo Facility Image positioned on the right */}
-        <div className="absolute right-0 top-0 bottom-0 w-full sm:w-2/3 md:w-3/5 lg:w-1/2 pointer-events-none select-none z-0">
+      {/* Hero Banner Section with Full-Width Background Image, Color Overlay and Crisp Text */}
+      <section className="relative w-full overflow-hidden pt-12 pb-14 sm:py-16 md:py-20 lg:py-24 border-b border-[#013D26]/30">
+        {/* 1. Full-Width Background Image across 100% of the section */}
+        <div className="absolute inset-0 w-full h-full z-0 select-none pointer-events-none">
           <Image
             src="/images/products-hero-silos.jpg"
             alt="Agricultural Silos and Agro-Industrial Facility"
             fill
             priority
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover object-right opacity-90 mix-blend-multiply"
+            sizes="100vw"
+            className="object-cover object-center w-full h-full"
           />
-          {/* Subtle gradient overlay to blend into the left content area */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#EBF5E3] via-[#EBF5E3]/70 to-transparent sm:via-[#EBF5E3]/40" />
         </div>
 
-        {/* Hero Content Container */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* 2. Brand Color Overlay (Rich Deep Forest Green Gradient for contrast & elegance) */}
+        <div
+          className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-r from-[#002817]/95 via-[#013D26]/85 to-[#002817]/70"
+          aria-hidden="true"
+        />
+        {/* Bottom subtle deepening gradient for clean edge transition */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-16 z-10 pointer-events-none bg-gradient-to-t from-black/25 to-transparent"
+          aria-hidden="true"
+        />
+
+        {/* 3. Hero Content Container & Text */}
+        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            {/* Small Green Badge */}
-            <div className="inline-flex items-center gap-2 mb-3">
-              <span className="w-6 h-[2px] bg-[#064E32]" />
-              <span className="text-[11px] sm:text-xs font-bold tracking-[2px] uppercase text-[#064E32]">
+            {/* Small Glowing Pill Badge */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 mb-4 shadow-xs">
+              <span className="w-2 h-2 rounded-full bg-[#8CCF24] animate-pulse" />
+              <span className="text-[11px] sm:text-xs font-bold tracking-[2px] uppercase text-[#EAF5DC]">
                 Products & Services
               </span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-bold text-[#003F29] tracking-tight leading-[1.15] mb-3.5">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-black text-white tracking-tight leading-[1.12] mb-4 drop-shadow-sm">
               Our Products & Services
             </h1>
 
             {/* Subtitle */}
-            <p className="text-sm sm:text-base md:text-lg text-gray-700 font-normal leading-relaxed max-w-xl">
+            <p className="text-base sm:text-lg md:text-xl text-[#D8EADB] font-normal leading-relaxed max-w-xl">
               A comprehensive portfolio of farming, processing and export solutions across our business divisions.
             </p>
           </div>
