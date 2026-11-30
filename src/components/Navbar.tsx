@@ -142,7 +142,7 @@ export default function Navbar({
           : "shadow-[0_4px_20px_rgba(0,0,0,0.25)]"
       }`}
       style={{
-        backgroundImage: "url('/assets/navbar/navbar-header-bg.svg')",
+        backgroundImage: "url('/assets/navbar/navbar-header-bg-v2.svg')",
         backgroundSize: "100% 100%",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
@@ -153,15 +153,23 @@ export default function Navbar({
       {/* SYMMETRICAL GOLDEN SUNLIGHT GLOW (LEFT & RIGHT SIDES)    */}
       {/* ========================================================= */}
 
-      {/* Left Golden Sunlight Glow (Matches Right Side Exactly) */}
+      {/* Left Golden Sunlight Glow (Exact full-height linear wash mirroring Right) */}
       <div
-        className="absolute left-0 top-0 w-[280px] sm:w-[360px] lg:w-[460px] xl:w-[540px] h-full pointer-events-none z-0 bg-[radial-gradient(ellipse_at_left,_rgba(255,231,133,0.95)_0%,_rgba(245,207,77,0.75)_25%,_rgba(214,173,42,0.35)_55%,_transparent_75%)]"
+        className="absolute left-0 top-0 bottom-0 w-[280px] sm:w-[360px] lg:w-[460px] xl:w-[540px] pointer-events-none z-0 bg-gradient-to-r from-[#F0D558]/95 via-[#DFBF3A]/85 via-[#D4B83C]/65 via-[#8CA825]/30 to-transparent"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute left-0 top-0 bottom-0 w-[280px] sm:w-[360px] lg:w-[460px] xl:w-[540px] h-full pointer-events-none z-0 bg-[radial-gradient(ellipse_at_left,_rgba(255,242,163,0.95)_0%,_rgba(245,207,77,0.75)_25%,_rgba(214,173,42,0.35)_55%,_transparent_75%)]"
         aria-hidden="true"
       />
 
-      {/* Right Golden Sunlight Glow */}
+      {/* Right Golden Sunlight Glow (Exact full-height linear wash) */}
       <div
-        className="absolute right-0 top-0 w-[280px] sm:w-[360px] lg:w-[460px] xl:w-[540px] h-full pointer-events-none z-0 bg-[radial-gradient(ellipse_at_right,_rgba(255,231,133,0.95)_0%,_rgba(245,207,77,0.75)_25%,_rgba(214,173,42,0.35)_55%,_transparent_75%)]"
+        className="absolute right-0 top-0 bottom-0 w-[280px] sm:w-[360px] lg:w-[460px] xl:w-[540px] pointer-events-none z-0 bg-gradient-to-l from-[#F0D558]/95 via-[#DFBF3A]/85 via-[#D4B83C]/65 via-[#8CA825]/30 to-transparent"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute right-0 top-0 bottom-0 w-[280px] sm:w-[360px] lg:w-[460px] xl:w-[540px] h-full pointer-events-none z-0 bg-[radial-gradient(ellipse_at_right,_rgba(255,242,163,0.95)_0%,_rgba(245,207,77,0.75)_25%,_rgba(214,173,42,0.35)_55%,_transparent_75%)]"
         aria-hidden="true"
       />
 
