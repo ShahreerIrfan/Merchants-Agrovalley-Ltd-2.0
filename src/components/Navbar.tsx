@@ -136,7 +136,7 @@ export default function Navbar({
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full bg-gradient-to-r from-[#E8D15E] via-[#023317] to-[#E8D15E] border-b-2 border-[#D4A72C] transition-all duration-300 ${
+      className={`sticky top-0 z-50 w-full bg-[#023317] border-b-2 border-[#D4A72C] transition-all duration-300 ${
         scrolled
           ? "shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-md"
           : "shadow-[0_4px_20px_rgba(0,0,0,0.25)]"
@@ -153,23 +153,23 @@ export default function Navbar({
       {/* SYMMETRICAL GOLDEN SUNLIGHT GLOW (CONFINED TO MARKED BOX) */}
       {/* ========================================================= */}
 
-      {/* Left Golden Sunlight Glow (Exact width matching marked area ~16%) */}
+      {/* Left Golden Sunlight Glow (Strictly confined to marked box width) */}
       <div
-        className="absolute left-0 top-0 bottom-0 w-[170px] sm:w-[210px] lg:w-[240px] xl:w-[270px] pointer-events-none z-0 bg-gradient-to-r from-[#F0D558]/95 via-[#DFBF3A]/80 via-[#D4B83C]/50 via-[#8CA825]/20 to-transparent"
+        className="absolute left-0 top-0 bottom-0 w-[130px] sm:w-[150px] lg:w-[165px] xl:w-[190px] pointer-events-none z-0 bg-gradient-to-r from-[#F0D558]/95 via-[#DFBF3A]/75 via-[#D4B83C]/40 to-transparent"
         aria-hidden="true"
       />
       <div
-        className="absolute left-0 top-0 bottom-0 w-[170px] sm:w-[210px] lg:w-[240px] xl:w-[270px] h-full pointer-events-none z-0 bg-[radial-gradient(ellipse_at_left,_rgba(255,242,163,0.95)_0%,_rgba(245,207,77,0.70)_35%,_rgba(214,173,42,0.25)_65%,_transparent_85%)]"
+        className="absolute left-0 top-0 bottom-0 w-[130px] sm:w-[150px] lg:w-[165px] xl:w-[190px] h-full pointer-events-none z-0 bg-[radial-gradient(ellipse_at_left,_rgba(255,242,163,0.95)_0%,_rgba(245,207,77,0.65)_30%,_rgba(214,173,42,0.20)_60%,_transparent_80%)]"
         aria-hidden="true"
       />
 
-      {/* Right Golden Sunlight Glow (Exact width matching marked area ~16%) */}
+      {/* Right Golden Sunlight Glow (Strictly confined to marked box width) */}
       <div
-        className="absolute right-0 top-0 bottom-0 w-[170px] sm:w-[210px] lg:w-[240px] xl:w-[270px] pointer-events-none z-0 bg-gradient-to-l from-[#F0D558]/95 via-[#DFBF3A]/80 via-[#D4B83C]/50 via-[#8CA825]/20 to-transparent"
+        className="absolute right-0 top-0 bottom-0 w-[130px] sm:w-[150px] lg:w-[165px] xl:w-[190px] pointer-events-none z-0 bg-gradient-to-l from-[#F0D558]/95 via-[#DFBF3A]/75 via-[#D4B83C]/40 to-transparent"
         aria-hidden="true"
       />
       <div
-        className="absolute right-0 top-0 bottom-0 w-[170px] sm:w-[210px] lg:w-[240px] xl:w-[270px] h-full pointer-events-none z-0 bg-[radial-gradient(ellipse_at_right,_rgba(255,242,163,0.95)_0%,_rgba(245,207,77,0.70)_35%,_rgba(214,173,42,0.25)_65%,_transparent_85%)]"
+        className="absolute right-0 top-0 bottom-0 w-[130px] sm:w-[150px] lg:w-[165px] xl:w-[190px] h-full pointer-events-none z-0 bg-[radial-gradient(ellipse_at_right,_rgba(255,242,163,0.95)_0%,_rgba(245,207,77,0.65)_30%,_rgba(214,173,42,0.20)_60%,_transparent_80%)]"
         aria-hidden="true"
       />
 
