@@ -160,11 +160,13 @@ export default function AdminDashboardView({
                     src="/assets/admin/dashboard-welcome-banner.jpg"
                     alt="Merchants AgroValley Agro-Industrial Complex"
                     fill
+                    sizes="(max-width: 768px) 100vw, 540px"
+                    unoptimized
                     priority
                     className="object-cover object-center hover:scale-103 transition-transform duration-500"
                     onError={(e) => {
                       const target = e.target as HTMLImageElement;
-                      target.src = "/images/hero-background.jpg";
+                      target.src = "/assets/admin/products-header-banner.jpg";
                     }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-r from-[#F0F7EB]/40 via-transparent to-transparent pointer-events-none" />
@@ -184,6 +186,7 @@ export default function AdminDashboardView({
 
               {/* Recent Products & Services Table */}
               <RecentProductsTable
+                products={initialProducts}
                 onEdit={(title) => openActionPreview(`Edit "${title}"`)}
                 onDelete={(title) => openActionPreview(`Delete "${title}"`)}
                 onViewAll={() => setActiveTab("products-all")}

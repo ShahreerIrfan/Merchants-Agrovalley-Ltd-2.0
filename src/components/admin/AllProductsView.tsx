@@ -209,6 +209,8 @@ export default function AllProductsView({
             src="/assets/admin/products-header-banner.jpg"
             alt="Merchants AgroValley Industrial Grain Silos & Processing Facility"
             fill
+            sizes="(max-width: 768px) 100vw, 480px"
+            unoptimized
             priority
             className="object-cover object-center hover:scale-102 transition-transform duration-500"
             onError={(e) => {
@@ -441,17 +443,26 @@ export default function AllProductsView({
 
                       {/* 2. Image Thumbnail */}
                       <td className="py-4 px-3">
-                        <div className="w-[58px] h-[58px] rounded-xl overflow-hidden border border-gray-200 relative shrink-0 shadow-2xs bg-gray-100">
-                          <Image
-                            src={product.image || "/assets/admin/products/fresh-grocery.jpg"}
-                            alt={product.commodityName}
-                            fill
-                            className="object-cover object-center"
-                            onError={(e) => {
-                              const target = e.target as HTMLImageElement;
-                              target.src = "/assets/admin/dashboard-welcome-banner.jpg";
-                            }}
-                          />
+                        <div className="w-[58px] h-[58px] rounded-xl overflow-hidden border border-gray-200 relative shrink-0 shadow-2xs bg-gray-50 flex items-center justify-center">
+                          {product.image ? (
+                            <Image
+                              src={product.image}
+                              alt={product.commodityName}
+                              fill
+                              sizes="58px"
+                              unoptimized
+                              priority={filteredProducts.indexOf(product) < 6}
+                              className="object-cover object-center"
+                              onError={(e) => {
+                                const target = e.target as HTMLImageElement;
+                                target.style.display = "none";
+                              }}
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center bg-[#EAF5DC] text-[#013D26] font-bold text-[14px]">
+                              {product.commodityName.charAt(0)}
+                            </div>
+                          )}
                         </div>
                       </td>
 

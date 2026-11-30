@@ -108,6 +108,7 @@ function AdminSidebarInner({
                 height={60}
                 className="w-full h-auto object-contain brightness-0 invert"
                 priority
+                unoptimized
               />
             </Link>
             <button
@@ -348,11 +349,12 @@ function AdminSidebarInner({
             src="/assets/admin/sidebar-bottom-fields.jpg"
             alt="Agro Fields Sunrise"
             fill
+            sizes="270px"
+            unoptimized
             className="object-cover object-center opacity-85 hover:opacity-100 transition-opacity"
             onError={(e) => {
-              // Graceful fallback to existing hero background if image is still rendering
               const target = e.target as HTMLImageElement;
-              target.src = "/images/hero-background.jpg";
+              target.style.display = "none";
             }}
           />
           {/* Top gradient blend */}

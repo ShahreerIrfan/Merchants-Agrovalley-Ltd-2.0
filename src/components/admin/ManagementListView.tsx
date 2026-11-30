@@ -262,7 +262,13 @@ export default function ManagementListView({
                             src={member.image}
                             alt={member.name}
                             fill
+                            sizes="48px"
+                            unoptimized
                             className="object-cover object-top"
+                            onError={(e) => {
+                              const target = e.target as HTMLImageElement;
+                              target.style.display = "none";
+                            }}
                           />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-gray-400 font-bold text-[14px]">

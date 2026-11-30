@@ -315,6 +315,8 @@ export default function ManagementMemberFormView({
                       src={image}
                       alt={name || "Management Member"}
                       fill
+                      sizes="300px"
+                      unoptimized
                       className="object-cover object-top"
                       onError={() => setImage("")}
                     />
