@@ -5,10 +5,12 @@ import Link from "next/link";
 import { Package, Layers, Users, Mail } from "lucide-react";
 
 interface MetricsGridProps {
-  onCardClick: (title: string) => void;
+  onCardClick?: (title: string) => void;
   productsCount?: number;
   managementCount?: number;
   categoryCount?: number;
+  inquiriesCount?: number;
+  unreadInquiriesCount?: number;
 }
 
 export default function MetricsGrid({
@@ -16,12 +18,14 @@ export default function MetricsGrid({
   productsCount,
   managementCount,
   categoryCount,
+  inquiriesCount,
+  unreadInquiriesCount,
 }: MetricsGridProps) {
   const metrics = [
     {
       id: "products",
       title: "Products & Services",
-      count: productsCount !== undefined ? String(productsCount) : "9",
+      count: productsCount !== undefined ? String(productsCount) : "0",
       icon: Package,
       badge: null,
       href: "/admin/products",
@@ -44,10 +48,11 @@ export default function MetricsGrid({
     },
     {
       id: "inquiries",
-      title: "New Inquiries",
-      count: "4",
+      title: "Customer & Trade Inquiries",
+      count: inquiriesCount !== undefined ? String(inquiriesCount) : "0",
       icon: Mail,
-      badge: "1",
+      badge: unreadInquiriesCount && unreadInquiriesCount > 0 ? String(unreadInquiriesCount) : null,
+      href: "/admin/inquiries",
     },
   ];
 
@@ -57,10 +62,13 @@ export default function MetricsGrid({
         const Icon = item.icon;
         const cardContent = (
           <>
-            {/* Red Notification Pill (for New Inquiries) */}
+            {/* Notification Pill (for New Inquiries) */}
             {item.badge && (
-              <span className="absolute top-3 right-3 w-5 h-5 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center">
-                {item.badge}
+              <span
+                className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-red-500 text-white text-[11px] font-bold flex items-center justify-center shadow-xs"
+                title={`${item.badge} unread inquiry`}
+              >
+                {item.badge} NEW
               </span>
             )}
 
@@ -95,7 +103,7 @@ export default function MetricsGrid({
         return (
           <div
             key={item.id}
-            onClick={() => onCardClick(item.title)}
+            onClick={() => onCardClick && onCardClick(item.title)}
             className={cardClass}
           >
             {cardContent}

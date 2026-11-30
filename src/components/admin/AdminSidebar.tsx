@@ -289,21 +289,31 @@ function AdminSidebarInner({
             </div>
 
             {/* Media Library */}
-            <button
-              onClick={() => handleNavClick("media", "Media Library")}
-              className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-white/85 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+            <Link
+              href="/admin/media"
+              onClick={() => handleNavClick("media")}
+              className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl transition-all cursor-pointer ${
+                currentTab === "media"
+                  ? "bg-white/10 text-white font-semibold shadow-inner"
+                  : "text-white/85 hover:text-white hover:bg-white/10"
+              }`}
             >
               <div className="flex items-center gap-3">
                 <ImageIcon className="w-5 h-5" />
                 <span>Media Library</span>
               </div>
               <ChevronRight className="w-4 h-4 text-white/50" />
-            </button>
+            </Link>
 
             {/* Inquiries with badge */}
-            <button
-              onClick={() => handleNavClick("inquiries", "Customer & Partner Inquiries")}
-              className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-white/85 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+            <Link
+              href="/admin/inquiries"
+              onClick={() => handleNavClick("inquiries")}
+              className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl transition-all cursor-pointer ${
+                currentTab === "inquiries"
+                  ? "bg-white/10 text-white font-semibold shadow-inner"
+                  : "text-white/85 hover:text-white hover:bg-white/10"
+              }`}
             >
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5" />
@@ -311,11 +321,11 @@ function AdminSidebarInner({
               </div>
               <div className="flex items-center gap-2">
                 <span className="px-2 py-0.5 rounded-full bg-[#E5A01B] text-[#013D26] text-[11px] font-bold">
-                  4
+                  2
                 </span>
                 <ChevronRight className="w-4 h-4 text-white/50" />
               </div>
-            </button>
+            </Link>
 
             {/* Reports */}
             <button

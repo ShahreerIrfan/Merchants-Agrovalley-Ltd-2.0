@@ -36,6 +36,7 @@ export default function QuickActions({ onActionClick }: QuickActionsProps) {
       label: "Upload Media",
       icon: Upload,
       isPrimary: false,
+      onClick: () => onActionClick("upload-media"),
     },
   ];
 
@@ -88,7 +89,7 @@ export default function QuickActions({ onActionClick }: QuickActionsProps) {
           return (
             <button
               key={act.id}
-              onClick={() => onActionClick(act.label)}
+              onClick={act.onClick}
               className={className}
             >
               {content}
