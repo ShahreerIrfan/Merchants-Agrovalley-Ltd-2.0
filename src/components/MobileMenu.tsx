@@ -12,6 +12,7 @@ import {
   Users,
   Briefcase,
   Package,
+  Globe,
   Leaf,
   HeartHandshake,
   ShieldCheck,
@@ -29,11 +30,12 @@ const NAV_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   Home: Home,
   Users: Users,
   Briefcase: Briefcase,
-  Package: Package,
+  Globe: Globe,
+  Package: Globe,
   Leaf: Leaf,
-  HeartHandshake: HeartHandshake,
-  ShieldCheck: ShieldCheck,
   Heart: Heart,
+  HeartHandshake: Heart,
+  ShieldCheck: ShieldCheck,
 };
 
 interface MobileMenuProps {
@@ -85,31 +87,31 @@ export default function MobileMenu({
         aria-hidden="true"
       />
 
-      {/* Slide-out Drawer with Eye-Catching Golden-Lime Gradient */}
-      <div className="relative ml-auto w-full max-w-[320px] sm:max-w-sm bg-gradient-to-b from-[#FDF0BE] via-[#F3F2BA] to-[#D8F0B0] border-l-2 border-[#D4A72C] h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-right duration-300">
+      {/* Slide-out Drawer with Matching Dark Forest Green & Gold Theme */}
+      <div className="relative ml-auto w-full max-w-[320px] sm:max-w-sm bg-gradient-to-b from-[#012611] via-[#043D1F] to-[#012611] border-l-2 border-[#D4A72C] h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-right duration-300">
         
-        {/* Drawer Header with Clean, Balanced Mobile Logo */}
-        <div className="flex items-center justify-between px-5 sm:px-6 py-3.5 sm:py-4 border-b border-[#D4A72C]/40 bg-[#FDF0BE]/80">
+        {/* Drawer Header with Clean Logo */}
+        <div className="flex items-center justify-between px-5 sm:px-6 py-3.5 sm:py-4 border-b border-[#D4A72C]/40 bg-[#012611]/90">
           <Link href="/" onClick={onClose} className="block">
             <Image
               src="/logo/logo.png"
               alt="Merchants Agro Valley Logo"
               width={150}
               height={60}
-              className="h-[38px] sm:h-[44px] w-auto object-contain"
+              className="h-[36px] sm:h-[40px] w-auto object-contain"
               priority
             />
           </Link>
           <button
             onClick={onClose}
-            className="p-1.5 sm:p-2 -mr-1 text-[#003F29] hover:bg-[#003F29]/10 rounded-full transition-colors focus:outline-hidden focus:ring-2 focus:ring-[#003F29]"
+            className="p-1.5 sm:p-2 -mr-1 text-[#F5BA24] hover:bg-white/10 rounded-full transition-colors focus:outline-hidden focus:ring-2 focus:ring-[#D4A72C]"
             aria-label="Close menu"
           >
             <X className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
         </div>
 
-        {/* Navigation Items with Glass Pill styling on all items */}
+        {/* Navigation Items */}
         <div className="flex-1 overflow-y-auto px-4 sm:px-5 py-5 space-y-2">
           {NAV_ITEMS.map((item) => {
             const IconComponent = NAV_ICONS[item.iconName] || Home;
@@ -129,8 +131,8 @@ export default function MobileMenu({
                   <div
                     className={`flex items-center justify-between py-2.5 sm:py-3 px-3.5 sm:px-4 rounded-xl text-[14px] sm:text-[14.5px] transition-all cursor-pointer ${
                       isActive || productsExpanded
-                        ? "bg-[#003F29] text-white font-semibold shadow-sm border border-[#003F29]"
-                        : "bg-white/45 backdrop-blur-xs border border-[#064E32]/18 text-[#064E32] hover:bg-white/75 font-semibold shadow-2xs"
+                        ? "bg-gradient-to-r from-[#FDE68A] via-[#FBBF24] to-[#F59E0B] text-[#063B1E] font-bold shadow-[0_2px_8px_rgba(245,158,11,0.35)] border border-[#F59E0B]/60"
+                        : "bg-black/25 hover:bg-black/40 backdrop-blur-xs border border-white/20 text-white font-medium shadow-2xs"
                     }`}
                   >
                     <Link
@@ -141,8 +143,8 @@ export default function MobileMenu({
                       <div
                         className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0 ${
                           isActive || productsExpanded
-                            ? "bg-white/20 text-white"
-                            : "bg-[#064E32]/10 text-[#064E32]"
+                            ? "bg-[#063B1E]/15 text-[#063B1E]"
+                            : "bg-white/10 text-white"
                         }`}
                       >
                         <IconComponent className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -152,7 +154,7 @@ export default function MobileMenu({
                     <button
                       type="button"
                       onClick={() => setProductsExpanded(!productsExpanded)}
-                      className="p-1 text-white/80 hover:text-white"
+                      className={`p-1 ${isActive || productsExpanded ? "text-[#063B1E]" : "text-white/80 hover:text-white"}`}
                       aria-label="Toggle divisions submenu"
                     >
                       <ChevronDown
@@ -171,14 +173,14 @@ export default function MobileMenu({
                           key={cat.id || idx}
                           href={`/products-services?division=${encodeURIComponent(cat.name)}`}
                           onClick={onClose}
-                          className="flex items-center justify-between p-2 rounded-lg bg-white/35 hover:bg-white/60 border border-[#064E32]/10 text-[#064E32] text-[13px] font-medium transition-all"
+                          className="flex items-center justify-between p-2 rounded-lg bg-[#022813]/80 hover:bg-[#064E24] border border-[#D4A72C]/20 text-white text-[13px] font-medium transition-all"
                         >
                           <div className="flex items-center gap-2 truncate">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#8CCF24] shrink-0" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#F5BA24] shrink-0" />
                             <span className="truncate">{cat.name}</span>
                           </div>
                           {cat.productsCount !== undefined && (
-                            <span className="text-[10px] font-semibold bg-[#EAF5DC] text-[#064E32] px-1.5 py-0.5 rounded shrink-0">
+                            <span className="text-[10px] font-semibold bg-[#03361A] text-[#F5BA24] px-1.5 py-0.5 rounded border border-[#0A4D26] shrink-0">
                               {cat.productsCount}
                             </span>
                           )}
@@ -189,7 +191,7 @@ export default function MobileMenu({
                       <Link
                         href="/products-services"
                         onClick={onClose}
-                        className="flex items-center justify-between p-2 mt-1 rounded-lg bg-[#003F29] text-white text-[12.5px] font-semibold hover:bg-[#064E32] transition-all"
+                        className="flex items-center justify-between p-2 mt-1 rounded-lg bg-[#F5BA24] text-[#063B1E] text-[12.5px] font-bold hover:bg-[#FDE68A] transition-all"
                       >
                         <span>View Full Portfolio Overview</span>
                         <span>→</span>
@@ -207,22 +209,22 @@ export default function MobileMenu({
                 onClick={onClose}
                 className={`flex items-center gap-3 py-2.5 sm:py-3 px-3.5 sm:px-4 rounded-xl text-[14px] sm:text-[14.5px] transition-all ${
                   isActive
-                    ? "bg-[#003F29] text-white font-semibold shadow-sm border border-[#003F29]"
-                    : "bg-white/45 backdrop-blur-xs border border-[#064E32]/18 text-[#064E32] hover:bg-white/75 font-semibold shadow-2xs"
+                    ? "bg-gradient-to-r from-[#FDE68A] via-[#FBBF24] to-[#F59E0B] text-[#063B1E] font-bold shadow-[0_2px_8px_rgba(245,158,11,0.35)] border border-[#F59E0B]/60"
+                    : "bg-black/25 hover:bg-black/40 backdrop-blur-xs border border-white/20 text-white font-medium shadow-2xs"
                 }`}
               >
                 <div
                   className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0 ${
                     isActive
-                      ? "bg-white/20 text-white"
-                      : "bg-[#064E32]/10 text-[#064E32]"
+                      ? "bg-[#063B1E]/15 text-[#063B1E]"
+                      : "bg-white/10 text-white"
                   }`}
                 >
                   <IconComponent className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </div>
                 <span className="flex-1">{item.name}</span>
                 {isActive && (
-                  <span className="w-2 h-2 rounded-full bg-[#D4A72C]" />
+                  <span className="w-2 h-2 rounded-full bg-[#063B1E]" />
                 )}
               </Link>
             );
@@ -230,16 +232,16 @@ export default function MobileMenu({
         </div>
 
         {/* Drawer Footer CTA */}
-        <div className="p-5 sm:p-6 border-t border-[#D4A72C]/40 bg-[#FDF0BE]/80">
+        <div className="p-5 sm:p-6 border-t border-[#D4A72C]/40 bg-[#012611]/90">
           <Link
             href="/login"
             onClick={onClose}
-            className="w-full flex items-center justify-center gap-2 py-2.5 sm:py-3 px-5 rounded-full bg-[#003F29] hover:bg-[#064E32] text-white font-semibold text-[13.5px] sm:text-[14px] border-2 border-[#D4A72C] shadow-[0_3px_12px_rgba(0,63,41,0.25)] transition-all duration-200"
+            className="w-full flex items-center justify-center gap-2 py-2.5 sm:py-3 px-5 rounded-full bg-[#022813] hover:bg-[#063B1E] text-white font-semibold text-[13.5px] sm:text-[14px] border-2 border-[#D4A72C] shadow-[0_3px_12px_rgba(0,0,0,0.3)] transition-all duration-200"
           >
-            <User className="w-4 h-4 text-[#F3C34D]" />
-            <span>Sign In / Register</span>
+            <User className="w-4 h-4 text-[#F5BA24]" />
+            <span>Sign In</span>
           </Link>
-          <p className="text-center text-[11px] sm:text-xs text-[#064E32]/80 mt-2.5 font-bold">
+          <p className="text-center text-[11px] sm:text-xs text-white/70 mt-2.5 font-bold tracking-wide">
             Merchants Agro Valley Ltd
           </p>
         </div>

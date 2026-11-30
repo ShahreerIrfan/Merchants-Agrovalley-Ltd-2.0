@@ -24,7 +24,7 @@ export const NAV_ITEMS: NavItem[] = [
   {
     name: "Products & Services",
     href: "/products-services",
-    iconName: "Package",
+    iconName: "Globe",
   },
   {
     name: "Environment",
@@ -34,7 +34,7 @@ export const NAV_ITEMS: NavItem[] = [
   {
     name: "Human Rights",
     href: "/human-rights",
-    iconName: "HeartHandshake",
+    iconName: "Heart",
   },
   {
     name: "Health & Safety",

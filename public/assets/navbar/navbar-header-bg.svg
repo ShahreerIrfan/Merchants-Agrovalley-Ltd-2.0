@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 90" fill="none" preserveAspectRatio="none">
+  <defs>
+    <!-- 1. Primary Full-Width Horizontal Landscape Gradient -->
+    <linearGradient id="navBgGrad" x1="0" y1="0" x2="2560" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#012611"/>
+      <stop offset="6%" stop-color="#023317"/>
+      <stop offset="14%" stop-color="#033C1B"/>
+      <stop offset="24%" stop-color="#07471E"/>
+      <stop offset="38%" stop-color="#10541E"/>
+      <stop offset="52%" stop-color="#1F661F"/>
+      <stop offset="68%" stop-color="#3C7D20"/>
+      <stop offset="80%" stop-color="#619122"/>
+      <stop offset="88%" stop-color="#849F21"/>
+      <stop offset="94%" stop-color="#B8A92F"/>
+      <stop offset="98%" stop-color="#CEB638"/>
+      <stop offset="100%" stop-color="#D9BC3D"/>
+    </linearGradient>
+
+    <!-- 2. Dark Satin Wave Gradient on Lower-Left -->
+    <linearGradient id="waveDarkGrad" x1="0" y1="90" x2="1200" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#011D0D" stop-opacity="0.8"/>
+      <stop offset="40%" stop-color="#022D14" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#07441B" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- 3. Luminous Emerald Silk Wave Curve -->
+    <linearGradient id="silkWaveGrad" x1="100" y1="80" x2="1400" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#054E22" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#1A6F24" stop-opacity="0.5"/>
+      <stop offset="70%" stop-color="#388523" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#629922" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- 4. Golden Sunburst Radial Glow on Right -->
+    <radialGradient id="sunGlow" cx="2420" cy="45" r="500" fx="2450" fy="35" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE785" stop-opacity="0.7"/>
+      <stop offset="25%" stop-color="#F5CF4D" stop-opacity="0.5"/>
+      <stop offset="60%" stop-color="#D6AD2A" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#B08E1C" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 5. Continuous Golden Bottom Border Line Gradient -->
+    <linearGradient id="goldBorder" x1="0" y1="0" x2="2560" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B38C0B"/>
+      <stop offset="15%" stop-color="#CCA40D"/>
+      <stop offset="45%" stop-color="#D8AE12"/>
+      <stop offset="75%" stop-color="#E5BD1B"/>
+      <stop offset="92%" stop-color="#F2CB29"/>
+      <stop offset="100%" stop-color="#D9A814"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base Gradient Fill -->
+  <rect width="2560" height="90" fill="url(#navBgGrad)"/>
+
+  <!-- Lower Left Satin Wave Shape -->
+  <path d="M0,90 L0,55 C180,48 350,68 550,62 C750,56 950,42 1200,60 C1350,70 1480,82 1600,90 Z" fill="url(#waveDarkGrad)"/>
+
+  <!-- Subtle Luminous Silk Wave Curve -->
+  <path d="M80,90 C260,65 480,50 720,58 C960,66 1180,52 1420,68 C1580,78 1720,85 1850,90 L1850,86 C1720,81 1580,74 1420,64 C1180,48 960,62 720,54 C480,46 260,61 80,86 Z" fill="url(#silkWaveGrad)"/>
+
+  <!-- Golden Sunburst Glow on Right Side -->
+  <rect x="1800" y="0" width="760" height="90" fill="url(#sunGlow)"/>
+
+  <!-- Continuous Bottom Golden Border (2.5px height) -->
+  <rect x="0" y="87.5" width="2560" height="2.5" fill="url(#goldBorder)"/>
+</svg>
