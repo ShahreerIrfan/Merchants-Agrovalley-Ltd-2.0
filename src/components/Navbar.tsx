@@ -150,26 +150,26 @@ export default function Navbar({
       }}
     >
       {/* ========================================================= */}
-      {/* SYMMETRICAL GOLDEN SUNLIGHT GLOW (LEFT & RIGHT SIDES)    */}
+      {/* SYMMETRICAL GOLDEN SUNLIGHT GLOW (CONFINED TO MARKED BOX) */}
       {/* ========================================================= */}
 
-      {/* Left Golden Sunlight Glow (Exact full-height linear wash mirroring Right) */}
+      {/* Left Golden Sunlight Glow (Exact width matching marked area ~16%) */}
       <div
-        className="absolute left-0 top-0 bottom-0 w-[280px] sm:w-[360px] lg:w-[460px] xl:w-[540px] pointer-events-none z-0 bg-gradient-to-r from-[#F0D558]/95 via-[#DFBF3A]/85 via-[#D4B83C]/65 via-[#8CA825]/30 to-transparent"
+        className="absolute left-0 top-0 bottom-0 w-[170px] sm:w-[210px] lg:w-[240px] xl:w-[270px] pointer-events-none z-0 bg-gradient-to-r from-[#F0D558]/95 via-[#DFBF3A]/80 via-[#D4B83C]/50 via-[#8CA825]/20 to-transparent"
         aria-hidden="true"
       />
       <div
-        className="absolute left-0 top-0 bottom-0 w-[280px] sm:w-[360px] lg:w-[460px] xl:w-[540px] h-full pointer-events-none z-0 bg-[radial-gradient(ellipse_at_left,_rgba(255,242,163,0.95)_0%,_rgba(245,207,77,0.75)_25%,_rgba(214,173,42,0.35)_55%,_transparent_75%)]"
+        className="absolute left-0 top-0 bottom-0 w-[170px] sm:w-[210px] lg:w-[240px] xl:w-[270px] h-full pointer-events-none z-0 bg-[radial-gradient(ellipse_at_left,_rgba(255,242,163,0.95)_0%,_rgba(245,207,77,0.70)_35%,_rgba(214,173,42,0.25)_65%,_transparent_85%)]"
         aria-hidden="true"
       />
 
-      {/* Right Golden Sunlight Glow (Exact full-height linear wash) */}
+      {/* Right Golden Sunlight Glow (Exact width matching marked area ~16%) */}
       <div
-        className="absolute right-0 top-0 bottom-0 w-[280px] sm:w-[360px] lg:w-[460px] xl:w-[540px] pointer-events-none z-0 bg-gradient-to-l from-[#F0D558]/95 via-[#DFBF3A]/85 via-[#D4B83C]/65 via-[#8CA825]/30 to-transparent"
+        className="absolute right-0 top-0 bottom-0 w-[170px] sm:w-[210px] lg:w-[240px] xl:w-[270px] pointer-events-none z-0 bg-gradient-to-l from-[#F0D558]/95 via-[#DFBF3A]/80 via-[#D4B83C]/50 via-[#8CA825]/20 to-transparent"
         aria-hidden="true"
       />
       <div
-        className="absolute right-0 top-0 bottom-0 w-[280px] sm:w-[360px] lg:w-[460px] xl:w-[540px] h-full pointer-events-none z-0 bg-[radial-gradient(ellipse_at_right,_rgba(255,242,163,0.95)_0%,_rgba(245,207,77,0.75)_25%,_rgba(214,173,42,0.35)_55%,_transparent_75%)]"
+        className="absolute right-0 top-0 bottom-0 w-[170px] sm:w-[210px] lg:w-[240px] xl:w-[270px] h-full pointer-events-none z-0 bg-[radial-gradient(ellipse_at_right,_rgba(255,242,163,0.95)_0%,_rgba(245,207,77,0.70)_35%,_rgba(214,173,42,0.25)_65%,_transparent_85%)]"
         aria-hidden="true"
       />
 
