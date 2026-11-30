@@ -28,8 +28,8 @@ export default async function ProductsServicesPage() {
         {/* 1. Full-Width Background Image across 100% of the section */}
         <div className="absolute inset-0 w-full h-full z-0 select-none pointer-events-none">
           <Image
-            src="/images/products-hero-silos.jpg"
-            alt="Agricultural Silos and Agro-Industrial Facility"
+            src="/images/products-hero-banner-hd.jpg"
+            alt="Merchants Agro Valley State-of-the-Art Industrial Silos and Processing Facility"
             fill
             priority
             sizes="100vw"
