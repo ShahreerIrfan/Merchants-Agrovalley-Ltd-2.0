@@ -136,7 +136,7 @@ export default function Navbar({
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full bg-gradient-to-r from-[#012611] via-[#07471E] via-[#2D741F] via-[#619122] to-[#D9BC3D] border-b-2 border-[#D4A72C] transition-all duration-300 ${
+      className={`sticky top-0 z-50 w-full bg-gradient-to-r from-[#D9BC3D] via-[#619122] via-[#07471E] via-[#023317] via-[#07471E] via-[#619122] to-[#D9BC3D] border-b-2 border-[#D4A72C] transition-all duration-300 ${
         scrolled
           ? "shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-md"
           : "shadow-[0_4px_20px_rgba(0,0,0,0.25)]"
@@ -150,10 +150,26 @@ export default function Navbar({
       }}
     >
       {/* ========================================================= */}
+      {/* SYMMETRICAL GOLDEN SUNLIGHT GLOW (LEFT & RIGHT SIDES)    */}
+      {/* ========================================================= */}
+
+      {/* Left Golden Sunlight Glow (Matches Right Side Exactly) */}
+      <div
+        className="absolute left-0 top-0 w-[240px] sm:w-[320px] lg:w-[420px] xl:w-[480px] h-full pointer-events-none z-0 bg-[radial-gradient(ellipse_at_left,_rgba(255,231,133,0.75)_0%,_rgba(245,207,77,0.55)_25%,_rgba(214,173,42,0.25)_55%,_transparent_75%)]"
+        aria-hidden="true"
+      />
+
+      {/* Right Golden Sunlight Glow */}
+      <div
+        className="absolute right-0 top-0 w-[240px] sm:w-[320px] lg:w-[420px] xl:w-[480px] h-full pointer-events-none z-0 bg-[radial-gradient(ellipse_at_right,_rgba(255,231,133,0.75)_0%,_rgba(245,207,77,0.55)_25%,_rgba(214,173,42,0.25)_55%,_transparent_75%)]"
+        aria-hidden="true"
+      />
+
+      {/* ========================================================= */}
       {/* REAL ORGANIC FOLIAGE (EXACT MATCH TO REFERENCE DESIGN)   */}
       {/* ========================================================= */}
 
-      {/* 1. Left Foliage (Real Tea/Agro Leaves with dew drops) */}
+      {/* 1. Left Foliage (Real Tea/Agro Leaves with dew drops over golden sunlight glow) */}
       <div
         className="hidden md:block absolute left-0 top-0 bottom-0 w-[70px] lg:w-[95px] xl:w-[115px] pointer-events-none select-none z-0 overflow-hidden opacity-100"
         aria-hidden="true"
