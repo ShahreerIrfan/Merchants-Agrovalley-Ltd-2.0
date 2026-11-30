@@ -136,14 +136,14 @@ export default function Navbar({
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full bg-gradient-to-r from-[#D9BC3D] via-[#619122] via-[#07471E] via-[#023317] via-[#07471E] via-[#619122] to-[#D9BC3D] border-b-2 border-[#D4A72C] transition-all duration-300 ${
+      className={`sticky top-0 z-50 w-full bg-gradient-to-r from-[#E8D15E] via-[#023317] to-[#E8D15E] border-b-2 border-[#D4A72C] transition-all duration-300 ${
         scrolled
           ? "shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-md"
           : "shadow-[0_4px_20px_rgba(0,0,0,0.25)]"
       }`}
       style={{
         backgroundImage: "url('/assets/navbar/navbar-header-bg.svg')",
-        backgroundSize: "cover",
+        backgroundSize: "100% 100%",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
         backgroundColor: "#023317",
@@ -155,13 +155,13 @@ export default function Navbar({
 
       {/* Left Golden Sunlight Glow (Matches Right Side Exactly) */}
       <div
-        className="absolute left-0 top-0 w-[240px] sm:w-[320px] lg:w-[420px] xl:w-[480px] h-full pointer-events-none z-0 bg-[radial-gradient(ellipse_at_left,_rgba(255,231,133,0.75)_0%,_rgba(245,207,77,0.55)_25%,_rgba(214,173,42,0.25)_55%,_transparent_75%)]"
+        className="absolute left-0 top-0 w-[280px] sm:w-[360px] lg:w-[460px] xl:w-[540px] h-full pointer-events-none z-0 bg-[radial-gradient(ellipse_at_left,_rgba(255,231,133,0.95)_0%,_rgba(245,207,77,0.75)_25%,_rgba(214,173,42,0.35)_55%,_transparent_75%)]"
         aria-hidden="true"
       />
 
       {/* Right Golden Sunlight Glow */}
       <div
-        className="absolute right-0 top-0 w-[240px] sm:w-[320px] lg:w-[420px] xl:w-[480px] h-full pointer-events-none z-0 bg-[radial-gradient(ellipse_at_right,_rgba(255,231,133,0.75)_0%,_rgba(245,207,77,0.55)_25%,_rgba(214,173,42,0.25)_55%,_transparent_75%)]"
+        className="absolute right-0 top-0 w-[280px] sm:w-[360px] lg:w-[460px] xl:w-[540px] h-full pointer-events-none z-0 bg-[radial-gradient(ellipse_at_right,_rgba(255,231,133,0.95)_0%,_rgba(245,207,77,0.75)_25%,_rgba(214,173,42,0.35)_55%,_transparent_75%)]"
         aria-hidden="true"
       />
 

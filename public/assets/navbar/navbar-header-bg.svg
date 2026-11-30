@@ -3,13 +3,13 @@
     <!-- 1. Perfectly Symmetrical Full-Width Horizontal Landscape Gradient -->
     <linearGradient id="navBgGrad" x1="0" y1="0" x2="2560" y2="0" gradientUnits="userSpaceOnUse">
       <!-- Left Golden-Yellow Sunlight Glow (Matches Right 100%) -->
-      <stop offset="0%" stop-color="#D9BC3D"/>
-      <stop offset="2%" stop-color="#CEB638"/>
-      <stop offset="6%" stop-color="#B8A92F"/>
-      <stop offset="12%" stop-color="#849F21"/>
-      <stop offset="20%" stop-color="#619122"/>
+      <stop offset="0%" stop-color="#E8D15E"/>
+      <stop offset="3%" stop-color="#DFBF3A"/>
+      <stop offset="8%" stop-color="#D4B83C"/>
+      <stop offset="14%" stop-color="#AEC230"/>
+      <stop offset="20%" stop-color="#6E9A22"/>
       <stop offset="28%" stop-color="#3C7D20"/>
-      <stop offset="36%" stop-color="#1F661F"/>
+      <stop offset="38%" stop-color="#1F661F"/>
       
       <!-- Center Deep Lush Forest Green -->
       <stop offset="44%" stop-color="#07471E"/>
@@ -17,29 +17,31 @@
       <stop offset="56%" stop-color="#07471E"/>
       
       <!-- Right Golden-Yellow Sunlight Glow -->
-      <stop offset="64%" stop-color="#1F661F"/>
+      <stop offset="62%" stop-color="#1F661F"/>
       <stop offset="72%" stop-color="#3C7D20"/>
-      <stop offset="80%" stop-color="#619122"/>
-      <stop offset="88%" stop-color="#849F21"/>
-      <stop offset="94%" stop-color="#B8A92F"/>
-      <stop offset="98%" stop-color="#CEB638"/>
-      <stop offset="100%" stop-color="#D9BC3D"/>
+      <stop offset="80%" stop-color="#6E9A22"/>
+      <stop offset="86%" stop-color="#AEC230"/>
+      <stop offset="92%" stop-color="#D4B83C"/>
+      <stop offset="97%" stop-color="#DFBF3A"/>
+      <stop offset="100%" stop-color="#E8D15E"/>
     </linearGradient>
 
     <!-- 2. Golden Sunburst Radial Glow on Left Side (Exact Mirror of Right Side) -->
-    <radialGradient id="sunGlowLeft" cx="140" cy="45" r="500" fx="110" fy="35" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFE785" stop-opacity="0.75"/>
-      <stop offset="25%" stop-color="#F5CF4D" stop-opacity="0.55"/>
-      <stop offset="60%" stop-color="#D6AD2A" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#B08E1C" stop-opacity="0"/>
+    <radialGradient id="sunGlowLeft" cx="160" cy="45" r="620" fx="120" fy="35" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE785" stop-opacity="0.95"/>
+      <stop offset="25%" stop-color="#F5CF4D" stop-opacity="0.80"/>
+      <stop offset="55%" stop-color="#D6AD2A" stop-opacity="0.45"/>
+      <stop offset="80%" stop-color="#B08E1C" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#8CA825" stop-opacity="0"/>
     </radialGradient>
 
     <!-- 3. Golden Sunburst Radial Glow on Right Side -->
-    <radialGradient id="sunGlowRight" cx="2420" cy="45" r="500" fx="2450" fy="35" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFE785" stop-opacity="0.75"/>
-      <stop offset="25%" stop-color="#F5CF4D" stop-opacity="0.55"/>
-      <stop offset="60%" stop-color="#D6AD2A" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#B08E1C" stop-opacity="0"/>
+    <radialGradient id="sunGlowRight" cx="2400" cy="45" r="620" fx="2440" fy="35" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE785" stop-opacity="0.95"/>
+      <stop offset="25%" stop-color="#F5CF4D" stop-opacity="0.80"/>
+      <stop offset="55%" stop-color="#D6AD2A" stop-opacity="0.45"/>
+      <stop offset="80%" stop-color="#B08E1C" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#8CA825" stop-opacity="0"/>
     </radialGradient>
 
     <!-- 4. Symmetrical Luminous Silk Waves in Center -->
@@ -70,10 +72,10 @@
   <path d="M600,90 C800,65 1020,50 1280,55 C1540,60 1760,50 1960,90 L1960,86 C1760,46 1540,56 1280,51 C1020,46 800,61 600,86 Z" fill="url(#silkWaveGrad)"/>
 
   <!-- Golden Sunburst Glow on Left Side (Exact match to Right) -->
-  <rect x="0" y="0" width="760" height="90" fill="url(#sunGlowLeft)"/>
+  <rect x="0" y="0" width="800" height="90" fill="url(#sunGlowLeft)"/>
 
   <!-- Golden Sunburst Glow on Right Side -->
-  <rect x="1800" y="0" width="760" height="90" fill="url(#sunGlowRight)"/>
+  <rect x="1760" y="0" width="800" height="90" fill="url(#sunGlowRight)"/>
 
   <!-- Continuous Bottom Golden Border (2.5px height) -->
   <rect x="0" y="87.5" width="2560" height="2.5" fill="url(#goldBorder)"/>
