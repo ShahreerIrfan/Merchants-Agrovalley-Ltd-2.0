@@ -277,9 +277,9 @@ export default function ProductsArchiveClient({
                       {product.mainTitle || product.serviceTitle || product.commodityName}
                     </Link>
 
-                    {/* Short Description (Prominent font size) */}
+                    {/* Short Description (Distinct warm harvest amber color to separate from green title) */}
                     {product.shortDescription && (
-                      <p className="text-[#064E32] font-semibold text-[14.5px] sm:text-[15.5px] leading-snug mt-2 line-clamp-2">
+                      <p className="text-[#92400E] font-semibold text-[14.5px] sm:text-[15.5px] leading-snug mt-2 line-clamp-2">
                         {product.shortDescription}
                       </p>
                     )}
