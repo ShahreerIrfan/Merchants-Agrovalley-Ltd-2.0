@@ -136,48 +136,24 @@ export default function Navbar({
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full bg-[#023317] border-b-2 border-[#D4A72C] transition-all duration-300 ${
+      className={`sticky top-0 z-50 w-full bg-gradient-to-r from-[#012611] via-[#07471E] via-[#2D741F] via-[#619122] to-[#D9BC3D] border-b-2 border-[#D4A72C] transition-all duration-300 ${
         scrolled
           ? "shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-md"
           : "shadow-[0_4px_20px_rgba(0,0,0,0.25)]"
       }`}
       style={{
-        backgroundImage: "url('/assets/navbar/navbar-header-bg-v2.svg')",
-        backgroundSize: "100% 100%",
+        backgroundImage: "url('/assets/navbar/navbar-header-bg.svg')",
+        backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
         backgroundColor: "#023317",
       }}
     >
       {/* ========================================================= */}
-      {/* SYMMETRICAL GOLDEN SUNLIGHT GLOW (CONFINED TO MARKED BOX) */}
-      {/* ========================================================= */}
-
-      {/* Left Golden Sunlight Glow (Strictly confined to marked box width) */}
-      <div
-        className="absolute left-0 top-0 bottom-0 w-[130px] sm:w-[150px] lg:w-[165px] xl:w-[190px] pointer-events-none z-0 bg-gradient-to-r from-[#F0D558]/95 via-[#DFBF3A]/75 via-[#D4B83C]/40 to-transparent"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute left-0 top-0 bottom-0 w-[130px] sm:w-[150px] lg:w-[165px] xl:w-[190px] h-full pointer-events-none z-0 bg-[radial-gradient(ellipse_at_left,_rgba(255,242,163,0.95)_0%,_rgba(245,207,77,0.65)_30%,_rgba(214,173,42,0.20)_60%,_transparent_80%)]"
-        aria-hidden="true"
-      />
-
-      {/* Right Golden Sunlight Glow (Strictly confined to marked box width) */}
-      <div
-        className="absolute right-0 top-0 bottom-0 w-[130px] sm:w-[150px] lg:w-[165px] xl:w-[190px] pointer-events-none z-0 bg-gradient-to-l from-[#F0D558]/95 via-[#DFBF3A]/75 via-[#D4B83C]/40 to-transparent"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute right-0 top-0 bottom-0 w-[130px] sm:w-[150px] lg:w-[165px] xl:w-[190px] h-full pointer-events-none z-0 bg-[radial-gradient(ellipse_at_right,_rgba(255,242,163,0.95)_0%,_rgba(245,207,77,0.65)_30%,_rgba(214,173,42,0.20)_60%,_transparent_80%)]"
-        aria-hidden="true"
-      />
-
-      {/* ========================================================= */}
       {/* REAL ORGANIC FOLIAGE (EXACT MATCH TO REFERENCE DESIGN)   */}
       {/* ========================================================= */}
 
-      {/* 1. Left Foliage (Real Tea/Agro Leaves with dew drops over golden sunlight glow) */}
+      {/* 1. Left Foliage (Real Tea/Agro Leaves with dew drops) */}
       <div
         className="hidden md:block absolute left-0 top-0 bottom-0 w-[70px] lg:w-[95px] xl:w-[115px] pointer-events-none select-none z-0 overflow-hidden opacity-100"
         aria-hidden="true"
