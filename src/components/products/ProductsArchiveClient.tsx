@@ -42,99 +42,56 @@ function getProductHighlights(product: ProductArchiveItem) {
 }
 
 /**
- * Full-width horizontal spotlight showcase when a filter yields exactly 1 product.
+ * Compact horizontal spotlight card matching the website's horizontal feature proportion (~260px desktop height).
  */
 function FeaturedSingleProductCard({ product }: { product: ProductArchiveItem }) {
   const imageUrl = product.image || FALLBACK_IMAGE;
   const title = product.mainTitle || product.serviceTitle || product.commodityName;
-  const highlights = getProductHighlights(product);
 
   return (
-    <div className="w-full group bg-white rounded-3xl border border-[#E8EFE8] overflow-hidden shadow-[0_6px_24px_rgba(6,78,50,0.06)] hover:shadow-[0_18px_42px_rgba(6,78,50,0.12)] hover:border-[#8CCF24]/60 transition-all duration-300 grid grid-cols-1 lg:grid-cols-12">
-      {/* Left Visual Column */}
+    <div className="w-full group bg-white rounded-2xl sm:rounded-3xl border border-[#E8EFE8] overflow-hidden shadow-[0_2px_14px_rgba(6,78,50,0.05)] hover:shadow-[0_14px_34px_rgba(6,78,50,0.10)] hover:border-[#8CCF24]/50 transition-all duration-300 flex flex-col md:flex-row items-stretch">
+      {/* Left Flush Visual Column (~26-30% width, compact card height) */}
       <Link
         href={`/products-services${product.slug}`}
-        className="lg:col-span-6 relative min-h-[260px] sm:min-h-[340px] lg:min-h-[420px] overflow-hidden bg-gray-100 block"
+        className="w-full md:w-[270px] lg:w-[310px] xl:w-[340px] shrink-0 relative aspect-16/10 md:aspect-auto md:min-h-[250px] overflow-hidden bg-gray-100 block"
       >
         <Image
           src={imageUrl}
           alt={title}
           fill
           priority
-          sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
+          sizes="(max-width: 768px) 100vw, 340px"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none"
-          aria-hidden="true"
-        />
-        {(product.cardBadgeText || product.division) && (
-          <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#002817]/85 backdrop-blur-md border border-white/20 text-white text-[11px] font-bold tracking-wide shadow-sm">
-            <Sprout className="w-3.5 h-3.5 text-[#8CCF24]" />
-            <span>{product.cardBadgeText || product.division}</span>
-          </div>
-        )}
       </Link>
 
       {/* Right Content Column */}
-      <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-gradient-to-br from-white to-[#FAFCF8]">
-        <div>
-          {product.division && (
-            <div className="inline-flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wider text-[#064E32] bg-[#EAF5DC]/80 px-3 py-1 rounded-full mb-3.5">
-              <MapPin className="w-3.5 h-3.5 text-[#064E32]" />
-              <span>{product.division}</span>
-            </div>
-          )}
+      <div className="flex-1 p-5 sm:p-7 lg:px-9 lg:py-7 flex flex-col justify-center bg-white">
+        <Link
+          href={`/products-services${product.slug}`}
+          className="block font-bold text-[#003F29] group-hover:text-[#064E32] text-xl sm:text-2xl lg:text-[26px] leading-tight transition-colors"
+        >
+          {title}
+        </Link>
 
-          <Link
-            href={`/products-services${product.slug}`}
-            className="block font-extrabold text-[#003F29] group-hover:text-[#064E32] text-2xl sm:text-[28px] leading-tight transition-colors"
-          >
-            {title}
-          </Link>
-
-          {product.shortDescription && (
-            <p className="text-[#0369A1] font-semibold text-[15.5px] sm:text-[17px] leading-snug mt-2.5">
-              {product.shortDescription}
-            </p>
-          )}
-
-          <p className="text-gray-600 text-[13.5px] sm:text-[14.5px] leading-relaxed mt-3.5">
-            {product.description}
+        {product.shortDescription && (
+          <p className="text-[#0369A1] font-semibold text-[13.5px] sm:text-[14.5px] leading-snug mt-1.5 line-clamp-2">
+            {product.shortDescription}
           </p>
+        )}
 
-          {highlights.length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-5 pt-5 border-t border-[#E8EFE8]">
-              {highlights.slice(0, 2).map((item) => (
-                <div
-                  key={item.label}
-                  className="bg-[#F4F9F2] border border-[#E1EDE1] rounded-xl px-3.5 py-2.5"
-                >
-                  <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#064E32]/80">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#064E32] shrink-0" />
-                    <span>{item.label}</span>
-                  </div>
-                  <p className="text-xs text-gray-700 font-medium line-clamp-2 mt-1">
-                    {item.value}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+        <p className="text-gray-600 text-[13px] sm:text-[14px] leading-relaxed line-clamp-3 sm:line-clamp-4 mt-3">
+          {product.description}
+        </p>
 
-        <div className="pt-6 mt-6 border-t border-[#E8EFE8] flex flex-wrap items-center justify-between gap-4">
+        <div className="mt-4 sm:mt-5">
           <Link
             href={`/products-services${product.slug}`}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#064E32] hover:bg-[#013D26] text-white text-[13.5px] font-semibold tracking-wide shadow-xs hover:shadow-md hover:scale-[1.02] transition-all cursor-pointer group/btn"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#064E32] hover:bg-[#013D26] text-white text-xs sm:text-[13px] font-semibold tracking-wide shadow-xs hover:shadow-md hover:scale-[1.02] transition-all cursor-pointer group/btn"
           >
-            <span>Explore Full Division</span>
+            <span>Explore More</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
           </Link>
-
-          <span className="text-xs font-medium text-gray-500">
-            Active Regional Operation
-          </span>
         </div>
       </div>
     </div>
@@ -494,8 +451,12 @@ export default function ProductsArchiveClient({
               </span>
             </div>
             <p className="text-xs sm:text-[13.5px] text-gray-600 max-w-3xl leading-relaxed">
-              {activeDivisionMeta?.description ||
-                `Showing tailored agro operations matching your active filter selection across Merchants Agro Valley.`}
+              Operations:{" "}
+              <span className="font-medium text-gray-800">
+                {filteredProducts
+                  .map((p) => p.mainTitle || p.serviceTitle || p.commodityName)
+                  .join(" • ")}
+              </span>
             </p>
           </div>
 
@@ -619,42 +580,51 @@ export default function ProductsArchiveClient({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-            {otherDivisions.map((div) => (
-              <button
-                key={div.id}
-                type="button"
-                onClick={() => {
-                  setSearchQuery("");
-                  setCurrentPage(1);
-                  router.push(
-                    `/products-services?division=${encodeURIComponent(div.name)}`,
-                    { scroll: false }
-                  );
-                  if (typeof window !== "undefined") {
-                    window.scrollTo({ top: 320, behavior: "smooth" });
-                  }
-                }}
-                className="text-left group bg-white hover:bg-[#F9FCF8] rounded-2xl border border-[#E8EFE8] hover:border-[#064E32]/35 p-5 shadow-2xs hover:shadow-md transition-all duration-200 flex flex-col justify-between cursor-pointer"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#064E32] bg-[#EAF5DC] px-2.5 py-0.5 rounded-full">
-                      {div.productsCount}{" "}
-                      {div.productsCount === 1 ? "Operation" : "Operations"}
-                    </span>
-                    <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-[#064E32] group-hover:translate-x-0.5 transition-all" />
+            {otherDivisions.map((div) => {
+              const divOps = products
+                .filter(
+                  (p) => p.division === div.name || p.category?.name === div.name
+                )
+                .map((p) => p.mainTitle || p.serviceTitle || p.commodityName)
+                .join(" • ");
+
+              return (
+                <button
+                  key={div.id}
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    setCurrentPage(1);
+                    router.push(
+                      `/products-services?division=${encodeURIComponent(div.name)}`,
+                      { scroll: false }
+                    );
+                    if (typeof window !== "undefined") {
+                      window.scrollTo({ top: 320, behavior: "smooth" });
+                    }
+                  }}
+                  className="text-left group bg-white hover:bg-[#F9FCF8] rounded-2xl border border-[#E8EFE8] hover:border-[#064E32]/35 p-5 shadow-2xs hover:shadow-md transition-all duration-200 flex flex-col justify-between cursor-pointer"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#064E32] bg-[#EAF5DC] px-2.5 py-0.5 rounded-full">
+                        {div.productsCount}{" "}
+                        {div.productsCount === 1 ? "Operation" : "Operations"}
+                      </span>
+                      <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-[#064E32] group-hover:translate-x-0.5 transition-all" />
+                    </div>
+                    <h3 className="font-bold text-[#003F29] group-hover:text-[#064E32] text-[15.5px] leading-snug">
+                      {div.name}
+                    </h3>
+                    {(divOps || div.description) && (
+                      <p className="text-xs text-gray-600 line-clamp-2 mt-1.5 leading-relaxed">
+                        {divOps || div.description}
+                      </p>
+                    )}
                   </div>
-                  <h3 className="font-bold text-[#003F29] group-hover:text-[#064E32] text-[15.5px] leading-snug">
-                    {div.name}
-                  </h3>
-                  {div.description && (
-                    <p className="text-xs text-gray-600 line-clamp-2 mt-1.5 leading-relaxed">
-                      {div.description}
-                    </p>
-                  )}
-                </div>
-              </button>
-            ))}
+                </button>
+              );
+            })}
           </div>
         </section>
       )}
