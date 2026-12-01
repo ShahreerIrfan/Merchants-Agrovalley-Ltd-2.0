@@ -14,8 +14,6 @@ import {
   ChevronRight,
   X,
   MapPin,
-  ShieldCheck,
-  Sprout,
   Compass,
 } from "lucide-react";
 import { ProductArchiveItem } from "@/lib/products";
@@ -30,21 +28,15 @@ const ITEMS_PER_PAGE = 9;
 const FALLBACK_IMAGE = "/services/cattle/primary.jpg";
 
 /**
- * Extracts concise operational highlights from structured product fields
- * for spotlight and wide-card views without inventing data.
+ * Compact horizontal spotlight card (~250px-280px desktop height) used when 1 or 2 items are displayed.
  */
-function getProductHighlights(product: ProductArchiveItem) {
-  return [
-    { label: "Species / Focus", value: product.breedSpeciesVariety },
-    { label: "Husbandry / System", value: product.farmingHusbandryMethod },
-    { label: "Standards & QA", value: product.certificationsStandards },
-  ].filter((item): item is { label: string; value: string } => Boolean(item.value?.trim()));
-}
-
-/**
- * Compact horizontal spotlight card matching the website's horizontal feature proportion (~260px desktop height).
- */
-function FeaturedSingleProductCard({ product }: { product: ProductArchiveItem }) {
+function FeaturedHorizontalProductCard({
+  product,
+  priority = false,
+}: {
+  product: ProductArchiveItem;
+  priority?: boolean;
+}) {
   const imageUrl = product.image || FALLBACK_IMAGE;
   const title = product.mainTitle || product.serviceTitle || product.commodityName;
 
@@ -59,7 +51,7 @@ function FeaturedSingleProductCard({ product }: { product: ProductArchiveItem })
           src={imageUrl}
           alt={title}
           fill
-          priority
+          priority={priority}
           sizes="(max-width: 768px) 100vw, 340px"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
@@ -99,26 +91,14 @@ function FeaturedSingleProductCard({ product }: { product: ProductArchiveItem })
 }
 
 /**
- * Standard 3-column or wide 2-column product archive card.
+ * Standard 3-column grid card for 3+ products/services views.
  */
-function ProductGridCard({
-  product,
-  variant = "standard",
-}: {
-  product: ProductArchiveItem;
-  variant?: "wide" | "standard";
-}) {
+function ProductGridCard({ product }: { product: ProductArchiveItem }) {
   const imageUrl = product.image || FALLBACK_IMAGE;
   const title = product.mainTitle || product.serviceTitle || product.commodityName;
-  const isWide = variant === "wide";
-  const highlights = isWide ? getProductHighlights(product) : [];
 
   return (
-    <div
-      className={`w-full group bg-white rounded-2xl sm:rounded-3xl border border-[#E8EFE8] overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_36px_rgba(6,78,50,0.12)] hover:border-[#8CCF24]/50 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 ${
-        isWide ? "" : "md:w-[calc(50%-14px)] lg:w-[calc((100%-56px)/3)] max-w-md md:max-w-none"
-      }`}
-    >
+    <div className="w-full md:w-[calc(50%-14px)] lg:w-[calc((100%-56px)/3)] max-w-md md:max-w-none group bg-white rounded-2xl sm:rounded-3xl border border-[#E8EFE8] overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_36px_rgba(6,78,50,0.12)] hover:border-[#8CCF24]/50 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
       <div>
         {/* Full-Width Photo */}
         <Link
@@ -129,68 +109,34 @@ function ProductGridCard({
             src={imageUrl}
             alt={title}
             fill
-            sizes={
-              isWide
-                ? "(max-width: 768px) 100vw, 50vw"
-                : "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            }
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
-          {isWide && (product.cardBadgeText || product.division) && (
-            <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#002817]/80 backdrop-blur-sm border border-white/20 text-white text-[10.5px] font-semibold">
-              <Sprout className="w-3 h-3 text-[#8CCF24]" />
-              <span>{product.cardBadgeText || product.division}</span>
-            </div>
-          )}
         </Link>
 
         {/* Card Text Body */}
-        <div className={isWide ? "px-6 sm:px-7 pt-5 sm:pt-6" : "px-5 sm:px-6 pt-5"}>
+        <div className="px-5 sm:px-6 pt-5">
           <Link
             href={`/products-services${product.slug}`}
-            className={`block font-bold text-[#003F29] group-hover:text-[#064E32] leading-snug line-clamp-2 transition-colors cursor-pointer ${
-              isWide ? "text-[19px] sm:text-[21px]" : "text-[17px] sm:text-[18px]"
-            }`}
+            className="block font-bold text-[#003F29] group-hover:text-[#064E32] text-[17px] sm:text-[18px] leading-snug line-clamp-2 transition-colors cursor-pointer"
           >
             {title}
           </Link>
 
           {product.shortDescription && (
-            <p
-              className={`text-[#0369A1] font-semibold leading-snug mt-2 line-clamp-2 ${
-                isWide ? "text-[15px] sm:text-[16px]" : "text-[14.5px] sm:text-[15.5px]"
-              }`}
-            >
+            <p className="text-[#0369A1] font-semibold text-[14.5px] sm:text-[15.5px] leading-snug mt-2 line-clamp-2">
               {product.shortDescription}
             </p>
           )}
 
-          <p
-            className={`text-gray-600 leading-relaxed mt-2 ${
-              isWide ? "text-[13.5px] line-clamp-4 sm:line-clamp-5" : "text-[12.5px] sm:text-[13px] line-clamp-4"
-            }`}
-          >
+          <p className="text-gray-600 text-[12.5px] sm:text-[13px] leading-relaxed line-clamp-4 mt-2">
             {product.description}
           </p>
-
-          {isWide && highlights.length > 0 && (
-            <div className="mt-4 pt-3.5 border-t border-[#E8EFE8] flex flex-wrap gap-2">
-              {highlights.slice(0, 2).map((item) => (
-                <span
-                  key={item.label}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F4F9F2] border border-[#E1EDE1] text-[11.5px] text-[#064E32] font-medium max-w-full"
-                >
-                  <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-[#064E32]" />
-                  <span className="truncate max-w-[230px]">{item.value}</span>
-                </span>
-              ))}
-            </div>
-          )}
         </div>
       </div>
 
       {/* Action Button */}
-      <div className={isWide ? "px-6 sm:px-7 pt-4 pb-6 mt-4" : "px-5 sm:px-6 pt-4 pb-5 sm:pb-6 mt-4"}>
+      <div className="px-5 sm:px-6 pt-4 pb-5 sm:pb-6 mt-4">
         <Link
           href={`/products-services${product.slug}`}
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#064E32] hover:bg-[#013D26] text-white text-xs sm:text-[13px] font-semibold tracking-wide shadow-xs hover:shadow-md hover:scale-[1.02] transition-all cursor-pointer group/btn"
@@ -492,21 +438,22 @@ export default function ProductsArchiveClient({
             <span>Reset All Filters</span>
           </button>
         </div>
-      ) : paginatedProducts.length === 1 && filteredProducts.length === 1 ? (
-        /* Case A: 1 Product -> Full-Width Horizontal Spotlight Card */
-        <FeaturedSingleProductCard product={paginatedProducts[0]} />
-      ) : paginatedProducts.length === 2 && filteredProducts.length === 2 ? (
-        /* Case B: 2 Products -> Balanced Wide 2-Column Grid */
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {paginatedProducts.map((product) => (
-            <ProductGridCard key={product.id} product={product} variant="wide" />
+      ) : filteredProducts.length <= 2 ? (
+        /* Case A: 1 or 2 Products -> Compact Horizontal Cards matching reference proportion */
+        <div className="flex flex-col gap-5 sm:gap-6">
+          {paginatedProducts.map((product, idx) => (
+            <FeaturedHorizontalProductCard
+              key={product.id}
+              product={product}
+              priority={idx === 0}
+            />
           ))}
         </div>
       ) : (
-        /* Case C: 3+ Products -> Classic 3-Column Portfolio Grid */
+        /* Case B: 3+ Products -> Original 3-Column Portfolio Grid */
         <div className="flex flex-wrap justify-center gap-6 sm:gap-7">
           {paginatedProducts.map((product) => (
-            <ProductGridCard key={product.id} product={product} variant="standard" />
+            <ProductGridCard key={product.id} product={product} />
           ))}
         </div>
       )}
