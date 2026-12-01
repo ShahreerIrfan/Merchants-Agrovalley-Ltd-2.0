@@ -136,13 +136,13 @@ export default function Navbar({
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full bg-gradient-to-r from-[#012611] via-[#07471E] via-[#2D741F] via-[#619122] to-[#D9BC3D] border-b-2 border-[#D4A72C] transition-all duration-300 ${
+      className={`sticky top-0 z-50 w-full bg-gradient-to-r from-[#D9BC3D] via-[#619122] via-[#1F661F] via-[#619122] to-[#D9BC3D] border-b-2 border-[#D4A72C] transition-all duration-300 ${
         scrolled
           ? "shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-md"
           : "shadow-[0_4px_20px_rgba(0,0,0,0.25)]"
       }`}
       style={{
-        backgroundImage: "url('/assets/navbar/navbar-header-bg.svg')",
+        backgroundImage: "url('/assets/navbar/navbar-header-bg.svg?v=symmetrical')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
