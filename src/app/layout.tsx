@@ -19,7 +19,12 @@ const playfair = Playfair_Display({
   weight: ["600", "700", "800", "900"],
 });
 
+const siteUrl = process.env.APP_ORIGIN?.startsWith("http")
+  ? process.env.APP_ORIGIN
+  : "https://merchantsagrovalley.com";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Merchants Agro Valley — Integrated Agro-Industrial Enterprise",
   description:
     "A value integrated agro ecosystem — from feed and farming to processing, renewable energy and global export.",
