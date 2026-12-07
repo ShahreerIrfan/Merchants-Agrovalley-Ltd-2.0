@@ -20,15 +20,22 @@ export default function TradeInquiryForm({
   const [phone, setPhone] = useState("");
   const [company, setCompany] = useState("");
   const [targetVolume, setTargetVolume] = useState(volumeOptions[0] || "");
+  const [customVolume, setCustomVolume] = useState("");
   const [specifications, setSpecifications] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submittedId, setSubmittedId] = useState<string | null>(null);
 
+  const isCustomVolumeSelected = targetVolume.toLowerCase().includes("custom");
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
     setIsSubmitting(true);
+
+    const effectiveTargetVolume = isCustomVolumeSelected
+      ? customVolume.trim() || "Custom Volume / Quantity"
+      : targetVolume;
 
     try {
       const result = await submitTradeInquiryAction({
@@ -37,7 +44,7 @@ export default function TradeInquiryForm({
         email,
         phone,
         company,
-        targetVolume,
+        targetVolume: effectiveTargetVolume,
         specifications,
       });
 
@@ -51,6 +58,7 @@ export default function TradeInquiryForm({
       setEmail("");
       setPhone("");
       setCompany("");
+      setCustomVolume("");
       setSpecifications("");
     } catch {
       setErrorMsg("Network error while submitting your inquiry. Please try again.");
@@ -184,6 +192,17 @@ export default function TradeInquiryForm({
             </option>
           ))}
         </select>
+
+        {isCustomVolumeSelected && (
+          <input
+            type="text"
+            required
+            value={customVolume}
+            onChange={(e) => setCustomVolume(e.target.value)}
+            placeholder="Enter your custom quantity & unit (e.g. 2,500 Liters/week or 3 FCL)"
+            className="mt-2.5 w-full px-3.5 py-2.5 rounded-xl border border-[#064E32]/40 text-xs text-gray-800 placeholder:text-gray-400 focus:outline-hidden focus:ring-2 focus:ring-[#064E32]/20 focus:border-[#064E32] transition-all bg-[#FAFDF8]"
+          />
+        )}
       </div>
 
       {/* Destination Port & Cut Specifications */}

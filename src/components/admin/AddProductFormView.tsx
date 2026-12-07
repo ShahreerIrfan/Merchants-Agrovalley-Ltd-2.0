@@ -893,6 +893,7 @@ export default function AddProductFormView({
                   new Set([
                     ...getProductTypeMeta(productType).defaultUnits,
                     ...inquiryUnits,
+                    "Custom Volume / Quantity",
                   ])
                 ).map((unit) => {
                   const checked = inquiryUnits.includes(unit);
