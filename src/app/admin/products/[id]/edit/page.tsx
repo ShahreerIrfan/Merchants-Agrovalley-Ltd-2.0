@@ -51,6 +51,8 @@ async function EditProductContent({ params }: EditProductPageProps) {
     cutsPackagingFormats: product.cutsPackagingFormats,
     certificationsStandards: product.certificationsStandards,
     exportLogisticsShipping: product.exportLogisticsShipping,
+    productType: product.productType,
+    inquiryUnits: (product.inquiryUnits as unknown as string[]) || null,
     lifecycleImages: (product.lifecycleImages as unknown as LifecycleImagePayload[]) || null,
     createdAt: product.createdAt.toISOString(),
     updatedAt: product.updatedAt.toISOString(),
