@@ -663,7 +663,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 {/* Functional Trade Inquiry Form */}
                 {(() => {
                   const { label, units } = resolveInquiryUnits(
-                    null,
+                    product.productType,
                     product.inquiryUnits,
                     product.slug
                   );
