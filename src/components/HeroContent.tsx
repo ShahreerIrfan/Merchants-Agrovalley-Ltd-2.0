@@ -36,7 +36,7 @@ export default function HeroContent() {
             Nourishing
           </motion.span>
         </span>
-        <span className="block overflow-hidden">
+        <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
           <motion.span
             initial={{ y: "100%", opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -46,7 +46,7 @@ export default function HeroContent() {
             People &amp; Markets
           </motion.span>
         </span>
-        <span className="block overflow-hidden">
+        <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
           <motion.span
             initial={{ y: "100%", opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
