@@ -17,6 +17,7 @@ import {
   Mail,
   Menu,
   User,
+  LogOut,
   ChevronDown,
   ArrowRight,
   Layers,
@@ -107,11 +108,29 @@ export default function Navbar({
   // Track previous navigation index to determine horizontal direction (left vs right)
   const [prevIndex, setPrevIndex] = useState<number>(-1);
   const [isClient, setIsClient] = useState(false);
+  const [sessionUser, setSessionUser] = useState<{
+    email: string;
+    role: string;
+  } | null>(null);
 
   useEffect(() => {
     setIsClient(true);
     const stored = getStoredIndex();
     setPrevIndex(stored);
+
+    fetch("/api/admin/auth/session", {
+      credentials: "include",
+      cache: "no-store",
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.authenticated && data?.user) {
+          setSessionUser(data.user);
+        }
+      })
+      .catch(() => {
+        // Ignore unauthenticated/network errors
+      });
 
     const handleScroll = () => {
       setScrolled(window.scrollY > 15);
@@ -433,16 +452,60 @@ export default function Navbar({
             aria-hidden="true"
           />
 
-          {/* Sign In CTA Button */}
-          <MagneticButton>
-            <Link
-              href="/login"
-              className="inline-flex items-center gap-1.5 sm:gap-2 bg-[#022813]/60 hover:bg-[#063B1E] text-white font-semibold text-[12.5px] xl:text-[13px] px-3.5 sm:px-4 xl:px-4.5 py-1.5 sm:py-2 rounded-full border-2 border-[#D4A72C] shadow-[0_2px_10px_rgba(0,0,0,0.25)] hover:shadow-[0_4px_16px_rgba(212,167,44,0.4)] hover:scale-[1.02] transition-all duration-300 group focus:outline-hidden focus:ring-2 focus:ring-[#D4A72C]"
-            >
-              <User className="w-3.5 h-3.5 text-[#F5BA24] transition-transform duration-300 group-hover:scale-110 shrink-0" />
-              <span>Sign In</span>
-            </Link>
-          </MagneticButton>
+          {/* Sign In CTA Button OR Logged-in User Dashboard Badge */}
+          {sessionUser ? (
+            <div className="flex items-center gap-2">
+              <Link
+                href={sessionUser.role === "ADMIN" ? "/admin/dashboard" : "/dashboard"}
+                className="inline-flex items-center gap-2.5 bg-[#022813]/70 hover:bg-[#063B1E] pl-1.5 pr-3.5 py-1 rounded-full border border-[#D4A72C]/80 shadow-[0_2px_10px_rgba(0,0,0,0.2)] transition-all duration-200 group focus:outline-hidden focus:ring-2 focus:ring-[#D4A72C]"
+                title="Open Dashboard"
+              >
+                <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#013D26] border border-[#D4A72C] flex items-center justify-center text-white shrink-0 group-hover:scale-105 transition-transform">
+                  <User className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F5BA24]" />
+                </span>
+                <span className="flex flex-col text-left">
+                  <span className="text-[10px] text-[#D8EADB] leading-none font-medium">
+                    Welcome
+                  </span>
+                  <span className="text-[12px] sm:text-[12.5px] font-bold text-white leading-tight capitalize max-w-[90px] truncate">
+                    {sessionUser.role === "ADMIN"
+                      ? "Admin"
+                      : sessionUser.email.split("@")[0]}
+                  </span>
+                </span>
+              </Link>
+
+              <button
+                type="button"
+                onClick={async () => {
+                  try {
+                    await fetch("/api/admin/auth/logout", {
+                      method: "POST",
+                      credentials: "include",
+                    });
+                  } finally {
+                    setSessionUser(null);
+                    window.location.reload();
+                  }
+                }}
+                title="Sign Out"
+                aria-label="Sign Out"
+                className="p-2 rounded-full bg-[#022813]/60 hover:bg-[#063B1E] text-[#F5BA24] border border-[#D4A72C]/60 transition-all cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          ) : (
+            <MagneticButton>
+              <Link
+                href="/login"
+                className="inline-flex items-center gap-1.5 sm:gap-2 bg-[#022813]/60 hover:bg-[#063B1E] text-white font-semibold text-[12.5px] xl:text-[13px] px-3.5 sm:px-4 xl:px-4.5 py-1.5 sm:py-2 rounded-full border-2 border-[#D4A72C] shadow-[0_2px_10px_rgba(0,0,0,0.25)] hover:shadow-[0_4px_16px_rgba(212,167,44,0.4)] hover:scale-[1.02] transition-all duration-300 group focus:outline-hidden focus:ring-2 focus:ring-[#D4A72C]"
+              >
+                <User className="w-3.5 h-3.5 text-[#F5BA24] transition-transform duration-300 group-hover:scale-110 shrink-0" />
+                <span>Sign In</span>
+              </Link>
+            </MagneticButton>
+          )}
 
           {/* Mobile / Tablet Hamburger Button */}
           <button

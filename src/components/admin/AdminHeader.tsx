@@ -86,6 +86,18 @@ export default function AdminHeader({ onToggleSidebar, adminEmail }: AdminHeader
           />
         </form>
 
+        {/* Visit Website Icon */}
+        <Link
+          href="/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="p-2.5 text-gray-600 hover:text-[#013D26] hover:bg-gray-100 rounded-full transition-all cursor-pointer"
+          title="Visit Website"
+          aria-label="Visit Website"
+        >
+          <ExternalLink className="w-5 h-5" />
+        </Link>
+
         {/* Notifications Icon with Dropdown */}
         <div className="relative" ref={notifRef}>
           <button
