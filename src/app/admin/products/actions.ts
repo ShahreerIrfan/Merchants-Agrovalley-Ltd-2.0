@@ -2,7 +2,7 @@
 
 import prisma from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth/session";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { ADMIN_PRODUCTS_DATA } from "@/data/adminProducts";
 
 export interface LifecycleImagePayload {
@@ -162,6 +162,9 @@ export async function createProductAction(data: {
     });
 
     revalidatePath("/admin/products");
+    revalidatePath("/products-services");
+    revalidatePath(`/products-services${created.slug}`);
+    revalidateTag("archive-products", "max");
 
     return {
       success: true,
@@ -275,6 +278,9 @@ export async function updateProductAction(
     });
 
     revalidatePath("/admin/products");
+    revalidatePath("/products-services");
+    revalidatePath(`/products-services${updated.slug}`);
+    revalidateTag("archive-products", "max");
 
     return {
       success: true,
@@ -324,6 +330,8 @@ export async function deleteProductAction(id: string): Promise<{
     await prisma.product.delete({ where: { id } });
 
     revalidatePath("/admin/products");
+    revalidatePath("/products-services");
+    revalidateTag("archive-products", "max");
 
     return { success: true };
   } catch {
