@@ -26,6 +26,8 @@ const CreateProductSchema = z
     cutsPackagingFormats: z.string().max(250).optional(),
     certificationsStandards: z.string().max(250).optional(),
     exportLogisticsShipping: z.string().max(250).optional(),
+    productType: z.string().max(60).optional(),
+    inquiryUnits: z.array(z.string().trim().min(1).max(120)).max(20).optional(),
     lifecycleImages: z
       .array(
         z.object({

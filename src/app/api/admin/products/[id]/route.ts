@@ -25,6 +25,8 @@ const UpdateProductSchema = z
     cutsPackagingFormats: z.string().max(250).nullable().optional(),
     certificationsStandards: z.string().max(250).nullable().optional(),
     exportLogisticsShipping: z.string().max(250).nullable().optional(),
+    productType: z.string().max(60).nullable().optional(),
+    inquiryUnits: z.array(z.string().trim().min(1).max(120)).max(20).nullable().optional(),
     lifecycleImages: z
       .array(
         z.object({

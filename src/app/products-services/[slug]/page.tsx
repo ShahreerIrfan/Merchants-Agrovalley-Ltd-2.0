@@ -10,6 +10,8 @@ import {
   getArchiveProducts,
   normalizeLifecycleSteps,
 } from "@/lib/products";
+import { resolveInquiryUnits } from "@/lib/productUnits";
+import TradeInquiryForm from "@/components/products/TradeInquiryForm";
 import {
   ArrowLeft,
   ArrowRight,
@@ -658,115 +660,23 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   Submit your volume requirements for <span className="font-semibold text-gray-800">{product.mainTitle || product.serviceTitle || product.commodityName}</span>. Our international commercial desk responds within 24 hours.
                 </p>
 
-                {/* Form Inputs */}
-                <form action="/who-we-are#contact" method="GET" className="space-y-4">
-                  {/* Selected Commodity / Service */}
-                  <div>
-                    <label className="text-[11.5px] font-semibold text-gray-600 block mb-1">
-                      Selected Commodity / Service
-                    </label>
-                    <input
-                      type="text"
-                      readOnly
-                      value={product.mainTitle || product.serviceTitle || product.commodityName}
-                      className="w-full px-3.5 py-2.5 bg-gray-50/80 rounded-xl border border-gray-200 text-xs text-gray-800 font-medium focus:outline-hidden"
+                {/* Functional Trade Inquiry Form */}
+                {(() => {
+                  const { label, units } = resolveInquiryUnits(
+                    product.productType,
+                    product.inquiryUnits,
+                    product.slug
+                  );
+                  return (
+                    <TradeInquiryForm
+                      commodityName={
+                        product.mainTitle || product.serviceTitle || product.commodityName
+                      }
+                      volumeLabel={label}
+                      volumeOptions={units}
                     />
-                  </div>
-
-                  {/* Buyer / Contact Name */}
-                  <div>
-                    <label className="text-[11.5px] font-semibold text-gray-600 block mb-1">
-                      Buyer / Contact Name <span className="text-[#064E32] font-bold">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Jonathan Davis"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-800 focus:outline-hidden focus:ring-2 focus:ring-[#064E32]/20 focus:border-[#064E32] transition-all bg-gray-50/30 hover:bg-white"
-                    />
-                  </div>
-
-                  {/* Corporate Email */}
-                  <div>
-                    <label className="text-[11.5px] font-semibold text-gray-600 block mb-1">
-                      Corporate Email <span className="text-[#064E32] font-bold">*</span>
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      placeholder="e.g. j.davis@globalfoods.co.uk"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-800 focus:outline-hidden focus:ring-2 focus:ring-[#064E32]/20 focus:border-[#064E32] transition-all bg-gray-50/30 hover:bg-white"
-                    />
-                  </div>
-
-                  {/* Phone / WhatsApp */}
-                  <div>
-                    <label className="text-[11.5px] font-semibold text-gray-600 block mb-1">
-                      Phone / WhatsApp <span className="text-[#064E32] font-bold">*</span>
-                    </label>
-                    <input
-                      type="tel"
-                      required
-                      placeholder="e.g. +44 20 7946 0912"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-800 focus:outline-hidden focus:ring-2 focus:ring-[#064E32]/20 focus:border-[#064E32] transition-all bg-gray-50/30 hover:bg-white"
-                    />
-                  </div>
-
-                  {/* Company / Importer Name */}
-                  <div>
-                    <label className="text-[11.5px] font-semibold text-gray-600 block mb-1">
-                      Company / Importer Name
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="e.g. Anglo-European Wholesale Ltd."
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-800 focus:outline-hidden focus:ring-2 focus:ring-[#064E32]/20 focus:border-[#064E32] transition-all bg-gray-50/30 hover:bg-white"
-                    />
-                  </div>
-
-                  {/* Target Volume / Containers */}
-                  <div>
-                    <label className="text-[11.5px] font-semibold text-gray-600 block mb-1">
-                      Target Volume / Containers
-                    </label>
-                    <select
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-800 focus:outline-hidden focus:ring-2 focus:ring-[#064E32]/20 focus:border-[#064E32] transition-all bg-white cursor-pointer"
-                    >
-                      <option value="500 MT">500 Metric Tons</option>
-                      <option value="1 FCL">1 FCL (Full Container Load)</option>
-                      <option value="5 FCL">5 FCL</option>
-                      <option value="10+ FCL">10+ FCL Continuous Contract</option>
-                      <option value="Trial">Trial / Sample Shipment</option>
-                    </select>
-                  </div>
-
-                  {/* Destination Port & Cut Specifications */}
-                  <div>
-                    <label className="text-[11.5px] font-semibold text-gray-600 block mb-1">
-                      Destination Port & Cut Specifications
-                    </label>
-                    <textarea
-                      rows={3}
-                      placeholder="Specify target destination port: e.g. Felixstowe, Rotterdam, Jebel Ali, packaging requirements, or delivery schedule..."
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-800 focus:outline-hidden focus:ring-2 focus:ring-[#064E32]/20 focus:border-[#064E32] transition-all resize-none bg-gray-50/30 hover:bg-white"
-                    />
-                  </div>
-
-                  {/* Submit Button */}
-                  <button
-                    type="submit"
-                    className="w-full py-3.5 rounded-xl bg-[#064E32] hover:bg-[#013D26] text-white font-semibold text-xs sm:text-[13px] tracking-wider uppercase transition-all shadow-sm hover:shadow-md cursor-pointer flex items-center justify-center gap-2 hover:scale-[1.01]"
-                  >
-                    <span>Submit Trade Inquiry</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-
-                  {/* Confidentiality Lock Notice */}
-                  <div className="flex items-center justify-center gap-1.5 text-[11px] text-gray-500 pt-1 text-center font-medium">
-                    <Lock className="w-3.5 h-3.5 text-[#064E32]" />
-                    <span>Strictly Confidential & Protected by Commercial Trade Governance.</span>
-                  </div>
-                </form>
+                  );
+                })()}
               </div>
             </div>
 

@@ -57,6 +57,8 @@ model Product {
   cutsPackagingFormats    String?
   certificationsStandards String?
   exportLogisticsShipping String?
+  productType             String?
+  inquiryUnits            Json?
   lifecycleImages         Json?
   createdAt               DateTime  @default(now())
   updatedAt               DateTime  @updatedAt

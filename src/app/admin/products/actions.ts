@@ -32,6 +32,8 @@ export interface ProductItem {
   cutsPackagingFormats: string | null;
   certificationsStandards: string | null;
   exportLogisticsShipping: string | null;
+  productType?: string | null;
+  inquiryUnits?: string[] | null;
   lifecycleImages: LifecycleImagePayload[] | null;
   createdAt: string;
   updatedAt: string;
@@ -70,6 +72,8 @@ export async function getProductsAction(): Promise<{
       cutsPackagingFormats: p.cutsPackagingFormats,
       certificationsStandards: p.certificationsStandards,
       exportLogisticsShipping: p.exportLogisticsShipping,
+      productType: p.productType,
+      inquiryUnits: (p.inquiryUnits as unknown as string[]) || null,
       lifecycleImages: (p.lifecycleImages as unknown as LifecycleImagePayload[]) || null,
       createdAt: p.createdAt.toISOString(),
       updatedAt: p.updatedAt.toISOString(),
@@ -105,6 +109,8 @@ export async function createProductAction(data: {
   cutsPackagingFormats?: string;
   certificationsStandards?: string;
   exportLogisticsShipping?: string;
+  productType?: string;
+  inquiryUnits?: string[];
   lifecycleImages?: LifecycleImagePayload[];
 }): Promise<{ success: boolean; error?: string; product?: ProductItem }> {
   try {
@@ -149,6 +155,8 @@ export async function createProductAction(data: {
         cutsPackagingFormats: data.cutsPackagingFormats?.trim() || null,
         certificationsStandards: data.certificationsStandards?.trim() || null,
         exportLogisticsShipping: data.exportLogisticsShipping?.trim() || null,
+        productType: data.productType?.trim() || null,
+        inquiryUnits: data.inquiryUnits && data.inquiryUnits.length > 0 ? data.inquiryUnits : undefined,
         lifecycleImages: data.lifecycleImages ? JSON.parse(JSON.stringify(data.lifecycleImages)) : null,
       },
     });
@@ -209,6 +217,8 @@ export async function updateProductAction(
     cutsPackagingFormats?: string;
     certificationsStandards?: string;
     exportLogisticsShipping?: string;
+    productType?: string;
+    inquiryUnits?: string[];
     lifecycleImages?: LifecycleImagePayload[];
   }
 ): Promise<{ success: boolean; error?: string; product?: ProductItem }> {
@@ -258,6 +268,8 @@ export async function updateProductAction(
         ...(data.cutsPackagingFormats !== undefined ? { cutsPackagingFormats: data.cutsPackagingFormats?.trim() || null } : {}),
         ...(data.certificationsStandards !== undefined ? { certificationsStandards: data.certificationsStandards?.trim() || null } : {}),
         ...(data.exportLogisticsShipping !== undefined ? { exportLogisticsShipping: data.exportLogisticsShipping?.trim() || null } : {}),
+        ...(data.productType !== undefined ? { productType: data.productType?.trim() || null } : {}),
+        ...(data.inquiryUnits !== undefined ? { inquiryUnits: data.inquiryUnits && data.inquiryUnits.length > 0 ? data.inquiryUnits : undefined } : {}),
         ...(data.lifecycleImages !== undefined ? { lifecycleImages: data.lifecycleImages ? JSON.parse(JSON.stringify(data.lifecycleImages)) : null } : {}),
       },
     });

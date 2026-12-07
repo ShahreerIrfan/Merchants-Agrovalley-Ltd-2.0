@@ -57,6 +57,8 @@ export interface ProductArchiveItem {
   cutsPackagingFormats: string | null;
   certificationsStandards: string | null;
   exportLogisticsShipping: string | null;
+  productType?: string | null;
+  inquiryUnits?: unknown;
   lifecycleImages: unknown;
   category: {
     id: string;

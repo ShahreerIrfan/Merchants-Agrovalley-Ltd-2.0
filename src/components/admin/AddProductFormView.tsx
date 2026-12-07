@@ -20,6 +20,7 @@ import {
 import { DIVISIONS_LIST } from "@/data/adminProducts";
 import { ProductItem, createProductAction, updateProductAction } from "@/app/admin/products/actions";
 import { CategoryItem, getCategoriesAction } from "@/app/admin/products-services/categories/actions";
+import { PRODUCT_TYPE_OPTIONS, getProductTypeMeta } from "@/lib/productUnits";
 import { useRouter } from "next/navigation";
 
 interface AddProductFormViewProps {
@@ -118,6 +119,38 @@ export default function AddProductFormView({
   const [processingColdChainTech, setProcessingColdChainTech] = useState(initialData?.processingColdChainTech || "");
   const [cutsPackagingFormats, setCutsPackagingFormats] = useState(initialData?.cutsPackagingFormats || "");
   const [certificationsStandards, setCertificationsStandards] = useState(initialData?.certificationsStandards || "");
+
+  // 3B. Trade Inquiry Product Type & Dynamic Units
+  const [productType, setProductType] = useState<string>(
+    initialData?.productType || PRODUCT_TYPE_OPTIONS[0].value
+  );
+  const [inquiryUnits, setInquiryUnits] = useState<string[]>(() => {
+    if (Array.isArray(initialData?.inquiryUnits) && initialData.inquiryUnits.length > 0) {
+      return initialData.inquiryUnits;
+    }
+    return getProductTypeMeta(initialData?.productType || PRODUCT_TYPE_OPTIONS[0].value).defaultUnits;
+  });
+  const [customUnitInput, setCustomUnitInput] = useState("");
+
+  const handleProductTypeChange = (nextType: string) => {
+    setProductType(nextType);
+    setInquiryUnits(getProductTypeMeta(nextType).defaultUnits);
+  };
+
+  const toggleInquiryUnit = (unit: string) => {
+    setInquiryUnits((prev) =>
+      prev.includes(unit) ? prev.filter((u) => u !== unit) : [...prev, unit]
+    );
+  };
+
+  const handleAddCustomUnit = () => {
+    const trimmed = customUnitInput.trim();
+    if (!trimmed) return;
+    if (!inquiryUnits.includes(trimmed)) {
+      setInquiryUnits((prev) => [...prev, trimmed]);
+    }
+    setCustomUnitInput("");
+  };
   const [exportLogisticsShipping, setExportLogisticsShipping] = useState(initialData?.exportLogisticsShipping || "");
 
   // 4. 5-Step Commercial Lifecycle Images State
@@ -318,6 +351,8 @@ export default function AddProductFormView({
           cutsPackagingFormats: cutsPackagingFormats.trim() || undefined,
           certificationsStandards: certificationsStandards.trim() || undefined,
           exportLogisticsShipping: exportLogisticsShipping.trim() || undefined,
+          productType,
+          inquiryUnits,
           displayOrder: Number(displayOrder) || 0,
           status: isPublished ? "ACTIVE" : "INACTIVE",
           lifecycleImages: formattedLifecycleImages,
@@ -349,6 +384,8 @@ export default function AddProductFormView({
           cutsPackagingFormats: cutsPackagingFormats.trim() || undefined,
           certificationsStandards: certificationsStandards.trim() || undefined,
           exportLogisticsShipping: exportLogisticsShipping.trim() || undefined,
+          productType,
+          inquiryUnits,
           displayOrder: Number(displayOrder) || 0,
           status: isPublished ? "ACTIVE" : "INACTIVE",
           lifecycleImages: formattedLifecycleImages,
@@ -809,6 +846,96 @@ export default function AddProductFormView({
                 placeholder="40ft High-Cube Reefer (-20°C), Air Freight (0-2°C)"
                 className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-[13px] text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013D26]/20 focus:border-[#013D26] transition-all"
               />
+            </div>
+          </div>
+        </div>
+
+        {/* 4. TRADE INQUIRY PRODUCT TYPE & VOLUME UNITS */}
+        <div className="bg-white rounded-2xl border border-gray-200/80 shadow-[0_4px_24px_rgba(0,0,0,0.03)] p-6 sm:p-7">
+          <div className="flex items-start gap-3.5 pb-5 mb-5 border-b border-gray-100">
+            <div className="w-10 h-10 rounded-xl bg-[#EAF5DC] border border-[#8CCF24]/40 flex items-center justify-center shrink-0 text-[#013D26]">
+              <Settings className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-[16px] font-bold text-gray-900 leading-tight">
+                Trade Inquiry Product Type &amp; Volume Units
+              </h2>
+              <p className="text-[12.5px] text-gray-500 mt-0.5">
+                Choose the product type and customize which units appear in the frontend Trade Inquiry form.
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <div>
+              <label className="block text-[12.5px] font-bold text-gray-700 mb-1.5">
+                Product Type
+              </label>
+              <select
+                value={productType}
+                onChange={(e) => handleProductTypeChange(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-[13px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#013D26]/20 focus:border-[#013D26] transition-all cursor-pointer"
+              >
+                {PRODUCT_TYPE_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-[12.5px] font-bold text-gray-700 mb-2">
+                Active Inquiry Units ({inquiryUnits.length} selected)
+              </label>
+              <div className="flex flex-wrap gap-2 mb-3">
+                {Array.from(
+                  new Set([
+                    ...getProductTypeMeta(productType).defaultUnits,
+                    ...inquiryUnits,
+                  ])
+                ).map((unit) => {
+                  const checked = inquiryUnits.includes(unit);
+                  return (
+                    <button
+                      key={unit}
+                      type="button"
+                      onClick={() => toggleInquiryUnit(unit)}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                        checked
+                          ? "bg-[#013D26] text-white border-[#013D26]"
+                          : "bg-gray-50 text-gray-600 border-gray-200 hover:border-gray-300"
+                      }`}
+                    >
+                      {checked ? "✓ " : "+ "}
+                      {unit}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={customUnitInput}
+                  onChange={(e) => setCustomUnitInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      handleAddCustomUnit();
+                    }
+                  }}
+                  placeholder="Add custom unit (e.g. 25,000 Liters / Month)"
+                  className="flex-1 px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-[13px] text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013D26]/20 focus:border-[#013D26]"
+                />
+                <button
+                  type="button"
+                  onClick={handleAddCustomUnit}
+                  className="px-4 py-2 rounded-xl bg-[#EAF5DC] hover:bg-[#d9ebc4] text-[#013D26] text-xs font-bold border border-[#8CCF24]/40 transition-colors cursor-pointer"
+                >
+                  Add Unit
+                </button>
+              </div>
             </div>
           </div>
         </div>
