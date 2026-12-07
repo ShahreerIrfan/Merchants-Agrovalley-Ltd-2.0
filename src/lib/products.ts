@@ -159,6 +159,8 @@ export const getProductBySlug = unstable_cache(
         cutsPackagingFormats: record.cutsPackagingFormats,
         certificationsStandards: record.certificationsStandards,
         exportLogisticsShipping: record.exportLogisticsShipping,
+        productType: record.productType,
+        inquiryUnits: record.inquiryUnits,
         lifecycleImages: record.lifecycleImages,
         category: record.category,
       };
