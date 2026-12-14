@@ -297,7 +297,7 @@ export default function CircularEconomySection() {
             <div className="relative w-full aspect-[16/10.5] rounded-[32px] overflow-hidden shadow-[0_16px_44px_rgba(1,61,38,0.12)] border border-[#E1ECE4] bg-white group">
               <Image
                 src="/assets/environment/circular-economy-facility.webp"
-                alt="Merchants Agro Valley circular economy facility with biogas storage dome, compost recovery, and recyclable materials sorting"
+                alt="Merchants Agro Valley LTD circular economy facility with biogas storage dome, compost recovery, and recyclable materials sorting"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"

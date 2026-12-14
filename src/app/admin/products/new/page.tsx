@@ -5,7 +5,7 @@ import AdminContentSkeleton from "@/components/admin/AdminContentSkeleton";
 import { getCategoriesAction } from "@/app/admin/products-services/categories/actions";
 
 export const metadata = {
-  title: "Add New Product/Service | Merchants Agro Valley Admin",
+  title: "Add New Product/Service | Merchants Agro Valley LTD Admin",
   description: "Create and register a new commodity, product or service division.",
 };
 

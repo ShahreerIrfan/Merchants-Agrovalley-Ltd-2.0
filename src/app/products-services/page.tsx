@@ -7,7 +7,7 @@ import { getArchiveProducts } from "@/lib/products";
 import ProductsArchiveClient from "@/components/products/ProductsArchiveClient";
 
 export const metadata: Metadata = {
-  title: "Products & Services — Integrated Agro Portfolio | Merchants Agro Valley",
+  title: "Products & Services — Integrated Agro Portfolio | Merchants Agro Valley LTD",
   description:
     "A comprehensive portfolio of farming, processing and export solutions across our business divisions: poultry, livestock, dairy, fisheries, feed milling, clean energy and circular agriculture.",
 };
@@ -29,7 +29,7 @@ export default async function ProductsServicesPage() {
         <div className="absolute inset-0 w-full h-full z-0 select-none pointer-events-none">
           <Image
             src="/images/products-hero-banner-hd.jpg"
-            alt="Merchants Agro Valley State-of-the-Art Industrial Silos and Processing Facility"
+            alt="Merchants Agro Valley LTD State-of-the-Art Industrial Silos and Processing Facility"
             fill
             priority
             sizes="100vw"

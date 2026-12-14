@@ -95,7 +95,7 @@ export default function MobileMenu({
           <Link href="/" onClick={onClose} className="block">
             <Image
               src="/logo/logo.png"
-              alt="Merchants Agro Valley Logo"
+              alt="Merchants Agro Valley LTD Logo"
               width={150}
               height={60}
               className="h-[36px] sm:h-[40px] w-auto object-contain"
@@ -242,7 +242,7 @@ export default function MobileMenu({
             <span>Sign In</span>
           </Link>
           <p className="text-center text-[11px] sm:text-xs text-white/70 mt-2.5 font-bold tracking-wide">
-            Merchants Agro Valley Ltd
+            Merchants Agro Valley LTD
           </p>
         </div>
       </div>

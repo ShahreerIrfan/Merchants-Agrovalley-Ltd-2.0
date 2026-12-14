@@ -134,7 +134,7 @@ export default function VisionMissionPhilosophySection() {
           {/* Philosophy Paragraphs */}
           <div className="space-y-4 max-w-5xl text-[#2F4438] text-[15.5px] sm:text-[16.5px] leading-[1.78]">
             <p>
-              At <strong className="font-bold">Merchants Agro Valley</strong> Ltd., we believe that the future of agriculture lies in integration, innovation and sustainability. By connecting farming, feed production, livestock management, food processing, renewable energy and export-oriented operations, we aim to minimise waste, optimise resources and maximise productivity across the entire value chain.
+              At <strong className="font-bold">Merchants Agro Valley LTD</strong>, we believe that the future of agriculture lies in integration, innovation and sustainability. By connecting farming, feed production, livestock management, food processing, renewable energy and export-oriented operations, we aim to minimise waste, optimise resources and maximise productivity across the entire value chain.
             </p>
             <p>
               We are committed to adopting modern technology, maintaining stringent hygiene and quality standards, developing skilled human resources and building strong relationships with farmers, suppliers, distributors, institutional buyers and international trading partners.
@@ -148,7 +148,7 @@ export default function VisionMissionPhilosophySection() {
                 <Sparkles className="w-4 h-4" />
               </div>
               <p className="font-sans font-bold text-white text-[15px] sm:text-[16.5px] tracking-wide">
-                <strong className="font-bold">Merchants Agro Valley</strong> Ltd. – Growing Agriculture, Empowering Industry and Nourishing the Future.
+                <strong className="font-bold">Merchants Agro Valley LTD</strong> – Growing Agriculture, Empowering Industry and Nourishing the Future.
               </p>
             </div>
           </div>

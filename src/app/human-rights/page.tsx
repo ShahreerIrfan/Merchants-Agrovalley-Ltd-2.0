@@ -8,9 +8,9 @@ import SafeWorkingEnvironmentSection from "@/components/human-rights/SafeWorking
 import { getNavCategories } from "@/lib/navCategories";
 
 export const metadata: Metadata = {
-  title: "Human Rights — Ethical Responsibility & Dignity | Merchants Agro Valley",
+  title: "Human Rights — Ethical Responsibility & Dignity | Merchants Agro Valley LTD",
   description:
-    "Merchants Agro Valley Ltd is committed to respecting, protecting and promoting human rights across all its business operations, workplaces and supply chains.",
+    "Merchants Agro Valley LTD is committed to respecting, protecting and promoting human rights across all its business operations, workplaces and supply chains.",
 };
 
 export default async function HumanRightsPage() {

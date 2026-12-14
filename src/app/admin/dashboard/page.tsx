@@ -8,7 +8,7 @@ import { getManagementMembersAction } from "../management/actions";
 import { getInquiriesAction } from "../inquiries/actions";
 
 export const metadata = {
-  title: "Admin Dashboard | Merchants Agro Valley",
+  title: "Admin Dashboard | Merchants Agro Valley LTD",
   description: "Administrative console for managing products, services, and dynamic assets.",
 };
 

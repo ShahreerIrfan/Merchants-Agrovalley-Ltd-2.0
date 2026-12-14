@@ -204,7 +204,7 @@ export default function Footer() {
   return (
     <footer
       id="site-footer"
-      aria-label="Merchants Agro Valley Footer"
+      aria-label="Merchants Agro Valley LTD Footer"
       className="relative w-full bg-[#013D26] text-[#E6EEE9] overflow-hidden selection:bg-[#D6AD3F] selection:text-[#013D26]"
     >
       {/* 1. TOP-LEFT DYNAMIC GOLD RIBBON SWOOSH */}
@@ -273,10 +273,10 @@ export default function Footer() {
           <div className="lg:col-span-4 flex flex-col justify-between pr-0 lg:pr-6">
             <div>
               {/* Logo (Same as Header Nav) */}
-              <Link href="/" className="inline-block mb-6 group" aria-label="Merchants Agro Valley Home">
+              <Link href="/" className="inline-block mb-6 group" aria-label="Merchants Agro Valley LTD Home">
                 <Image
                   src="/logo/logo.png"
-                  alt="Merchants Agro Valley Logo"
+                  alt="Merchants Agro Valley LTD Logo"
                   width={220}
                   height={80}
                   priority
@@ -299,7 +299,7 @@ export default function Footer() {
                   href="https://facebook.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Merchants Agro Valley on Facebook"
+                  aria-label="Merchants Agro Valley LTD on Facebook"
                   className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-white/20 bg-white/5 hover:bg-[#D6AD3F] hover:border-[#D6AD3F] text-white hover:text-[#013D26] flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_4px_12px_rgba(214,173,63,0.3)] cursor-pointer"
                 >
                   <FacebookIcon className="w-4 h-4 fill-current stroke-none" />
@@ -310,7 +310,7 @@ export default function Footer() {
                   href="https://linkedin.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Merchants Agro Valley on LinkedIn"
+                  aria-label="Merchants Agro Valley LTD on LinkedIn"
                   className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-white/20 bg-white/5 hover:bg-[#D6AD3F] hover:border-[#D6AD3F] text-white hover:text-[#013D26] flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_4px_12px_rgba(214,173,63,0.3)] cursor-pointer"
                 >
                   <LinkedinIcon className="w-4 h-4 fill-current stroke-none" />
@@ -321,7 +321,7 @@ export default function Footer() {
                   href="https://youtube.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Merchants Agro Valley on YouTube"
+                  aria-label="Merchants Agro Valley LTD on YouTube"
                   className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-white/20 bg-white/5 hover:bg-[#D6AD3F] hover:border-[#D6AD3F] text-white hover:text-[#013D26] flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_4px_12px_rgba(214,173,63,0.3)] cursor-pointer"
                 >
                   <YoutubeIcon className="w-4 h-4 fill-current stroke-none" />
@@ -332,7 +332,7 @@ export default function Footer() {
                   href="https://instagram.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Merchants Agro Valley on Instagram"
+                  aria-label="Merchants Agro Valley LTD on Instagram"
                   className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-white/20 bg-white/5 hover:bg-[#D6AD3F] hover:border-[#D6AD3F] text-white hover:text-[#013D26] flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_4px_12px_rgba(214,173,63,0.3)] cursor-pointer"
                 >
                   <InstagramIcon className="w-4 h-4" />
@@ -343,7 +343,7 @@ export default function Footer() {
                   href="https://x.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Merchants Agro Valley on X"
+                  aria-label="Merchants Agro Valley LTD on X"
                   className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-white/20 bg-white/5 hover:bg-[#D6AD3F] hover:border-[#D6AD3F] text-white hover:text-[#013D26] flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_4px_12px_rgba(214,173,63,0.3)] cursor-pointer"
                 >
                   <XIcon className="w-4 h-4" />
@@ -457,7 +457,7 @@ export default function Footer() {
         <div className="max-w-[1600px] mx-auto px-4 xs:px-6 sm:px-8 md:px-12 lg:px-14 xl:px-18 py-4 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           {/* Copyright notice */}
           <p className="text-[13px] sm:text-[14px] text-[#A5BCB1] font-normal">
-            &copy; 2026 Merchants Agro Valley. All Rights Reserved.
+            &copy; 2026 Merchants Agro Valley LTD. All Rights Reserved.
           </p>
 
           {/* Legal Links */}

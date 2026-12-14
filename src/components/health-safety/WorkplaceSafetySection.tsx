@@ -282,7 +282,7 @@ export default function WorkplaceSafetySection() {
             <div className="relative w-full aspect-[16/11.2] sm:aspect-[16/10.5] lg:aspect-[16/11.5] rounded-[32px] sm:rounded-[36px] overflow-hidden shadow-[0_16px_46px_rgba(1,61,38,0.12)] border border-[#E1ECE4] bg-white group">
               <Image
                 src="/assets/health-safety/workplace-safety-dairy-farm.webp"
-                alt="Merchants Agro Valley safety officers and livestock team in safety helmets and high-vis vests reviewing quality and safety checklist at modern facility"
+                alt="Merchants Agro Valley LTD safety officers and livestock team in safety helmets and high-vis vests reviewing quality and safety checklist at modern facility"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 55vw"

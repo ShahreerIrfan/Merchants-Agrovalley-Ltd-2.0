@@ -271,7 +271,7 @@ export default function EqualOpportunitySection() {
             <div className="relative w-full aspect-[16/11] sm:aspect-[16/10.5] lg:aspect-[16/11] rounded-[32px] sm:rounded-[36px] overflow-hidden shadow-[0_16px_46px_rgba(1,61,38,0.12)] border border-[#E1ECE4] bg-white group">
               <Image
                 src="/assets/human-rights/equal-opportunity-workforce.webp"
-                alt="Merchants Agro Valley diverse, proud team of Bangladeshi workers and professionals demonstrating equal opportunity in modern agro facility"
+                alt="Merchants Agro Valley LTD diverse, proud team of Bangladeshi workers and professionals demonstrating equal opportunity in modern agro facility"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 55vw"

@@ -8,9 +8,9 @@ import AgroEcosystemSection from "@/components/who-we-are/AgroEcosystemSection";
 import { getNavCategories } from "@/lib/navCategories";
 
 export const metadata: Metadata = {
-  title: "Who We Are — A Leading Agro-Industrial Enterprise | Merchants Agro Valley",
+  title: "Who We Are — A Leading Agro-Industrial Enterprise | Merchants Agro Valley LTD",
   description:
-    "Merchants Agro Valley is a Bangladesh-based agro-industrial enterprise delivering integrated farm-to-market solutions through agriculture, livestock, food processing, renewable energy and international trade.",
+    "Merchants Agro Valley LTD is a Bangladesh-based agro-industrial enterprise delivering integrated farm-to-market solutions through agriculture, livestock, food processing, renewable energy and international trade.",
 };
 
 export default async function WhoWeArePage() {

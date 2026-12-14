@@ -19,7 +19,7 @@ export const LEADERSHIP_TEAM: Leader[] = [
     shortBio:
       "Mr. Rahman is a highly energetic management and accounting graduate with extensive knowledge in trade and corporate finance, commodities, steel and metals, land development, and precious metals mining. He is a financial analyst specializing in accounting and new business development, with more than 20 years of experience in the financial services and commodities sectors.",
     fullBio:
-      "Throughout his career, he has successfully led major international investment initiatives, cross-border commercial partnerships, and large-scale agro-industrial infrastructure projects across Asia and Europe. Under his strategic vision, Merchants Agro Valley is establishing a vertically integrated agro-industrial network that sets new benchmarks for quality, corporate governance, and sustainable community prosperity.",
+      "Throughout his career, he has successfully led major international investment initiatives, cross-border commercial partnerships, and large-scale agro-industrial infrastructure projects across Asia and Europe. Under his strategic vision, Merchants Agro Valley LTD is establishing a vertically integrated agro-industrial network that sets new benchmarks for quality, corporate governance, and sustainable community prosperity.",
     isChairman: true,
   },
   {
@@ -42,7 +42,7 @@ export const LEADERSHIP_TEAM: Leader[] = [
     shortBio:
       "Lee Sanders as a Business Advisor to British Merchants Limited, focusing on strengthening the company's international business presence and establishing strategic commercial connections across the United Kingdom and European markets. He supports cross-border opportunities, strategic partnerships, and long-term business growth.",
     fullBio:
-      "With deep expertise in European regulatory frameworks, ESG compliance, and bilateral trade mechanisms, he drives Merchants Agro Valley's international expansion into Western retail and institutional distribution channels.",
+      "With deep expertise in European regulatory frameworks, ESG compliance, and bilateral trade mechanisms, he drives Merchants Agro Valley LTD's international expansion into Western retail and institutional distribution channels.",
   },
   {
     id: "kaikobad-mm-meah",

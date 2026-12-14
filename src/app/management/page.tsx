@@ -6,7 +6,7 @@ import LeadershipSection from "@/components/management/LeadershipSection";
 import { getNavCategories } from "@/lib/navCategories";
 
 export const metadata: Metadata = {
-  title: "Our Management — Leadership for a Sustainable Agro Future | Merchants Agro Valley",
+  title: "Our Management — Leadership for a Sustainable Agro Future | Merchants Agro Valley LTD",
   description:
     "A dedicated leadership team driving sustainable farming, modern processing, renewable energy and global market growth.",
 };

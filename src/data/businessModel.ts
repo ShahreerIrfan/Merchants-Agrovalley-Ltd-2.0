@@ -25,7 +25,7 @@ export const BUSINESS_MODEL_DATA = {
     headingLine1: "A Connected Farm-to-Market",
     headingLine2: "Agro-Industrial Ecosystem",
     intro:
-      "Merchants Agro Valley is developing a vertically integrated operating model connecting animal nutrition, responsible farming, hygienic processing, subzero cold-chain logistics and international trade.",
+      "Merchants Agro Valley LTD is developing a vertically integrated operating model connecting animal nutrition, responsible farming, hygienic processing, subzero cold-chain logistics and international trade.",
     farmlandImage:
       "/assets/integrated-business-model/images/top-right-farmland-decoration.webp",
   },

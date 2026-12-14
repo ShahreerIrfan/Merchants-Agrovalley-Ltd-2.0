@@ -237,7 +237,7 @@ export default function HealthSafetyWellbeingSection() {
             {/* Complete Official Description Paragraphs (100% exact text from prompt) */}
             <div className="font-sans text-[#3D5648] text-[14.5px] sm:text-[15.5px] leading-relaxed max-w-xl font-normal space-y-3.5 mb-8 sm:mb-9">
               <p>
-                <strong className="font-bold">Merchants Agro Valley</strong> Ltd places the highest priority on the
+                <strong className="font-bold">Merchants Agro Valley LTD</strong> places the highest priority on the
                 health, safety and wellbeing of its employees, workers, customers,
                 business partners, surrounding communities and animals. We are
                 committed to maintaining a safe, hygienic and healthy working
@@ -376,7 +376,7 @@ export default function HealthSafetyWellbeingSection() {
             <div className="relative w-full aspect-[16/11.5] sm:aspect-[16/11] lg:aspect-[16/11.5] rounded-[32px] sm:rounded-[36px] overflow-hidden shadow-[0_16px_46px_rgba(1,61,38,0.12)] border border-[#E1ECE4] bg-white group">
               <Image
                 src="/assets/health-safety/health-safety-team.webp"
-                alt="Merchants Agro Valley Bangladeshi operations supervisor, quality lead in hijab, and engineering team collaborating with safety gear and tablet"
+                alt="Merchants Agro Valley LTD Bangladeshi operations supervisor, quality lead in hijab, and engineering team collaborating with safety gear and tablet"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"

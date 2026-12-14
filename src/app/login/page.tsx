@@ -6,8 +6,8 @@ import { getSession } from "@/lib/auth/session";
 import AuthForm from "./AuthForm";
 
 export const metadata = {
-  title: "Sign In / Register | Merchants Agro Valley",
-  description: "Sign in or create an account with Merchants Agro Valley Ltd.",
+  title: "Sign In / Register | Merchants Agro Valley LTD",
+  description: "Sign in or create an account with Merchants Agro Valley LTD",
 };
 
 async function LoginContent() {
@@ -44,7 +44,7 @@ async function LoginContent() {
             <Link href="/" className="w-[180px] sm:w-[210px] h-auto mb-4 relative block">
               <Image
                 src="/logo/logo.png"
-                alt="Merchants Agro Valley Logo"
+                alt="Merchants Agro Valley LTD Logo"
                 width={220}
                 height={70}
                 className="w-full h-auto object-contain"
@@ -73,7 +73,7 @@ async function LoginContent() {
 
       {/* Page bottom copyright */}
       <div className="text-center text-[12px] text-white/40 relative z-10 py-2">
-        &copy; {new Date().getFullYear()} Merchants Agro Valley Ltd. All rights reserved.
+        &copy; {new Date().getFullYear()} Merchants Agro Valley LTD All rights reserved.
       </div>
     </div>
   );

@@ -187,7 +187,7 @@ export default function RenewableEnergySection() {
             <div className="relative w-full aspect-[16/10.5] rounded-[32px] overflow-hidden shadow-[0_16px_44px_rgba(1,61,38,0.12)] border border-[#E1ECE4] bg-white group">
               <Image
                 src="/assets/environment/renewable-cogen-hd.webp"
-                alt="Merchants Agro Valley modern industrial cogeneration facility and ground-mounted solar panels in daylight"
+                alt="Merchants Agro Valley LTD modern industrial cogeneration facility and ground-mounted solar panels in daylight"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"

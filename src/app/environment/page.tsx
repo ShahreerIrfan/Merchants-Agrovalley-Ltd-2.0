@@ -7,9 +7,9 @@ import CircularEconomySection from "@/components/environment/CircularEconomySect
 import { getNavCategories } from "@/lib/navCategories";
 
 export const metadata: Metadata = {
-  title: "Environment — Sustainable Agriculture & Ecological Stewardship | Merchants Agro Valley",
+  title: "Environment — Sustainable Agriculture & Ecological Stewardship | Merchants Agro Valley LTD",
   description:
-    "Merchants Agro Valley Ltd is committed to developing an environmentally responsible, sustainable and resource-efficient agro-industrial ecosystem.",
+    "Merchants Agro Valley LTD is committed to developing an environmentally responsible, sustainable and resource-efficient agro-industrial ecosystem.",
 };
 
 export default async function EnvironmentPage() {

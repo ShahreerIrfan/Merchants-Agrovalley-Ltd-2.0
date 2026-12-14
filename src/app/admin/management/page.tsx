@@ -5,7 +5,7 @@ import AdminContentSkeleton from "@/components/admin/AdminContentSkeleton";
 import { getManagementMembersAction } from "./actions";
 
 export const metadata = {
-  title: "Management Team | Merchants Agro Valley Admin",
+  title: "Management Team | Merchants Agro Valley LTD Admin",
   description: "Configure executive management, board members, and corporate leadership.",
 };
 

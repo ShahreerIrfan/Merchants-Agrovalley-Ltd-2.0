@@ -19,7 +19,7 @@ export default async function HomePage() {
       {/* Company Profile & Governance Section */}
       <CompanyProfileSection />
 
-      {/* Merchants Agro Valley Agro Portfolio Section */}
+      {/* Merchants Agro Valley LTD Agro Portfolio Section */}
       <AgroPortfolioSection />
 
       {/* Our Integrated Business Model Section */}

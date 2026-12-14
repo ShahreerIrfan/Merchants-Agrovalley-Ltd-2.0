@@ -68,7 +68,7 @@ export default function AdminHeader({ onToggleSidebar, adminEmail }: AdminHeader
           <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
         </button>
         <Link href="/admin/dashboard" className="text-[18px] sm:text-[20px] font-bold text-[#013D26] tracking-tight hover:opacity-90">
-          Merchants Agro Valley Admin
+          Merchants Agro Valley LTD Admin
         </Link>
       </div>
 

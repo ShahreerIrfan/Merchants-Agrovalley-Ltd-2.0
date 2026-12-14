@@ -380,7 +380,7 @@ export default function ZeroToleranceSection() {
             <div className="relative w-full aspect-[16/11.5] sm:aspect-[16/11] lg:aspect-[16/12] rounded-[32px] sm:rounded-[36px] overflow-hidden shadow-[0_16px_46px_rgba(1,61,38,0.12)] border border-[#E1ECE4] bg-white group">
               <Image
                 src="/assets/human-rights/zero-tolerance-workplace.webp"
-                alt="Merchants Agro Valley professional team in modern guava packing facility exemplifying safe, fair and dignified workplaces"
+                alt="Merchants Agro Valley LTD professional team in modern guava packing facility exemplifying safe, fair and dignified workplaces"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 55vw"

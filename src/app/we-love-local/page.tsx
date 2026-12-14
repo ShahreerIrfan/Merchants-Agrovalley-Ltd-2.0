@@ -6,9 +6,9 @@ import SupportingFarmersSection from "@/components/we-love-local/SupportingFarme
 import { getNavCategories } from "@/lib/navCategories";
 
 export const metadata: Metadata = {
-  title: "We Love Local — Community & Domestic Agriculture | Merchants Agro Valley",
+  title: "We Love Local — Community & Domestic Agriculture | Merchants Agro Valley LTD",
   description:
-    "At Merchants Agro Valley Ltd, we believe that sustainable business growth begins with strong local communities. We are passionate about supporting local farmers and empowering rural entrepreneurs.",
+    "At Merchants Agro Valley LTD, we believe that sustainable business growth begins with strong local communities. We are passionate about supporting local farmers and empowering rural entrepreneurs.",
 };
 
 export default async function WeLoveLocalPage() {

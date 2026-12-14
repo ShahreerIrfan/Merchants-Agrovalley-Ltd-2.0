@@ -12,7 +12,7 @@ export default function AgroPortfolioSection() {
     <section
       id="portfolio"
       className="relative w-full bg-white overflow-hidden pt-16 sm:pt-20 lg:pt-24 pb-14 sm:pb-18"
-      aria-label="Merchants Agro Valley Agro Portfolio"
+      aria-label="Merchants Agro Valley LTD Agro Portfolio"
     >
       {/* Top-Right Corner Leaf Accent Decoration (as in reference mockup) */}
       <div

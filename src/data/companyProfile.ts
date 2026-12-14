@@ -19,7 +19,7 @@ export const COMPANY_PROFILE_DATA = {
     line2: "& Governance",
   },
   introduction:
-    "Merchants Agro Valley is a Bangladesh-based integrated agro-industrial enterprise, combining trading excellence with large-scale agricultural production, livestock, food processing and international trade. Built on strong corporate governance and industry experience, we are developing a modern, vertically integrated agro ecosystem to serve domestic and global markets.",
+    "Merchants Agro Valley LTD is a Bangladesh-based integrated agro-industrial enterprise, combining trading excellence with large-scale agricultural production, livestock, food processing and international trade. Built on strong corporate governance and industry experience, we are developing a modern, vertically integrated agro ecosystem to serve domestic and global markets.",
 
   governanceCards: [
     {
@@ -55,7 +55,7 @@ export const COMPANY_PROFILE_DATA = {
       "Leveraging our established trading networks, we are deploying substantial capital into vertically integrated agro-farming, automated processing and export cold chains to serve discerning buyers in the UK, Europe, GCC and international markets.",
     imagePath: "/images/agro-industrial-facility.webp",
     imageAlt:
-      "Merchants Agro Valley Modern Agro-Industrial Facility with advanced silo infrastructure and processing plants",
+      "Merchants Agro Valley LTD Modern Agro-Industrial Facility with advanced silo infrastructure and processing plants",
   },
 
   capabilities: [

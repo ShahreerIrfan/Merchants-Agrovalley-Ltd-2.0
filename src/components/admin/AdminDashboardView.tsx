@@ -158,7 +158,7 @@ export default function AdminDashboardView({
                 <div className="w-full md:w-[48%] h-[160px] sm:h-[180px] relative rounded-2xl overflow-hidden shrink-0 border border-white/60 shadow-xs">
                   <Image
                     src="/assets/admin/dashboard-welcome-banner.jpg"
-                    alt="Merchants Agro Valley Agro-Industrial Complex"
+                    alt="Merchants Agro Valley LTD Agro-Industrial Complex"
                     fill
                     sizes="(max-width: 768px) 100vw, 540px"
                     unoptimized

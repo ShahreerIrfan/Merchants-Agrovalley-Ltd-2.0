@@ -176,7 +176,7 @@ export default function CommitmentToHumanRightsSection() {
             {/* Full Description Paragraphs from content specification */}
             <div className="font-sans text-[#3A5446] text-[14.5px] sm:text-[15.5px] leading-relaxed max-w-xl font-normal space-y-3 mb-8 sm:mb-9">
               <p>
-                <strong className="font-bold">Merchants Agro Valley</strong> Ltd is committed to respecting, protecting and
+                <strong className="font-bold">Merchants Agro Valley LTD</strong> is committed to respecting, protecting and
                 promoting human rights across all its business operations,
                 workplaces and supply chains. We believe every individual deserves
                 to be treated with dignity, fairness, equality and respect,
@@ -251,7 +251,7 @@ export default function CommitmentToHumanRightsSection() {
             <div className="relative w-full aspect-[16/10.5] rounded-[32px] overflow-hidden shadow-[0_16px_44px_rgba(1,61,38,0.12)] border border-[#E1ECE4] bg-white group">
               <Image
                 src="/assets/human-rights/diverse-workforce-new.webp"
-                alt="Merchants Agro Valley diverse, proud team of Bangladeshi workers and professionals in modern hygienic food processing facility"
+                alt="Merchants Agro Valley LTD diverse, proud team of Bangladeshi workers and professionals in modern hygienic food processing facility"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"

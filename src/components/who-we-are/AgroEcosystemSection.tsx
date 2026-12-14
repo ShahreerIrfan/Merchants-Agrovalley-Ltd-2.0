@@ -238,7 +238,7 @@ export default function AgroEcosystemSection() {
             <div className="relative w-full aspect-[16/10.5] rounded-2xl overflow-hidden shadow-[0_12px_32px_rgba(1,61,38,0.12)] border border-[#E2EBE5] bg-white group">
               <Image
                 src="/assets/who-we-are/story/complex-hd.webp"
-                alt="Aerial view of Merchants Agro Valley modern agro-industrial facility surrounded by lush green landscapes"
+                alt="Aerial view of Merchants Agro Valley LTD modern agro-industrial facility surrounded by lush green landscapes"
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-104"

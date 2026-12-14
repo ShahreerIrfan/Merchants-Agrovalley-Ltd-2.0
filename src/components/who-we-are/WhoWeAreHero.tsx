@@ -205,7 +205,7 @@ export default function WhoWeAreHero() {
               transition={{ duration: 0.65, delay: 0.2, ease: "easeOut" }}
               className="font-sans text-[15px] sm:text-[16px] xl:text-[17px] text-[#42584C] leading-relaxed max-w-xl mt-4 sm:mt-5 font-normal"
             >
-              Merchants Agro Valley is a Bangladesh-based agro-industrial enterprise
+              <strong className="font-bold">Merchants Agro Valley LTD</strong> is a Bangladesh-based agro-industrial enterprise
               delivering integrated farm-to-market solutions through agriculture, livestock,
               food processing, renewable energy and international trade.
             </motion.p>
@@ -265,7 +265,7 @@ export default function WhoWeAreHero() {
             <div className="relative w-full aspect-[16/8.8] rounded-xl sm:rounded-2xl overflow-hidden shadow-[0_12px_32px_rgba(1,61,38,0.12)] border border-[#E5E0D5] bg-white group">
               <Image
                 src="/assets/who-we-are/facility-main.webp"
-                alt="Merchants Agro Valley modern agro-industrial facility with rooftop solar panels, silos, and farmland at golden hour"
+                alt="Merchants Agro Valley LTD modern agro-industrial facility with rooftop solar panels, silos, and farmland at golden hour"
                 fill
                 priority
                 unoptimized

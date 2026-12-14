@@ -9,7 +9,7 @@ export default function HeroSection() {
   return (
     <section
       className="relative w-full overflow-hidden flex flex-col justify-between min-h-[640px] sm:min-h-[720px] lg:h-[calc(100vh-100px)] lg:min-h-[750px] lg:max-h-[860px] bg-[#022b1e]"
-      aria-label="Merchants Agro Valley Hero"
+      aria-label="Merchants Agro Valley LTD Hero"
     >
       {/* Subtle slow ambient zoom on background image */}
       <motion.div

@@ -215,11 +215,11 @@ export default function Navbar({
               if (currentIndex !== -1) setStoredIndex(currentIndex);
             }}
             className="relative block group focus:outline-hidden focus:ring-2 focus:ring-[#D4A72C] rounded-lg"
-            aria-label="Merchants Agro Valley Home"
+            aria-label="Merchants Agro Valley LTD Home"
           >
             <Image
               src="/logo/logo.png"
-              alt="Merchants Agro Valley Logo"
+              alt="Merchants Agro Valley LTD Logo"
               width={180}
               height={70}
               priority

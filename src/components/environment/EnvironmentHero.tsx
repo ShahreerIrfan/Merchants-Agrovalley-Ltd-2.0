@@ -206,7 +206,7 @@ export default function EnvironmentHero() {
             {/* Description */}
             <div className="font-sans text-[#3A5446] text-[15px] sm:text-[16px] leading-relaxed max-w-xl font-normal space-y-3 mb-8 sm:mb-9">
               <p>
-                <strong className="font-bold">Merchants Agro Valley</strong> Ltd is committed to developing an environmentally
+                <strong className="font-bold">Merchants Agro Valley LTD</strong> is committed to developing an environmentally
                 responsible, sustainable and resource-efficient agro-industrial
                 ecosystem. Our approach integrates modern agricultural practices,
                 renewable energy, waste management and responsible natural resource
@@ -285,7 +285,7 @@ export default function EnvironmentHero() {
             <div className="relative w-full aspect-[16/10.5] rounded-3xl sm:rounded-[32px] overflow-hidden shadow-[0_16px_44px_rgba(1,61,38,0.12)] border border-[#E1ECE4] bg-white group">
               <Image
                 src="/assets/environment/sustainable-facility-hd.webp"
-                alt="Merchants Agro Valley sustainable agro-industrial facility in golden-hour sunlight with solar panels, grain silos, and lush crop field"
+                alt="Merchants Agro Valley LTD sustainable agro-industrial facility in golden-hour sunlight with solar panels, grain silos, and lush crop field"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"

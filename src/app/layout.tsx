@@ -25,7 +25,7 @@ const siteUrl = process.env.APP_ORIGIN?.startsWith("http")
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Merchants Agro Valley — Integrated Agro-Industrial Enterprise",
+  title: "Merchants Agro Valley LTD — Integrated Agro-Industrial Enterprise",
   description:
     "A value integrated agro ecosystem — from feed and farming to processing, renewable energy and global export.",
   icons: {
