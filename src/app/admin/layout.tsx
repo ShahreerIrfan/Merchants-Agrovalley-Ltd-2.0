@@ -2,7 +2,7 @@ import React from "react";
 import AdminShell from "@/components/admin/AdminShell";
 
 export const metadata = {
-  title: "Admin Portal | Merchants AgroValley",
+  title: "Admin Portal | Merchants Agro Valley",
 };
 
 export default function AdminRootLayout({

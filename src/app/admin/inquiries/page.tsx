@@ -5,7 +5,7 @@ import AdminContentSkeleton from "@/components/admin/AdminContentSkeleton";
 import { getInquiriesAction } from "./actions";
 
 export const metadata = {
-  title: "Inquiries & Quotations | Merchants AgroValley Admin",
+  title: "Inquiries & Quotations | Merchants Agro Valley Admin",
   description: "View and manage customer and trade inquiries.",
 };
 

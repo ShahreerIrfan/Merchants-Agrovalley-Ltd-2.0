@@ -5,7 +5,7 @@ import AdminContentSkeleton from "@/components/admin/AdminContentSkeleton";
 import { getCategoriesAction } from "./actions";
 
 export const metadata = {
-  title: "Categories & Divisions | Merchants AgroValley Admin",
+  title: "Categories & Divisions | Merchants Agro Valley Admin",
   description: "Manage commodity groups, divisions, and product categories.",
 };
 

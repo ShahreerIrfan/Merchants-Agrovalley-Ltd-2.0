@@ -4,7 +4,7 @@ import AdminContentSkeleton from "@/components/admin/AdminContentSkeleton";
 import MediaLibraryView from "@/components/admin/MediaLibraryView";
 
 export const metadata = {
-  title: "Media Library | Merchants AgroValley Admin",
+  title: "Media Library | Merchants Agro Valley Admin",
   description: "Browse and manage enterprise media assets.",
 };
 

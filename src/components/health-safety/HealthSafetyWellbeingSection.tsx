@@ -237,7 +237,7 @@ export default function HealthSafetyWellbeingSection() {
             {/* Complete Official Description Paragraphs (100% exact text from prompt) */}
             <div className="font-sans text-[#3D5648] text-[14.5px] sm:text-[15.5px] leading-relaxed max-w-xl font-normal space-y-3.5 mb-8 sm:mb-9">
               <p>
-                Merchants AgroValley Ltd places the highest priority on the
+                <strong className="font-bold">Merchants Agro Valley</strong> Ltd places the highest priority on the
                 health, safety and wellbeing of its employees, workers, customers,
                 business partners, surrounding communities and animals. We are
                 committed to maintaining a safe, hygienic and healthy working

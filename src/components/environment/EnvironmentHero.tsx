@@ -206,7 +206,7 @@ export default function EnvironmentHero() {
             {/* Description */}
             <div className="font-sans text-[#3A5446] text-[15px] sm:text-[16px] leading-relaxed max-w-xl font-normal space-y-3 mb-8 sm:mb-9">
               <p>
-                Merchants AgroValley Ltd is committed to developing an environmentally
+                <strong className="font-bold">Merchants Agro Valley</strong> Ltd is committed to developing an environmentally
                 responsible, sustainable and resource-efficient agro-industrial
                 ecosystem. Our approach integrates modern agricultural practices,
                 renewable energy, waste management and responsible natural resource

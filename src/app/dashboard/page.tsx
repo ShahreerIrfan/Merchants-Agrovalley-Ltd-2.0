@@ -3,8 +3,8 @@ import { requireUser } from "@/lib/auth/session";
 import UserDashboardView from "@/components/dashboard/UserDashboardView";
 
 export const metadata = {
-  title: "Member Dashboard | Merchants AgroValley",
-  description: "Customer and partner portal for Merchants AgroValley Ltd.",
+  title: "Member Dashboard | Merchants Agro Valley",
+  description: "Customer and partner portal for Merchants Agro Valley Ltd.",
 };
 
 async function UserDashboardContent() {

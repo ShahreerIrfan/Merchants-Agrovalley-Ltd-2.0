@@ -187,7 +187,7 @@ export default function OurStorySection() {
               transition={{ duration: 0.65, delay: 0.18, ease: "easeOut" }}
               className="font-sans text-[14.5px] sm:text-[15.5px] xl:text-[16px] text-[#3F5448] leading-relaxed max-w-xl font-normal"
             >
-              Merchants AgroValley Ltd. is an emerging diversified agro-industrial enterprise in Bangladesh, established with a vision to develop a fully integrated, sustainable and technology-driven agricultural ecosystem. Our business focuses on modern livestock farming, poultry production, animal feed manufacturing, dairy operations, meat processing, aquaculture, renewable energy and agricultural by-product management.
+              <strong className="font-bold">Merchants Agro Valley</strong> Ltd. is an emerging diversified agro-industrial enterprise in Bangladesh, established with a vision to develop a fully integrated, sustainable and technology-driven agricultural ecosystem. Our business focuses on modern livestock farming, poultry production, animal feed manufacturing, dairy operations, meat processing, aquaculture, renewable energy and agricultural by-product management.
             </motion.p>
 
             {/* Exact Content - Paragraph 2 */}
@@ -209,7 +209,7 @@ export default function OurStorySection() {
               transition={{ duration: 0.65, delay: 0.3, ease: "easeOut" }}
               className="font-sans text-[14.5px] sm:text-[15.5px] xl:text-[16px] text-[#3F5448] leading-relaxed max-w-xl mt-3 sm:mt-3.5 font-normal"
             >
-              Through a strategically structured, four-phase development programme, Merchants AgroValley Ltd. aims to establish an interconnected agro-industrial value chain, combining advanced farming techniques, automated production facilities, hygienic food processing, efficient resource utilisation and sustainable energy solutions.
+              Through a strategically structured, four-phase development programme, <strong className="font-bold">Merchants Agro Valley</strong> Ltd. aims to establish an interconnected agro-industrial value chain, combining advanced farming techniques, automated production facilities, hygienic food processing, efficient resource utilisation and sustainable energy solutions.
             </motion.p>
 
             {/* CTA Button: "Discover Our Business →" */}

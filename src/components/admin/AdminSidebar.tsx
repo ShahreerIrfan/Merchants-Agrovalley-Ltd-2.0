@@ -103,7 +103,7 @@ function AdminSidebarInner({
             <Link href="/admin/dashboard" className="block w-[170px] relative">
               <Image
                 src="/logo/logo.png"
-                alt="Merchants AgroValley"
+                alt="Merchants Agro Valley"
                 width={190}
                 height={60}
                 className="w-full h-auto object-contain brightness-0 invert"

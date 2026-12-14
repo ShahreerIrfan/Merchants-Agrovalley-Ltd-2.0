@@ -6,9 +6,9 @@ import { getProductsAction } from "./actions";
 import { getCategoriesAction } from "@/app/admin/products-services/categories/actions";
 
 export const metadata = {
-  title: "All Products & Services | Merchants AgroValley Admin",
+  title: "All Products & Services | Merchants Agro Valley Admin",
   description:
-    "Manage all commodities, products and services across Merchants AgroValley divisions.",
+    "Manage all commodities, products and services across Merchants Agro Valley divisions.",
 };
 
 async function ProductsContent() {

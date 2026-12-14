@@ -176,7 +176,7 @@ export default function CommitmentToHumanRightsSection() {
             {/* Full Description Paragraphs from content specification */}
             <div className="font-sans text-[#3A5446] text-[14.5px] sm:text-[15.5px] leading-relaxed max-w-xl font-normal space-y-3 mb-8 sm:mb-9">
               <p>
-                Merchants AgroValley Ltd is committed to respecting, protecting and
+                <strong className="font-bold">Merchants Agro Valley</strong> Ltd is committed to respecting, protecting and
                 promoting human rights across all its business operations,
                 workplaces and supply chains. We believe every individual deserves
                 to be treated with dignity, fairness, equality and respect,

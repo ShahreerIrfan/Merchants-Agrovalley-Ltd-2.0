@@ -4,7 +4,7 @@ import ManagementMemberFormView from "@/components/admin/ManagementMemberFormVie
 import AdminContentSkeleton from "@/components/admin/AdminContentSkeleton";
 
 export const metadata = {
-  title: "Add New Management Member | Merchants AgroValley Admin",
+  title: "Add New Management Member | Merchants Agro Valley Admin",
   description: "Register a new executive board member, director, or corporate advisor.",
 };
 

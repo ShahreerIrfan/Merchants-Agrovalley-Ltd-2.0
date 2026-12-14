@@ -203,7 +203,7 @@ export default function LocalCommunitiesSection() {
                   <FarmerSproutIcon className="w-9 h-9 text-[#013D26]" />
                 </div>
                 <p className="font-sans text-[#3D5648] text-[14.5px] sm:text-[15.5px] leading-relaxed">
-                  At Merchants AgroValley Ltd, we believe that sustainable business
+                  At <strong className="font-bold">Merchants Agro Valley</strong> Ltd, we believe that sustainable business
                   growth begins with strong local communities. We are passionate about
                   supporting local farmers, empowering rural entrepreneurs, creating
                   employment opportunities and strengthening Bangladesh's agricultural

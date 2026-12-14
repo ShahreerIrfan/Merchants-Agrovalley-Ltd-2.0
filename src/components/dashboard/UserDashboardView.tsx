@@ -47,7 +47,7 @@ export default function UserDashboardView({ user }: UserDashboardViewProps) {
             <Link href="/" className="block w-[160px] sm:w-[185px] relative">
               <Image
                 src="/logo/logo.png"
-                alt="Merchants AgroValley"
+                alt="Merchants Agro Valley"
                 width={190}
                 height={60}
                 className="w-full h-auto object-contain"
@@ -100,7 +100,7 @@ export default function UserDashboardView({ user }: UserDashboardViewProps) {
           <div className="max-w-xl relative z-10">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-white text-[12px] font-semibold mb-3">
               <Sparkles className="w-3.5 h-3.5 text-[#A6E51B]" />
-              Merchants AgroValley Ecosystem
+              Merchants Agro Valley Ecosystem
             </div>
             <h1 className="font-serif text-[28px] sm:text-[34px] font-bold leading-tight mb-2">
               Welcome back, {user.name}
@@ -164,7 +164,7 @@ export default function UserDashboardView({ user }: UserDashboardViewProps) {
                 Explore Agro-Industrial Divisions
               </h2>
               <p className="text-[13.5px] text-gray-500">
-                Direct access to Merchants AgroValley core business verticals
+                Direct access to Merchants Agro Valley core business verticals
               </p>
             </div>
             <Link
@@ -234,7 +234,7 @@ export default function UserDashboardView({ user }: UserDashboardViewProps) {
                 <span>Trade & Partner Inquiries</span>
               </h3>
               <p className="text-[13.5px] text-gray-600 leading-relaxed">
-                Interested in bulk distribution, institutional procurement, or contract farming partnerships with Merchants AgroValley?
+                Interested in bulk distribution, institutional procurement, or contract farming partnerships with Merchants Agro Valley?
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-gray-100">

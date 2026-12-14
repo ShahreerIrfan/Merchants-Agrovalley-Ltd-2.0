@@ -4,7 +4,7 @@ import CategoryFormView from "@/components/admin/CategoryFormView";
 import AdminContentSkeleton from "@/components/admin/AdminContentSkeleton";
 
 export const metadata = {
-  title: "Add New Category | Merchants AgroValley Admin",
+  title: "Add New Category | Merchants Agro Valley Admin",
   description: "Create a new commodity category or agro-industrial division.",
 };
 

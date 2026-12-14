@@ -608,12 +608,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 </div>
               </div>
 
-              {/* The Merchants AgroValley Export Guarantee Box */}
+              {/* The Merchants Agro Valley Export Guarantee Box */}
               <div className="bg-gradient-to-br from-[#F4F9F1] to-[#FAFDF8] rounded-2xl p-6 sm:p-7 border border-[#8CCF24]/40 shadow-2xs">
                 <div className="flex items-center gap-2.5 mb-1.5">
                   <ShieldCheck className="w-5 h-5 text-[#064E32]" />
                   <h4 className="text-[15px] font-bold text-[#013D26]">
-                    The Merchants AgroValley Export Guarantee
+                    The <strong className="font-bold">Merchants Agro Valley</strong> Export Guarantee
                   </h4>
                 </div>
                 <p className="text-xs text-gray-600 leading-relaxed mb-4">

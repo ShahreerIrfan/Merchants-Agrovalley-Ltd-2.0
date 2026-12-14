@@ -198,7 +198,7 @@ export default function AllProductsView({
               All Products & Services
             </h1>
             <p className="text-gray-600 text-[13.5px] sm:text-[14.5px] mt-1 leading-relaxed">
-              Manage all commodities, products and services across Merchants AgroValley divisions.
+              Manage all commodities, products and services across Merchants Agro Valley divisions.
             </p>
           </div>
         </div>
@@ -207,7 +207,7 @@ export default function AllProductsView({
         <div className="w-full md:w-[420px] lg:w-[480px] h-[120px] sm:h-[145px] relative rounded-2xl overflow-hidden shrink-0 border border-white/70 shadow-xs">
           <Image
             src="/assets/admin/products-header-banner.jpg"
-            alt="Merchants AgroValley Industrial Grain Silos & Processing Facility"
+            alt="Merchants Agro Valley Industrial Grain Silos & Processing Facility"
             fill
             sizes="(max-width: 768px) 100vw, 480px"
             unoptimized

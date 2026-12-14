@@ -9,7 +9,7 @@ import { getNavCategories } from "@/lib/navCategories";
 export const metadata: Metadata = {
   title: "Health, Safety & Wellbeing | Merchants Agro Valley",
   description:
-    "Merchants AgroValley Ltd places the highest priority on the health, safety and wellbeing of its employees, workers, customers, business partners, surrounding communities and animals.",
+    "Merchants Agro Valley Ltd places the highest priority on the health, safety and wellbeing of its employees, workers, customers, business partners, surrounding communities and animals.",
 };
 
 export default async function HealthSafetyPage() {
