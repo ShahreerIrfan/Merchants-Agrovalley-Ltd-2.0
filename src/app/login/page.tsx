@@ -52,7 +52,7 @@ async function LoginContent() {
               />
             </Link>
             <h1 className="font-serif text-[#013D26] text-[24px] sm:text-[28px] font-bold leading-tight">
-              Welcome to AgroValley
+              Welcome to Merchants Agro Valley LTD
             </h1>
             <p className="text-gray-600 text-[13.5px] mt-1">
               Access your personalized dashboard or create a new account
@@ -61,13 +61,6 @@ async function LoginContent() {
 
           {/* Interactive Form Component with Tabs */}
           <AuthForm />
-
-          {/* Footer security note */}
-          <div className="mt-7 pt-5 border-t border-gray-100 text-center">
-            <p className="text-[11.5px] text-gray-400 leading-relaxed">
-              Protected authentication system. Encrypted sessions with Argon2id and short-lived secure JWTs.
-            </p>
-          </div>
         </div>
       </div>
 
