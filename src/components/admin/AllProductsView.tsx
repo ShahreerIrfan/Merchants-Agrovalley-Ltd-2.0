@@ -198,7 +198,7 @@ export default function AllProductsView({
               All Products & Services
             </h1>
             <p className="text-gray-600 text-[13.5px] sm:text-[14.5px] mt-1 leading-relaxed">
-              Manage all commodities, products and services across Merchants Agro Valley LTD divisions.
+              Manage all commodities, products and services across <strong className="font-bold">Merchants Agro Valley LTD</strong> divisions.
             </p>
           </div>
         </div>

@@ -100,7 +100,7 @@ export default function UserDashboardView({ user }: UserDashboardViewProps) {
           <div className="max-w-xl relative z-10">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-white text-[12px] font-semibold mb-3">
               <Sparkles className="w-3.5 h-3.5 text-[#A6E51B]" />
-              Merchants Agro Valley LTD Ecosystem
+              <strong className="font-bold">Merchants Agro Valley LTD</strong> Ecosystem
             </div>
             <h1 className="font-serif text-[28px] sm:text-[34px] font-bold leading-tight mb-2">
               Welcome back, {user.name}
@@ -164,7 +164,7 @@ export default function UserDashboardView({ user }: UserDashboardViewProps) {
                 Explore Agro-Industrial Divisions
               </h2>
               <p className="text-[13.5px] text-gray-500">
-                Direct access to Merchants Agro Valley LTD core business verticals
+                Direct access to <strong className="font-bold">Merchants Agro Valley LTD</strong> core business verticals
               </p>
             </div>
             <Link
@@ -234,7 +234,7 @@ export default function UserDashboardView({ user }: UserDashboardViewProps) {
                 <span>Trade & Partner Inquiries</span>
               </h3>
               <p className="text-[13.5px] text-gray-600 leading-relaxed">
-                Interested in bulk distribution, institutional procurement, or contract farming partnerships with Merchants Agro Valley LTD?
+                Interested in bulk distribution, institutional procurement, or contract farming partnerships with <strong className="font-bold">Merchants Agro Valley LTD</strong>?
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-gray-100">

@@ -12,7 +12,7 @@ interface EditProductPageProps {
 }
 
 export const metadata = {
-  title: "Edit Product/Service | Merchants AgroValley Admin",
+  title: "Edit Product/Service | Merchants Agro Valley LTD Admin",
   description: "Modify commodity specifications, division, lifecycle and publishing.",
 };
 

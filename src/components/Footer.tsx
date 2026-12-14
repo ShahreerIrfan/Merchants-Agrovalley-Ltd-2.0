@@ -457,7 +457,7 @@ export default function Footer() {
         <div className="max-w-[1600px] mx-auto px-4 xs:px-6 sm:px-8 md:px-12 lg:px-14 xl:px-18 py-4 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           {/* Copyright notice */}
           <p className="text-[13px] sm:text-[14px] text-[#A5BCB1] font-normal">
-            &copy; 2026 Merchants Agro Valley LTD. All Rights Reserved.
+            &copy; 2026 <strong className="font-bold">Merchants Agro Valley LTD</strong>. All Rights Reserved.
           </p>
 
           {/* Legal Links */}

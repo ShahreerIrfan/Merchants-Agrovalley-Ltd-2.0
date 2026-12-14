@@ -10,7 +10,7 @@ interface EditCategoryPageProps {
 }
 
 export const metadata = {
-  title: "Edit Category | Merchants AgroValley Admin",
+  title: "Edit Category | Merchants Agro Valley LTD Admin",
   description: "Update commodity category details.",
 };
 

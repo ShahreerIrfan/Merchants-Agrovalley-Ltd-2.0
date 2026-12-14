@@ -10,7 +10,7 @@ interface EditManagementMemberPageProps {
 }
 
 export const metadata = {
-  title: "Edit Management Member | Merchants AgroValley Admin",
+  title: "Edit Management Member | Merchants Agro Valley LTD Admin",
   description: "Update company leadership and executive details.",
 };
 

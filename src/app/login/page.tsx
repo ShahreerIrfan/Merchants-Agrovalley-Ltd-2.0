@@ -73,7 +73,7 @@ async function LoginContent() {
 
       {/* Page bottom copyright */}
       <div className="text-center text-[12px] text-white/40 relative z-10 py-2">
-        &copy; {new Date().getFullYear()} Merchants Agro Valley LTD All rights reserved.
+        &copy; {new Date().getFullYear()} <strong className="font-bold">Merchants Agro Valley LTD</strong>. All rights reserved.
       </div>
     </div>
   );

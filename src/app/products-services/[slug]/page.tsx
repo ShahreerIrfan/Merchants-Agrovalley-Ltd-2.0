@@ -195,7 +195,7 @@ export async function generateMetadata({
 
   if (!product) {
     return {
-      title: "Product Not Found | Merchants Agro Valley",
+      title: "Product Not Found | Merchants Agro Valley LTD",
     };
   }
 
@@ -203,10 +203,10 @@ export async function generateMetadata({
   const desc = product.shortDescription || product.description;
 
   return {
-    title: `${title} — Merchants Agro Valley`,
+    title: `${title} — Merchants Agro Valley LTD`,
     description: desc.slice(0, 160),
     openGraph: {
-      title: `${title} | Merchants Agro Valley`,
+      title: `${title} | Merchants Agro Valley LTD`,
       description: desc.slice(0, 160),
       images: product.image ? [{ url: product.image }] : [],
     },
@@ -608,12 +608,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 </div>
               </div>
 
-              {/* The Merchants Agro Valley Export Guarantee Box */}
+              {/* The Merchants Agro Valley LTD Export Guarantee Box */}
               <div className="bg-gradient-to-br from-[#F4F9F1] to-[#FAFDF8] rounded-2xl p-6 sm:p-7 border border-[#8CCF24]/40 shadow-2xs">
                 <div className="flex items-center gap-2.5 mb-1.5">
                   <ShieldCheck className="w-5 h-5 text-[#064E32]" />
                   <h4 className="text-[15px] font-bold text-[#013D26]">
-                    The <strong className="font-bold">Merchants Agro Valley</strong> Export Guarantee
+                    The <strong className="font-bold">Merchants Agro Valley LTD</strong> Export Guarantee
                   </h4>
                 </div>
                 <p className="text-xs text-gray-600 leading-relaxed mb-4">

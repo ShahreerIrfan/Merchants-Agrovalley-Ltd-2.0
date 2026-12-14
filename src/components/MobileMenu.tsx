@@ -242,7 +242,7 @@ export default function MobileMenu({
             <span>Sign In</span>
           </Link>
           <p className="text-center text-[11px] sm:text-xs text-white/70 mt-2.5 font-bold tracking-wide">
-            Merchants Agro Valley LTD
+            <strong className="font-bold">Merchants Agro Valley LTD</strong>
           </p>
         </div>
       </div>
