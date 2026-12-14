@@ -22,7 +22,7 @@ export const AGRO_PORTFOLIO_DATA = {
 
   feature: {
     imagePath: "/images/agro-farm-portfolio.webp",
-    imageAlt: "BritAsia Agro Portfolio - Integrated Modern Farm Facility",
+    imageAlt: "Merchants Agro Valley Agro Portfolio - Integrated Modern Farm Facility",
     headingPart1: "One Integrated",
     headingAccent: "Farm-to-Market",
     headingPart2: "Portfolio",

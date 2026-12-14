@@ -19,7 +19,7 @@ export default async function HomePage() {
       {/* Company Profile & Governance Section */}
       <CompanyProfileSection />
 
-      {/* BritAsia Agro Portfolio Section */}
+      {/* Merchants Agro Valley Agro Portfolio Section */}
       <AgroPortfolioSection />
 
       {/* Our Integrated Business Model Section */}
